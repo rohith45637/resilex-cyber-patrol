@@ -1,0 +1,641 @@
+{
+  "version": "1.0",
+  "source": "data/blind/blind_cases.xlsx",
+  "total_complaints": 30,
+  "language_counts": {
+    "English": 10,
+    "Tamil": 10,
+    "Tanglish": 10
+  },
+  "category_counts": {},
+  "complaints": [
+    {
+      "complaint_id": "BLIND-001",
+      "language": "English",
+      "category": "",
+      "raw_text": "I saw an ad on Instagram for a trading group. They added me to WhatsApp and told me to deposit money in the app at www.goldcrest-trade.com. I sent Rs 25,000 to UPI id vikram.trades88@okaxis and then they asked for more. Now the site is not opening and the person is not picking up his phone 9876 501 234.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "www.goldcrest-trade.com"
+        },
+        {
+          "type": "upi_id",
+          "value": "vikram.trades88@okaxis"
+        },
+        {
+          "type": "phone",
+          "value": "9876501234"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-002",
+      "language": "English",
+      "category": "",
+      "raw_text": "Got a call from someone saying he is from SBI customer care. He sent a link https://sbi-kyc-update.in/login and said my account will be blocked. I entered my details and Rs 48,200 was debited. His number was +91 90003 44556. Please block this site.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://sbi-kyc-update.in/login"
+        },
+        {
+          "type": "phone",
+          "value": "9000344556"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-003",
+      "language": "English",
+      "category": "",
+      "raw_text": "Fake job offer. Paid 3500 registration fee. Telegram @hr_careers_india_official and email hiring.desk2026@gmail.com",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "telegram",
+          "value": "hr_careers_india_official"
+        },
+        {
+          "type": "email",
+          "value": "hiring.desk2026@gmail.com"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-004",
+      "language": "English",
+      "category": "",
+      "raw_text": "Sir I am a retired teacher aged 63. My nephew told me to invest in crypto so I joined a group on telegram t.me/cryptoearn_daily_pro. The admin said double your money in 20 days. I transferred USDT 600 to wallet T8MZZix7yFzfgcTsdcvorrYqreVG1g68Ku and later 400 more. The Order no is ORD-77281930 and my Aadhaar ends with 4821. When I asked for withdrawal they said pay 18% tax. I also have a screenshot of their website cryptoearn-pro.net where the balance was shown. I request police to help me get back my money.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "telegram",
+          "value": "t.me/cryptoearn_daily_pro"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "T8MZZix7yFzfgcTsdcvorrYqreVG1g68Ku"
+        },
+        {
+          "type": "domain",
+          "value": "cryptoearn-pro.net"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-005",
+      "language": "English",
+      "category": "",
+      "raw_text": "I bought a mobile from an online shop on facebook page facebook.com/megamobiledeals.official paid Rs 9,999 via google pay to 8754 321 098. Never received the product. They blocked me.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "facebook",
+          "value": "facebook.com/megamobiledeals.official"
+        },
+        {
+          "type": "phone",
+          "value": "8754321098"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-006",
+      "language": "English",
+      "category": "",
+      "raw_text": "hi sir. loan app fraud. app name QuickCash Pro. they took photos from my phone and threatening to send to contacts. call came from wa.me/919123456780 and also mail them at support@quickcash-pro-loans.com . plz help",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "whatsapp",
+          "value": "wa.me/919123456780"
+        },
+        {
+          "type": "email",
+          "value": "support@quickcash-pro-loans.com"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-007",
+      "language": "English",
+      "category": "",
+      "raw_text": "Received sms: your electricity will be cut tonight, call 9944 112 233 immediately. I called and he asked me to download an app from http://tneb-bill-help.com/app.apk. After install, 22,000 gone from my account.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "phone",
+          "value": "9944112233"
+        },
+        {
+          "type": "url",
+          "value": "http://tneb-bill-help.com/app.apk"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-008",
+      "language": "English",
+      "category": "",
+      "raw_text": "Scammer is using instagram id @rahul_fx_signals and sent a payment QR. Paid to UPI rahulfxsignals@ybl Rs 12000. He also gave a second UPI id signal.payments@paytm",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "instagram",
+          "value": "rahul_fx_signals"
+        },
+        {
+          "type": "upi_id",
+          "value": "rahulfxsignals@ybl"
+        },
+        {
+          "type": "upi_id",
+          "value": "signal.payments@paytm"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-009",
+      "language": "English",
+      "category": "",
+      "raw_text": "I lost Rs 15,000 in an online fraud last week. The fraudster called me from an unknown number and spoke in Hindi. I do not remember the number and I deleted the chat by mistake. Please tell me what I should do now.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": []
+    },
+    {
+      "complaint_id": "BLIND-010",
+      "language": "English",
+      "category": "",
+      "raw_text": "pls check this website hxxps://lotto-mega-win[.]xyz/claim they said i won 25 lakh lottery and asked 6500 processing fee. After payment they stopped replying.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://lotto-mega-win.xyz/claim"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-011",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "எனக்கு இன்ஸ்டாகிராமில் ஒரு விளம்பரம் வந்தது. அதில் உள்ள இணையதளம் www.profitgrow-india.com வழியாக பணம் முதலீடு செய்தால் இரட்டிப்பு லாபம் என்று சொன்னார்கள். நான் 30,000 ரூபாய் ravi.invest@okhdfcbank என்ற UPI ஐடிக்கு அனுப்பினேன். இப்போது அவர்களை தொடர்பு கொள்ள முடியவில்லை.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "www.profitgrow-india.com"
+        },
+        {
+          "type": "upi_id",
+          "value": "ravi.invest@okhdfcbank"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-012",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "வாட்ஸ்அப் எண் 9047 556 612 இலிருந்து எனக்கு வேலை வாய்ப்பு செய்தி வந்தது. வீட்டிலிருந்தே வேலை என்று சொல்லி டெலிகிராம் குழுவில் சேர்த்தார்கள் https://t.me/+AbCdEf12GhIjK . முதலில் சிறிய தொகை லாபம் கொடுத்தார்கள், பிறகு 75,000 ரூபாய் கட்ட சொன்னார்கள்.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "whatsapp",
+          "value": "9047556612"
+        },
+        {
+          "type": "telegram",
+          "value": "https://t.me/+AbCdEf12GhIjK"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-013",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "போலி வங்கி இணையதளம் hdfc-secure-login.co.in மூலம் 18,500 ரூபாய் மோசடி.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "hdfc-secure-login.co.in"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-014",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "ஐயா, நான் ஒரு கல்லூரி மாணவன். ஆன்லைனில் பகுதி நேர வேலை என்று ஒரு செய்தி வந்தது. அதில் கொடுத்திருந்த லிங்க் https://taskpay-earn.online/register ஐ திறந்து பதிவு செய்தேன். முதலில் 200 ரூபாய் கொடுத்தார்கள். பிறகு பிரீமியம் டாஸ்க் என்று 15,000 ரூபாய் கட்ட சொன்னார்கள். நான் taskpay.admin@okicici என்ற ஐடிக்கும் 9500 ரூபாய் வேறு ஒரு எண் 7010 223 345 க்கும் அனுப்பினேன். எனது ஆர்டர் எண் TXN4455667788. தயவுசெய்து நடவடிக்கை எடுக்கவும்.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://taskpay-earn.online/register"
+        },
+        {
+          "type": "upi_id",
+          "value": "taskpay.admin@okicici"
+        },
+        {
+          "type": "phone",
+          "value": "7010223345"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-015",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "மின்வாரியத்தில் இருந்து பேசுவதாக ஒருவர் அழைத்தார். மின் இணைப்பு துண்டிக்கப்படும் என்று பயமுறுத்தி 9884 300 700 என்ற எண்ணுக்கு பணம் அனுப்ப சொன்னார். 4,800 ரூபாய் போனது.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "phone",
+          "value": "9884300700"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-016",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "ஃபேஸ்புக் பக்கம் facebook.com/chennai.gold.offers இல் தங்க நகை 50% தள்ளுபடி என்று பார்த்தேன். அவர்கள் கொடுத்த QR மூலம் 20,000 செலுத்தினேன். பொருள் வரவில்லை. மின்னஞ்சல் goldoffers.chennai@gmail.com",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "facebook",
+          "value": "facebook.com/chennai.gold.offers"
+        },
+        {
+          "type": "email",
+          "value": "goldoffers.chennai@gmail.com"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-017",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "டெலிகிராம் ஐடி @stock_guru_tamil என்பவர் பங்குச்சந்தை டிப்ஸ் தருவதாக சொல்லி 40,000 வாங்கினார். இப்போது பிளாக் செய்துவிட்டார்.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "telegram",
+          "value": "stock_guru_tamil"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-018",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "என் வங்கிக் கணக்கிலிருந்து இன்று காலை 12,000 ரூபாய் எனக்குத் தெரியாமல் எடுக்கப்பட்டுள்ளது. எந்த OTP யையும் நான் யாருடனும் பகிரவில்லை. தயவுசெய்து விசாரிக்கவும்.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": []
+    },
+    {
+      "complaint_id": "BLIND-019",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "ஒரு இணையதளம் bitmax-earn.io இல் கிரிப்டோ முதலீடு செய்தேன். என் பணத்தை இந்த வாலட்டுக்கு அனுப்பச் சொன்னார்கள்: bc1qxuql5deskkcy49jjafnphham9el8mles67pwgr",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "bitmax-earn.io"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "bc1qxuql5deskkcy49jjafnphham9el8mles67pwgr"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-020",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "லோன் ஆப் மிரட்டல். அவர்கள் 8870 112 334 என்ற எண்ணிலிருந்து அழைத்தார்கள். ஆப் இணையதளம் instaloan-fast.in. என் புகைப்படத்தை மார்பிங் செய்து அனுப்புவோம் என்று மிரட்டினார்கள்.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "phone",
+          "value": "8870112334"
+        },
+        {
+          "type": "domain",
+          "value": "instaloan-fast.in"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-021",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "Sir naan oru fake trading app la 60000 pottu ematharuken. App link https://primewealth-fx.com/download . Avanga WhatsApp la 9361 200 100 number la pesinanga. UPI id primewealth@axl ku pay panna sonnanga.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://primewealth-fx.com/download"
+        },
+        {
+          "type": "whatsapp",
+          "value": "9361200100"
+        },
+        {
+          "type": "upi_id",
+          "value": "primewealth@axl"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-022",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "instagram la oru ponnu madhiri account follow panni love pesi money kekkuranga. id : sweetpriya_chennai . 5000 gpay panniten 9500 678 123 ku. ippo block pannitanga",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "instagram",
+          "value": "sweetpriya_chennai"
+        },
+        {
+          "type": "phone",
+          "value": "9500678123"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-023",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "job scam sir. HR nu solli mail anupunanga: careers@infosys-hiring-portal.com . 4500 registration fee pay panna sonnanga. paid to infosys.hr2026@okaxis. aprm phone eduka maatranga",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "email",
+          "value": "careers@infosys-hiring-portal.com"
+        },
+        {
+          "type": "upi_id",
+          "value": "infosys.hr2026@okaxis"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-024",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "online shopping fraud. site: bestdealz-mart.shop",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "bestdealz-mart.shop"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-025",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "Vanakkam sir, en peru Suresh. Naan oru WhatsApp group la join panniten, andha group la daily stock tips kudupanga. Group admin number +91 98765 43210 nu irukku. Avanga solli oru app download panna sonnanga, link http://sharepro-ipo.in/app . Andha app la 1,20,000 invest panniten. Withdrawal podum pothu tax nu solli innum 30,000 kekkuranga. Telegram la kooda @sharepro_support nu oru id irukku. Naan avangaluku email panna try panninen support@sharepro-ipo.in . Please action edunga.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "phone",
+          "value": "9876543210"
+        },
+        {
+          "type": "url",
+          "value": "http://sharepro-ipo.in/app"
+        },
+        {
+          "type": "telegram",
+          "value": "sharepro_support"
+        },
+        {
+          "type": "email",
+          "value": "support@sharepro-ipo.in"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-026",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "gpay la 2500 anuppitten wrong ah. avan return panna maatran. avan number 98 40 12 23 34",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "phone",
+          "value": "9840122334"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-027",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "telegram la @quick_money_tamil nu oru channel. avanga scheme: 5000 potta 15000 tharuvanga nu. naan 5000 pottaen upi : quickmoney.tn@ibl . ippo channel delete pannitanga",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "telegram",
+          "value": "quick_money_tamil"
+        },
+        {
+          "type": "upi_id",
+          "value": "quickmoney.tn@ibl"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-028",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "facebook page la 'Chennai Cheap Bikes' nu irukku, link fb.com/chennaicheapbikes . advance 8000 pottaen. bike varala. phone switch off. contact no 7305 998 877",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "facebook",
+          "value": "fb.com/chennaicheapbikes"
+        },
+        {
+          "type": "phone",
+          "value": "7305998877"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND-029",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "sir en account la irundhu 3200 rupees debit aagirukku. naan entha link layum click pannala. bank customer care kitta poga try panninen but line busy. enna pannanum?",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": []
+    },
+    {
+      "complaint_id": "BLIND-030",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "yaro call pannitu police nu solli bayamuruthinanga. naan phone vechuten. idhu fraud ah nu doubt. pls guide.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": []
+    }
+  ]
+}

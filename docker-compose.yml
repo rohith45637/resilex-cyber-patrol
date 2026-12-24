@@ -1,0 +1,75 @@
+# RESILEX Local Docker Compose Setup
+# Binds exposed services to localhost (127.0.0.1) only.
+# Standard local dev can also use run.bat (Windows) or run.sh (Linux/WSL2).
+
+services:
+  backend:
+    image: python:3.13-slim
+    container_name: resilex-backend
+    working_dir: /app/backend
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "127.0.0.1:${APP_PORT:-8001}:8000"
+    env_file:
+      - .env
+    environment:
+      - APP_HOST=0.0.0.0
+      - APP_PORT=8000
+      - DATABASE_URL=sqlite:////app/data/db/resilex.db
+      # Connect to Ollama running locally on the host machine:
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./backend:/app/backend
+      - ./config:/app/config:ro
+      - ./data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    image: node:20-alpine
+    container_name: resilex-frontend
+    working_dir: /app/frontend
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+    ports:
+      - "127.0.0.1:5173:5173"
+    environment:
+      - VITE_API_PROXY_TARGET=http://backend:8000
+    volumes:
+      - ./frontend:/app/frontend
+      - /app/frontend/node_modules
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # Optional: Sandboxed Playwright browser container (Phase 4+)
+  # Start explicitly with: docker compose --profile sandbox up -d playwright-sandbox
+  playwright-sandbox:
+    image: mcr.microsoft.com/playwright:v1.50.0-jammy
+    container_name: resilex-playwright-sandbox
+    profiles: ["sandbox"]
+    command: ["sleep", "infinity"]
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=256m
+    shm_size: "512m"
+
+  # Optional: Containerised local Ollama if not running Ollama natively on localhost
+  # Start explicitly with: docker compose --profile ollama up -d ollama
+  # ollama:
+  #   image: ollama/ollama:latest
+  #   container_name: resilex-ollama
+  #   profiles: ["ollama"]
+  #   ports:
+  #     - "127.0.0.1:11434:11434"
+  #   volumes:
+  #     - ollama_data:/root/.ollama
+  #   restart: unless-stopped
+
+# volumes:
+#   ollama_data:

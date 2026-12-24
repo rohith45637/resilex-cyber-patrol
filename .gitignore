@@ -1,0 +1,44 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+backend/.venv/
+.venv/
+venv/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+
+# Local runtime data & evidence (keep folder structure via .gitkeep)
+data/db/*.db
+data/db/*.sqlite
+data/db/*.sqlite3
+data/evidence/*
+!data/evidence/.gitkeep
+data/feeds/*
+!data/feeds/.gitkeep
+data/notices/*
+!data/notices/.gitkeep
+data/sample/*.xlsx
+data/sample/*.csv
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

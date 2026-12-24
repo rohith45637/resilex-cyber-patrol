@@ -1,0 +1,431 @@
+[
+  {
+    "complaint_id": "BLIND2-001",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "url",
+        "value": "bit.ly/amz-refund-9x2"
+      },
+      {
+        "type": "domain",
+        "value": "bit.ly"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-002",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "whatsapp",
+        "value": "chat.whatsapp.com/KfT8x2LmQwErTyUiOp12"
+      },
+      {
+        "type": "domain",
+        "value": "nse-ipo-apply.in"
+      },
+      {
+        "type": "upi_id",
+        "value": "ipo.subscription@okaxis"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-003",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "phone",
+        "value": "+918123456789"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-004",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "facebook",
+        "value": "facebook.com/profile.php?id=100089234561234"
+      },
+      {
+        "type": "phone",
+        "value": "+917000123456"
+      },
+      {
+        "type": "email",
+        "value": "customs.clearance.uk@outlook.com"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-005",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "instagram",
+        "value": "instagram.com/luxury_watches_india"
+      },
+      {
+        "type": "phone",
+        "value": "+919944055667"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-006",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "url",
+        "value": "http://rupee-magic.loan/apply?ref=782"
+      },
+      {
+        "type": "domain",
+        "value": "rupee-magic.loan"
+      },
+      {
+        "type": "phone",
+        "value": "+919003888999"
+      },
+      {
+        "type": "phone",
+        "value": "+919003888777"
+      },
+      {
+        "type": "email",
+        "value": "grievance@rupee-magic.loan"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-007",
+    "language": "English",
+    "indicators": []
+  },
+  {
+    "complaint_id": "BLIND2-008",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "telegram",
+        "value": "@earn_daily_bot"
+      },
+      {
+        "type": "telegram",
+        "value": "t.me/earn_daily_official"
+      },
+      {
+        "type": "email",
+        "value": "earnings.team@protonmail.com"
+      },
+      {
+        "type": "crypto_wallet",
+        "value": "1B4FayitHJTBbHkfBE2goqjjR4JPaaSQ7h"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-009",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "domain",
+        "value": "kyc-verify-axis.com"
+      },
+      {
+        "type": "domain",
+        "value": "axisbank-secure.in"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-010",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "url",
+        "value": "dtdc-redelivery.top/track"
+      },
+      {
+        "type": "domain",
+        "value": "dtdc-redelivery.top"
+      },
+      {
+        "type": "upi_id",
+        "value": "dtdc.redelivery@paytm"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-011",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "whatsapp",
+        "value": "9944012121"
+      },
+      {
+        "type": "upi_id",
+        "value": "bharath.kumar92@ybl"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-012",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "facebook",
+        "value": "facebook.com/tn.silks.offers"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-013",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "url",
+        "value": "https://win-big-ludo.fun/bonus"
+      },
+      {
+        "type": "domain",
+        "value": "win-big-ludo.fun"
+      },
+      {
+        "type": "phone",
+        "value": "+918056700800"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-014",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "telegram",
+        "value": "t.me/tamil_jobs_daily"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-015",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "instagram",
+        "value": "@fashion_queen_chn"
+      },
+      {
+        "type": "upi_id",
+        "value": "fashionqueen@okhdfcbank"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-016",
+    "language": "Tamil",
+    "indicators": []
+  },
+  {
+    "complaint_id": "BLIND2-017",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "domain",
+        "value": "tnpsc-jobs-apply.co.in"
+      },
+      {
+        "type": "email",
+        "value": "recruitment@tnpsc-jobs-apply.co.in"
+      },
+      {
+        "type": "phone",
+        "value": "+919150440330"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-018",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "telegram",
+        "value": "@btc_mining_tn"
+      },
+      {
+        "type": "crypto_wallet",
+        "value": "0x8f622479d0a2ffdca13aad4bd88b6b4d629d0728"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-019",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "whatsapp",
+        "value": "wa.me/919025611223"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-020",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "domain",
+        "value": "rummy-cash-king.com"
+      },
+      {
+        "type": "phone",
+        "value": "+919843210987"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-021",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "instagram",
+        "value": "instagram.com/gold_savings_tn"
+      },
+      {
+        "type": "url",
+        "value": "goldsavings.tech/app"
+      },
+      {
+        "type": "domain",
+        "value": "goldsavings.tech"
+      },
+      {
+        "type": "upi_id",
+        "value": "gsavings@okicici"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-022",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "whatsapp",
+        "value": "7358901234"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-023",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "phone",
+        "value": "+919363014444"
+      },
+      {
+        "type": "upi_id",
+        "value": "customsdubai@oksbi"
+      },
+      {
+        "type": "upi_id",
+        "value": "customs.gift@axl"
+      },
+      {
+        "type": "email",
+        "value": "dubai.gifts2026@gmail.com"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-024",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "url",
+        "value": "https://secure-hdfc-netbanking.live"
+      },
+      {
+        "type": "domain",
+        "value": "secure-hdfc-netbanking.live"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-025",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "telegram",
+        "value": "@taskpay_india_bot"
+      },
+      {
+        "type": "upi_id",
+        "value": "taskpay.in@ybl"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-026",
+    "language": "Tanglish",
+    "indicators": []
+  },
+  {
+    "complaint_id": "BLIND2-027",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "phone",
+        "value": "+918056711223"
+      },
+      {
+        "type": "email",
+        "value": "legal@fastcash-india.in"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-028",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "domain",
+        "value": "bestprice-electronics.shop"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-029",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "whatsapp",
+        "value": "7092334455"
+      },
+      {
+        "type": "url",
+        "value": "https://bit.ly/3xYz9Pq"
+      },
+      {
+        "type": "domain",
+        "value": "bit.ly"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND2-030",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "domain",
+        "value": "cryptoking-tn.net"
+      },
+      {
+        "type": "whatsapp",
+        "value": "chat.whatsapp.com/HaB3cD4eF5gH6iJ7kL8mN9"
+      }
+    ]
+  }
+]

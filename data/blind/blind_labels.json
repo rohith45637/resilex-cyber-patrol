@@ -1,0 +1,682 @@
+{
+  "version": "1.0",
+  "source": "data/blind/blind_cases.xlsx",
+  "total_complaints": 30,
+  "language_counts": {
+    "English": 10,
+    "Tamil": 10,
+    "Tanglish": 10
+  },
+  "category_counts": {},
+  "complaints": [
+    {
+      "complaint_id": "BLIND2-001",
+      "language": "English",
+      "category": "",
+      "raw_text": "Dear sir, a person called himself Mr Arun from Amazon helpline said refund of Rs 2,999 pending and sent me a link bit.ly/amz-refund-9x2 . Then I received 3 OTP and Rs 37,450 got debited from my SBI account on 14.12.2026 at 11.45 am. Txn ref 4521098765 .",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "bit.ly/amz-refund-9x2"
+        },
+        {
+          "type": "domain",
+          "value": "bit.ly"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-002",
+      "language": "English",
+      "category": "",
+      "raw_text": "I was added to a whatsapp group 'Stock Millionaires' via https://chat.whatsapp.com/KfT8x2LmQwErTyUiOp12 . Admin asked to install app from www.nse-ipo-apply.in and pay subscription Rs 4999 on UPI id: ipo.subscription@okaxis. After that I found they have no SEBI registration.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "whatsapp",
+          "value": "chat.whatsapp.com/KfT8x2LmQwErTyUiOp12"
+        },
+        {
+          "type": "domain",
+          "value": "nse-ipo-apply.in"
+        },
+        {
+          "type": "upi_id",
+          "value": "ipo.subscription@okaxis"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-003",
+      "language": "English",
+      "category": "",
+      "raw_text": "fraud on olx. paid 6000 to 8 1 2 3 4 5 6 7 8 9 . guy blocked me",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "phone",
+          "value": "+918123456789"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-004",
+      "language": "English",
+      "category": "",
+      "raw_text": "My name is Priya, 29, I work in an IT company in Chennai. I met a man on Facebook, his profile is facebook.com/profile.php?id=100089234561234 who said he is a doctor in UK. After 2 months he said he sent a gift parcel and a customs team called me from +91 70001 23456 asking 45,000 for clearance. I paid it. Later they also wrote to me from customs.clearance.uk@outlook.com. I understood it is a fraud only after my friend told me.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "facebook",
+          "value": "facebook.com/profile.php?id=100089234561234"
+        },
+        {
+          "type": "phone",
+          "value": "+917000123456"
+        },
+        {
+          "type": "email",
+          "value": "customs.clearance.uk@outlook.com"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-005",
+      "language": "English",
+      "category": "",
+      "raw_text": "Hi, I got a message on Instagram from instagram.com/luxury_watches_india offering branded watches at 70% off. Paid Rs 5,500 by PhonePe to 99440 55667. They are not responding. Please block the page.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "instagram",
+          "value": "instagram.com/luxury_watches_india"
+        },
+        {
+          "type": "phone",
+          "value": "+919944055667"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-006",
+      "language": "English",
+      "category": "",
+      "raw_text": "pls help. loan app 'Rupee Magic' sent link http://rupee-magic.loan/apply?ref=782 then their agents threatened me from 91-9003 888 999 and 9003 888 777 and said my morphed photos will be sent to my contacts. email for complaint: grievance@rupee-magic.loan",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "http://rupee-magic.loan/apply?ref=782"
+        },
+        {
+          "type": "domain",
+          "value": "rupee-magic.loan"
+        },
+        {
+          "type": "phone",
+          "value": "+919003888999"
+        },
+        {
+          "type": "phone",
+          "value": "+919003888777"
+        },
+        {
+          "type": "email",
+          "value": "grievance@rupee-magic.loan"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-007",
+      "language": "English",
+      "category": "",
+      "raw_text": "Today 22/12/2026 at 3:30 pm I received an SMS with Ref No 7788990011 and Aadhaar 4567 8901 2345 asking KYC update. Vehicle TN 09 AB 1234. I did not click anything but I want to report. Pincode 600042. Attached screenshot.jpg and bank_statement.pdf",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": []
+    },
+    {
+      "complaint_id": "BLIND2-008",
+      "language": "English",
+      "category": "",
+      "raw_text": "Scammers are using telegram username @earn_daily_bot and channel https://t.me/earn_daily_official . Also email earnings.team@protonmail.com . They told me to send BTC to 1B4FayitHJTBbHkfBE2goqjjR4JPaaSQ7h",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "telegram",
+          "value": "@earn_daily_bot"
+        },
+        {
+          "type": "telegram",
+          "value": "t.me/earn_daily_official"
+        },
+        {
+          "type": "email",
+          "value": "earnings.team@protonmail.com"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "1B4FayitHJTBbHkfBE2goqjjR4JPaaSQ7h"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-009",
+      "language": "English",
+      "category": "",
+      "raw_text": "malicious site: kyc-verify-axis[.]com and also axisbank-secure(.)in were used. Both asked card details. Dont know who is behind.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "kyc-verify-axis.com"
+        },
+        {
+          "type": "domain",
+          "value": "axisbank-secure.in"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-010",
+      "language": "English",
+      "category": "",
+      "raw_text": "Fake courier fraud. DTDC parcel stuck msg with link dtdc-redelivery.top/track. paid Rs 49 via Paytm QR; UPI of receiver: dtdc.redelivery@paytm. Then 18,000 debited.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "dtdc-redelivery.top/track"
+        },
+        {
+          "type": "domain",
+          "value": "dtdc-redelivery.top"
+        },
+        {
+          "type": "upi_id",
+          "value": "dtdc.redelivery@paytm"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-011",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "எனக்கு 99440 12121 என்ற எண்ணிலிருந்து வாட்ஸ்அப்பில் மெசேஜ் வந்தது. எனது மகன் விபத்தில் சிக்கிவிட்டான் உடனே பணம் அனுப்புங்கள் என்று சொல்லி 30,000 ரூபாய் bharath.kumar92@ybl க்கு அனுப்ப சொன்னார்கள்.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "whatsapp",
+          "value": "9944012121"
+        },
+        {
+          "type": "upi_id",
+          "value": "bharath.kumar92@ybl"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-012",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "முகநூலில் facebook.com/tn.silks.offers என்ற பக்கத்தில் பட்டுப்புடவை விளம்பரம் பார்த்து 8,500 ரூபாய் செலுத்தினேன். புடவை வரவில்லை.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "facebook",
+          "value": "facebook.com/tn.silks.offers"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-013",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "வணக்கம் ஐயா. நான் ஒரு விவசாயி. என் பேரன் ஆன்லைன் கேம் விளையாடும் போது ஒரு லிங்க் வந்தது https://win-big-ludo.fun/bonus . அதில் 500 ரூபாய் போட்டால் 5000 தருவதாக சொன்னார்கள். என் பேரன் என் ATM கார்டு விவரங்களை கொடுத்துவிட்டான். 62,000 ரூபாய் எடுக்கப்பட்டது. பணம் எடுத்ததாக வந்த SMS இல் 8056 700 800 என்ற எண் இருந்தது. தயவுசெய்து உதவுங்கள்.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://win-big-ludo.fun/bonus"
+        },
+        {
+          "type": "domain",
+          "value": "win-big-ludo.fun"
+        },
+        {
+          "type": "phone",
+          "value": "+918056700800"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-014",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "டெலிகிராம் குழு t.me/tamil_jobs_daily பணம் வாங்கி ஏமாற்றினார்கள்",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "telegram",
+          "value": "t.me/tamil_jobs_daily"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-015",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "இன்ஸ்டாகிராம் @fashion_queen_chn என்ற கணக்கு மூலம் உடை வாங்கினேன். upi: fashionqueen@okhdfcbank 2,200 அனுப்பினேன். பொருள் வரவில்லை, பிளாக் செய்தார்கள்.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "instagram",
+          "value": "@fashion_queen_chn"
+        },
+        {
+          "type": "upi_id",
+          "value": "fashionqueen@okhdfcbank"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-016",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "யாரோ என் பெயரில் கடன் வாங்கியிருப்பதாக வங்கியிலிருந்து கடிதம் வந்தது. கடன் எண் 5500 7788 9900. நான் எந்த கடனும் வாங்கவில்லை. விசாரிக்கவும்.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": []
+    },
+    {
+      "complaint_id": "BLIND2-017",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "மோசடி இணையதளம் tnpsc-jobs-apply.co.in . அவர்கள் அனுப்பிய மின்னஞ்சல் recruitment@tnpsc-jobs-apply.co.in . விண்ணப்ப கட்டணம் 1,200 ரூபாய் 9150 440 330 என்ற எண்ணுக்கு Google Pay செய்தேன்.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "tnpsc-jobs-apply.co.in"
+        },
+        {
+          "type": "email",
+          "value": "recruitment@tnpsc-jobs-apply.co.in"
+        },
+        {
+          "type": "phone",
+          "value": "+919150440330"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-018",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "பிட்காயின் முதலீடு: டெலிகிராம் @btc_mining_tn வழியாக தொடர்பு. அவர்கள் கொடுத்த வாலட் 0x8f622479d0a2ffdca13aad4bd88b6b4d629d0728",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "telegram",
+          "value": "@btc_mining_tn"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "0x8f622479d0a2ffdca13aad4bd88b6b4d629d0728"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-019",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "வாட்ஸ்அப் லிங்க் wa.me/919025611223 மூலம் தொடர்பு கொண்டார்கள். வீட்டிலிருந்தே வேலை என்று சொல்லி 6,000 ரூபாய் வாங்கினார்கள்.",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "whatsapp",
+          "value": "wa.me/919025611223"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-020",
+      "language": "Tamil",
+      "category": "",
+      "raw_text": "ஆன்லைன் ரம்மி ஆப் இணையதளம் rummy-cash-king.com . போனில் அழைத்தவர் எண் 098432 10987 நான் 20,000 இழந்தேன்",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "rummy-cash-king.com"
+        },
+        {
+          "type": "phone",
+          "value": "+919843210987"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-021",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "sir oru fake gold investment page nadathuranga. insta page instagram.com/gold_savings_tn la ad paathu join panninen. app link: goldsavings.tech/app . 15000 potten upi gsavings@okicici ku",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "instagram",
+          "value": "instagram.com/gold_savings_tn"
+        },
+        {
+          "type": "url",
+          "value": "goldsavings.tech/app"
+        },
+        {
+          "type": "domain",
+          "value": "goldsavings.tech"
+        },
+        {
+          "type": "upi_id",
+          "value": "gsavings@okicici"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-022",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "anna naan food delivery job nu oru ad paathu register panniten. avan WhatsApp number 7358 90 1234 la contact pannan. 2500 security deposit gpay pannen. ippo number switched off",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "whatsapp",
+          "value": "7358901234"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-023",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "Sir en fiancee nu solli oru ponnu facebook la pesinanga profile peru Meena R. Avanga solli dubai la irundhu gift anuppuranga nu. Customs duty nu solli 3 time pay panna sonnanga: 12000 to 9 3 6 3 0 1 4 4 4 4 apram 25000 to customsdubai@oksbi . kadaisiya 40000 to customs.gift@axl . Naan ellam panniten but gift varala. Avanga mail id dubai.gifts2026@gmail.com . Please enna panrathu nu sollunga",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "phone",
+          "value": "+919363014444"
+        },
+        {
+          "type": "upi_id",
+          "value": "customsdubai@oksbi"
+        },
+        {
+          "type": "upi_id",
+          "value": "customs.gift@axl"
+        },
+        {
+          "type": "email",
+          "value": "dubai.gifts2026@gmail.com"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-024",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "link: https://secure-hdfc-netbanking.live pls block",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://secure-hdfc-netbanking.live"
+        },
+        {
+          "type": "domain",
+          "value": "secure-hdfc-netbanking.live"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-025",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "telegram la oru bot @taskpay_india_bot nu irukku. daily 1000 earn panalam nu sonnanga. naan 3 vaati 2000 anupinen UPI : taskpay.in@ybl. ippo bot respond pannala",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "telegram",
+          "value": "@taskpay_india_bot"
+        },
+        {
+          "type": "upi_id",
+          "value": "taskpay.in@ybl"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-026",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "sir en phone ku oru unknown call vandhuchu. avanga OTP kettaanga. naan share pannala. but yen number ah therinjathu nu doubt. TRAI complaint number 1909 ku call pannen but connect aagala. Idhu safe ah?",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": []
+    },
+    {
+      "complaint_id": "BLIND2-027",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "sir app peru FastCash. app la loan eduthen 5000. 7 days la 9500 kattunnu mirattaranga. unga contacts ku message anuppuvom nu. call vandhathu +91 80567 11223 la irundhu. complaint mail: legal@fastcash-india.in",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "phone",
+          "value": "+918056711223"
+        },
+        {
+          "type": "email",
+          "value": "legal@fastcash-india.in"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-028",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "oru website kandupidichen: www.bestprice-electronics.shop fake. enga ooru kadai madhiri photo potrukkanga. 4 laptop order panna 1,20,000 pay panninen account la. adhuku apram website close",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "bestprice-electronics.shop"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-029",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "unknown number 70 92 33 44 55 irundhu whatsapp la msg vandhuchu: 'Hi, your parcel ready'. link https://bit.ly/3xYz9Pq click panninen. appo ipo phone hack aagiduchu pola",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "whatsapp",
+          "value": "7092334455"
+        },
+        {
+          "type": "url",
+          "value": "https://bit.ly/3xYz9Pq"
+        },
+        {
+          "type": "domain",
+          "value": "bit.ly"
+        }
+      ]
+    },
+    {
+      "complaint_id": "BLIND2-030",
+      "language": "Tanglish",
+      "category": "",
+      "raw_text": "sir ennoda friend oru crypto scheme sonnaan. website cryptoking-tn.net . whatsapp group link https://chat.whatsapp.com/HaB3cD4eF5gH6iJ7kL8mN9 . 10000 potta 30000 nu. naan innum pottala. idhu scam ah nu check pannunga",
+      "suspect_fields": {
+        "suspect_url": "",
+        "suspect_payment": "",
+        "suspect_social": "",
+        "suspect_phone": ""
+      },
+      "indicators": [
+        {
+          "type": "domain",
+          "value": "cryptoking-tn.net"
+        },
+        {
+          "type": "whatsapp",
+          "value": "chat.whatsapp.com/HaB3cD4eF5gH6iJ7kL8mN9"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2739 @@
+{
+  "version": "1.0",
+  "source": "data/sample/complaints.xlsx",
+  "total_complaints": 80,
+  "language_counts": {
+    "English": 28,
+    "Tamil": 26,
+    "Tanglish": 26
+  },
+  "category_counts": {
+    "crypto-only": 16,
+    "fake bank login": 16,
+    "fake investment": 16,
+    "job scam": 16,
+    "loan app": 16
+  },
+  "complaints": [
+    {
+      "complaint_id": "NCRP-2026-TN-0001",
+      "language": "English",
+      "category": "fake investment",
+      "raw_text": "Complainant from Chennai was added to a stock tips group run by @vip_fastprofit_demo and convinced to register on https://fastprofit-india.example/vip-join (FastProfit VIP Trading) for guaranteed 3x IPO profits. Transferred INR 45000 via UPI to fastprofit.desk@ybl. Suspect contacted from +91-9000000101 and blocked withdrawal citing institutional tax.",
+      "suspect_fields": {
+        "suspect_url": "https://fastprofit-india.example/vip-join",
+        "suspect_payment": "fastprofit.desk@ybl",
+        "suspect_social": "@vip_fastprofit_demo",
+        "suspect_phone": "+91-9000000101"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://fastprofit-india.example/vip-join"
+        },
+        {
+          "type": "domain",
+          "value": "fastprofit-india.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "fastprofit.desk@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@vip_fastprofit_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000101"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0002",
+      "language": "English",
+      "category": "fake investment",
+      "raw_text": "Victim saw a high-return trading ad and messaged @tn_stock_tips_demo on Telegram. Suspect shared https://tn-wealthclub.example/ipo-allotment showing fake profit dashboard under TN WealthClub Institutional IPO and instructed deposits of Rs.120000 to UPI ID vip.wealth99@okicici. Calls to +91-9000000102 went unanswered after payment.",
+      "suspect_fields": {
+        "suspect_url": "https://tn-wealthclub.example/ipo-allotment",
+        "suspect_payment": "vip.wealth99@okicici",
+        "suspect_social": "@tn_stock_tips_demo",
+        "suspect_phone": "+91-9000000102"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://tn-wealthclub.example/ipo-allotment"
+        },
+        {
+          "type": "domain",
+          "value": "tn-wealthclub.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "vip.wealth99@okicici"
+        },
+        {
+          "type": "telegram",
+          "value": "@tn_stock_tips_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000102"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0003",
+      "language": "English",
+      "category": "fake investment",
+      "raw_text": "Complainant from Madurai was added to a stock tips group run by @alpha_mentor_demo and convinced to register on https://nse-vip-desk.example/app-login (NSE VIP Desk Demo) for guaranteed 3x IPO profits. Transferred INR 85000 via UPI to alpha.trade.in@paytm. Suspect contacted from +91-9000000103 and blocked withdrawal citing institutional tax.",
+      "suspect_fields": {
+        "suspect_url": "https://nse-vip-desk.example/app-login",
+        "suspect_payment": "alpha.trade.in@paytm",
+        "suspect_social": "@alpha_mentor_demo",
+        "suspect_phone": "+91-9000000103"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://nse-vip-desk.example/app-login"
+        },
+        {
+          "type": "domain",
+          "value": "nse-vip-desk.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "alpha.trade.in@paytm"
+        },
+        {
+          "type": "telegram",
+          "value": "@alpha_mentor_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000103"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0004",
+      "language": "English",
+      "category": "fake investment",
+      "raw_text": "Victim saw a high-return trading ad and messaged @bullrun_desk_demo on Telegram. Suspect shared https://bharat-alpha-trade.example/margin showing fake profit dashboard under Bharat Alpha Trade and instructed deposits of Rs.250000 to UPI ID bullrun.margin@oksbi. Calls to +91-9000000104 went unanswered after payment.",
+      "suspect_fields": {
+        "suspect_url": "https://bharat-alpha-trade.example/margin",
+        "suspect_payment": "bullrun.margin@oksbi",
+        "suspect_social": "@bullrun_desk_demo",
+        "suspect_phone": "+91-9000000104"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://bharat-alpha-trade.example/margin"
+        },
+        {
+          "type": "domain",
+          "value": "bharat-alpha-trade.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "bullrun.margin@oksbi"
+        },
+        {
+          "type": "telegram",
+          "value": "@bullrun_desk_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000104"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0005",
+      "language": "English",
+      "category": "fake investment",
+      "raw_text": "Complainant from Salem was added to a stock tips group run by @vip_fastprofit_demo and convinced to register on https://bullrun-pro.example/daily-returns (BullRun Pro Equity) for guaranteed 3x IPO profits. Transferred INR 62000 via UPI to profit.club07@axl. Suspect contacted from +91-9000000105 and blocked withdrawal citing institutional tax.",
+      "suspect_fields": {
+        "suspect_url": "https://bullrun-pro.example/daily-returns",
+        "suspect_payment": "profit.club07@axl",
+        "suspect_social": "@vip_fastprofit_demo",
+        "suspect_phone": "+91-9000000105"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://bullrun-pro.example/daily-returns"
+        },
+        {
+          "type": "domain",
+          "value": "bullrun-pro.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "profit.club07@axl"
+        },
+        {
+          "type": "telegram",
+          "value": "@vip_fastprofit_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000105"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0006",
+      "language": "English",
+      "category": "fake investment",
+      "raw_text": "Victim saw a high-return trading ad and messaged @tn_stock_tips_demo on Telegram. Suspect shared https://fastprofit-india.example/vip-join showing fake profit dashboard under FastProfit VIP Trading and instructed deposits of Rs.175000 to UPI ID fastprofit.desk@ybl. Calls to +91-9000000106 went unanswered after payment.",
+      "suspect_fields": {
+        "suspect_url": "https://fastprofit-india.example/vip-join",
+        "suspect_payment": "fastprofit.desk@ybl",
+        "suspect_social": "@tn_stock_tips_demo",
+        "suspect_phone": "+91-9000000106"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://fastprofit-india.example/vip-join"
+        },
+        {
+          "type": "domain",
+          "value": "fastprofit-india.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "fastprofit.desk@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@tn_stock_tips_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000106"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0007",
+      "language": "Tamil",
+      "category": "fake investment",
+      "raw_text": "Erode பகுதியைச் சேர்ந்த புகார்தாரர் @alpha_mentor_demo என்ற டெலிகிராம் கணக்கு மூலம் TN WealthClub Institutional IPO செயலியில் தினசரி 3 மடங்கு லாபம் என நம்பி https://tn-wealthclub.example/ipo-allotment இணையதளத்தில் இணைந்தார். மொத்தம் ரூ.95000 தொகையை vip.wealth99@okicici என்ற UPI முகவரிக்கு அனுப்பிய பின் +91-9000000107 எண் அணைக்கப்பட்டது.",
+      "suspect_fields": {
+        "suspect_url": "https://tn-wealthclub.example/ipo-allotment",
+        "suspect_payment": "vip.wealth99@okicici",
+        "suspect_social": "@alpha_mentor_demo",
+        "suspect_phone": "+91-9000000107"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://tn-wealthclub.example/ipo-allotment"
+        },
+        {
+          "type": "domain",
+          "value": "tn-wealthclub.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "vip.wealth99@okicici"
+        },
+        {
+          "type": "telegram",
+          "value": "@alpha_mentor_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000107"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0008",
+      "language": "Tamil",
+      "category": "fake investment",
+      "raw_text": "பங்குச் சந்தை VIP குழு எனக் கூறி @bullrun_desk_demo மூலம் https://nse-vip-desk.example/app-login இணைப்பு அனுப்பப்பட்டது. உறுதியான IPO ஒதுக்கீடு கிடைக்கும் என நம்பி alpha.trade.in@paytm க்கு ரூ.310000 செலுத்தினேன். பணம் திரும்பக் கேட்டபோது +91-9000000108 எண்ணில் தொடர்பு கொள்ள முடியவில்லை.",
+      "suspect_fields": {
+        "suspect_url": "https://nse-vip-desk.example/app-login",
+        "suspect_payment": "alpha.trade.in@paytm",
+        "suspect_social": "@bullrun_desk_demo",
+        "suspect_phone": "+91-9000000108"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://nse-vip-desk.example/app-login"
+        },
+        {
+          "type": "domain",
+          "value": "nse-vip-desk.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "alpha.trade.in@paytm"
+        },
+        {
+          "type": "telegram",
+          "value": "@bullrun_desk_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000108"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0009",
+      "language": "Tamil",
+      "category": "fake investment",
+      "raw_text": "Thanjavur பகுதியைச் சேர்ந்த புகார்தாரர் @vip_fastprofit_demo என்ற டெலிகிராம் கணக்கு மூலம் Bharat Alpha Trade செயலியில் தினசரி 3 மடங்கு லாபம் என நம்பி https://bharat-alpha-trade.example/margin இணையதளத்தில் இணைந்தார். மொத்தம் ரூ.45000 தொகையை bullrun.margin@oksbi என்ற UPI முகவரிக்கு அனுப்பிய பின் +91-9000000109 எண் அணைக்கப்பட்டது.",
+      "suspect_fields": {
+        "suspect_url": "https://bharat-alpha-trade.example/margin",
+        "suspect_payment": "bullrun.margin@oksbi",
+        "suspect_social": "@vip_fastprofit_demo",
+        "suspect_phone": "+91-9000000109"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://bharat-alpha-trade.example/margin"
+        },
+        {
+          "type": "domain",
+          "value": "bharat-alpha-trade.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "bullrun.margin@oksbi"
+        },
+        {
+          "type": "telegram",
+          "value": "@vip_fastprofit_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000109"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0010",
+      "language": "Tamil",
+      "category": "fake investment",
+      "raw_text": "பங்குச் சந்தை VIP குழு எனக் கூறி @tn_stock_tips_demo மூலம் https://bullrun-pro.example/daily-returns இணைப்பு அனுப்பப்பட்டது. உறுதியான IPO ஒதுக்கீடு கிடைக்கும் என நம்பி profit.club07@axl க்கு ரூ.120000 செலுத்தினேன். பணம் திரும்பக் கேட்டபோது +91-9000000110 எண்ணில் தொடர்பு கொள்ள முடியவில்லை.",
+      "suspect_fields": {
+        "suspect_url": "https://bullrun-pro.example/daily-returns",
+        "suspect_payment": "profit.club07@axl",
+        "suspect_social": "@tn_stock_tips_demo",
+        "suspect_phone": "+91-9000000110"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://bullrun-pro.example/daily-returns"
+        },
+        {
+          "type": "domain",
+          "value": "bullrun-pro.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "profit.club07@axl"
+        },
+        {
+          "type": "telegram",
+          "value": "@tn_stock_tips_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000110"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0011",
+      "language": "Tamil",
+      "category": "fake investment",
+      "raw_text": "Kanchipuram பகுதியைச் சேர்ந்த புகார்தாரர் @alpha_mentor_demo என்ற டெலிகிராம் கணக்கு மூலம் FastProfit VIP Trading செயலியில் தினசரி 3 மடங்கு லாபம் என நம்பி https://fastprofit-india.example/vip-join இணையதளத்தில் இணைந்தார். மொத்தம் ரூ.85000 தொகையை fastprofit.desk@ybl என்ற UPI முகவரிக்கு அனுப்பிய பின் +91-9000000111 எண் அணைக்கப்பட்டது.",
+      "suspect_fields": {
+        "suspect_url": "https://fastprofit-india.example/vip-join",
+        "suspect_payment": "fastprofit.desk@ybl",
+        "suspect_social": "@alpha_mentor_demo",
+        "suspect_phone": "+91-9000000111"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://fastprofit-india.example/vip-join"
+        },
+        {
+          "type": "domain",
+          "value": "fastprofit-india.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "fastprofit.desk@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@alpha_mentor_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000111"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0012",
+      "language": "Tanglish",
+      "category": "fake investment",
+      "raw_text": "Chengalpattu la irukken. Stock market VIP tips nu solli @bullrun_desk_demo enna https://tn-wealthclub.example/ipo-allotment site la join panna sonnanga. Fake profit balance kaatti vip.wealth99@okicici ku INR 250000 transfer panna vachanga. Tax kattanum nu thirumba +91-9000000112 la irundhu call panni miratturanga.",
+      "suspect_fields": {
+        "suspect_url": "https://tn-wealthclub.example/ipo-allotment",
+        "suspect_payment": "vip.wealth99@okicici",
+        "suspect_social": "@bullrun_desk_demo",
+        "suspect_phone": "+91-9000000112"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://tn-wealthclub.example/ipo-allotment"
+        },
+        {
+          "type": "domain",
+          "value": "tn-wealthclub.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "vip.wealth99@okicici"
+        },
+        {
+          "type": "telegram",
+          "value": "@bullrun_desk_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000112"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0013",
+      "language": "Tanglish",
+      "category": "fake investment",
+      "raw_text": "Enakku Telegram la @vip_fastprofit_demo kitta irundhu NSE VIP Desk Demo la daily double profit kidaikum nu message vandhuchu. Avanga anuppuna https://nse-vip-desk.example/app-login link la register panni Rs.62000 ah alpha.trade.in@paytm UPI ku send panninen. Withdraw panna mudiyala, +91-9000000113 number ippo switch off la irukku.",
+      "suspect_fields": {
+        "suspect_url": "https://nse-vip-desk.example/app-login",
+        "suspect_payment": "alpha.trade.in@paytm",
+        "suspect_social": "@vip_fastprofit_demo",
+        "suspect_phone": "+91-9000000113"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://nse-vip-desk.example/app-login"
+        },
+        {
+          "type": "domain",
+          "value": "nse-vip-desk.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "alpha.trade.in@paytm"
+        },
+        {
+          "type": "telegram",
+          "value": "@vip_fastprofit_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000113"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0014",
+      "language": "Tanglish",
+      "category": "fake investment",
+      "raw_text": "Dindigul la irukken. Stock market VIP tips nu solli @tn_stock_tips_demo enna https://bharat-alpha-trade.example/margin site la join panna sonnanga. Fake profit balance kaatti bullrun.margin@oksbi ku INR 175000 transfer panna vachanga. Tax kattanum nu thirumba +91-9000000114 la irundhu call panni miratturanga.",
+      "suspect_fields": {
+        "suspect_url": "https://bharat-alpha-trade.example/margin",
+        "suspect_payment": "bullrun.margin@oksbi",
+        "suspect_social": "@tn_stock_tips_demo",
+        "suspect_phone": "+91-9000000114"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://bharat-alpha-trade.example/margin"
+        },
+        {
+          "type": "domain",
+          "value": "bharat-alpha-trade.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "bullrun.margin@oksbi"
+        },
+        {
+          "type": "telegram",
+          "value": "@tn_stock_tips_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000114"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0015",
+      "language": "Tanglish",
+      "category": "fake investment",
+      "raw_text": "Enakku Telegram la @alpha_mentor_demo kitta irundhu BullRun Pro Equity la daily double profit kidaikum nu message vandhuchu. Avanga anuppuna https://bullrun-pro.example/daily-returns link la register panni Rs.95000 ah profit.club07@axl UPI ku send panninen. Withdraw panna mudiyala, +91-9000000115 number ippo switch off la irukku.",
+      "suspect_fields": {
+        "suspect_url": "https://bullrun-pro.example/daily-returns",
+        "suspect_payment": "profit.club07@axl",
+        "suspect_social": "@alpha_mentor_demo",
+        "suspect_phone": "+91-9000000115"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://bullrun-pro.example/daily-returns"
+        },
+        {
+          "type": "domain",
+          "value": "bullrun-pro.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "profit.club07@axl"
+        },
+        {
+          "type": "telegram",
+          "value": "@alpha_mentor_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000115"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0016",
+      "language": "Tanglish",
+      "category": "fake investment",
+      "raw_text": "Kanniyakumari la irukken. Stock market VIP tips nu solli @bullrun_desk_demo enna https://fastprofit-india.example/vip-join site la join panna sonnanga. Fake profit balance kaatti fastprofit.desk@ybl ku INR 310000 transfer panna vachanga. Tax kattanum nu thirumba +91-9000000116 la irundhu call panni miratturanga.",
+      "suspect_fields": {
+        "suspect_url": "https://fastprofit-india.example/vip-join",
+        "suspect_payment": "fastprofit.desk@ybl",
+        "suspect_social": "@bullrun_desk_demo",
+        "suspect_phone": "+91-9000000116"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://fastprofit-india.example/vip-join"
+        },
+        {
+          "type": "domain",
+          "value": "fastprofit-india.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "fastprofit.desk@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@bullrun_desk_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000116"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0017",
+      "language": "English",
+      "category": "loan app",
+      "raw_text": "Applied for an instant personal loan through https://kuber-cash-loan.example/apply (Kuber Cash Instant Loan) promoted by @kuber_loan_help_demo. Caller on +91-9000000117 demanded processing, GST, and CIBIL clearance charges totaling INR 4500 to UPI kuber.loan.fee@ybl, but no loan was disbursed.",
+      "suspect_fields": {
+        "suspect_url": "https://kuber-cash-loan.example/apply",
+        "suspect_payment": "kuber.loan.fee@ybl",
+        "suspect_social": "@kuber_loan_help_demo",
+        "suspect_phone": "+91-9000000117"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://kuber-cash-loan.example/apply"
+        },
+        {
+          "type": "domain",
+          "value": "kuber-cash-loan.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "kuber.loan.fee@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@kuber_loan_help_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000117"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0018",
+      "language": "English",
+      "category": "loan app",
+      "raw_text": "Complainant from Coimbatore downloaded an APK via https://rupee-instant-help.example/kyc and paid Rs.12500 to rupee.care24@okicici as security deposit requested by @instant_cash_tn_demo and phone +91-9000000118. Fraudsters later threatened to send morphed photos to contacts.",
+      "suspect_fields": {
+        "suspect_url": "https://rupee-instant-help.example/kyc",
+        "suspect_payment": "rupee.care24@okicici",
+        "suspect_social": "@instant_cash_tn_demo",
+        "suspect_phone": "+91-9000000118"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://rupee-instant-help.example/kyc"
+        },
+        {
+          "type": "domain",
+          "value": "rupee-instant-help.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "rupee.care24@okicici"
+        },
+        {
+          "type": "telegram",
+          "value": "@instant_cash_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000118"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0019",
+      "language": "English",
+      "category": "loan app",
+      "raw_text": "Applied for an instant personal loan through https://fastcredit-tn.example/disburse (FastCredit TN) promoted by @emi_support_demo. Caller on +91-9000000119 demanded processing, GST, and CIBIL clearance charges totaling INR 8000 to UPI fastcredit.emi@paytm, but no loan was disbursed.",
+      "suspect_fields": {
+        "suspect_url": "https://fastcredit-tn.example/disburse",
+        "suspect_payment": "fastcredit.emi@paytm",
+        "suspect_social": "@emi_support_demo",
+        "suspect_phone": "+91-9000000119"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://fastcredit-tn.example/disburse"
+        },
+        {
+          "type": "domain",
+          "value": "fastcredit-tn.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "fastcredit.emi@paytm"
+        },
+        {
+          "type": "telegram",
+          "value": "@emi_support_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000119"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0020",
+      "language": "English",
+      "category": "loan app",
+      "raw_text": "Complainant from Tiruchirappalli downloaded an APK via https://easy-emi-bazaar.example/noc-fee and paid Rs.18500 to loan.gst.clear@oksbi as security deposit requested by @flash_loan_desk_demo and phone +91-9000000120. Fraudsters later threatened to send morphed photos to contacts.",
+      "suspect_fields": {
+        "suspect_url": "https://easy-emi-bazaar.example/noc-fee",
+        "suspect_payment": "loan.gst.clear@oksbi",
+        "suspect_social": "@flash_loan_desk_demo",
+        "suspect_phone": "+91-9000000120"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://easy-emi-bazaar.example/noc-fee"
+        },
+        {
+          "type": "domain",
+          "value": "easy-emi-bazaar.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "loan.gst.clear@oksbi"
+        },
+        {
+          "type": "telegram",
+          "value": "@flash_loan_desk_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000120"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0021",
+      "language": "English",
+      "category": "loan app",
+      "raw_text": "Applied for an instant personal loan through https://flash-loan-care.example/app (Flash Loan Care) promoted by @kuber_loan_help_demo. Caller on +91-9000000121 demanded processing, GST, and CIBIL clearance charges totaling INR 6500 to UPI flash.disburse@axl, but no loan was disbursed.",
+      "suspect_fields": {
+        "suspect_url": "https://flash-loan-care.example/app",
+        "suspect_payment": "flash.disburse@axl",
+        "suspect_social": "@kuber_loan_help_demo",
+        "suspect_phone": "+91-9000000121"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://flash-loan-care.example/app"
+        },
+        {
+          "type": "domain",
+          "value": "flash-loan-care.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "flash.disburse@axl"
+        },
+        {
+          "type": "telegram",
+          "value": "@kuber_loan_help_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000121"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0022",
+      "language": "English",
+      "category": "loan app",
+      "raw_text": "Complainant from Tirunelveli downloaded an APK via https://kuber-cash-loan.example/apply and paid Rs.24000 to kuber.loan.fee@ybl as security deposit requested by @instant_cash_tn_demo and phone +91-9000000122. Fraudsters later threatened to send morphed photos to contacts.",
+      "suspect_fields": {
+        "suspect_url": "https://kuber-cash-loan.example/apply",
+        "suspect_payment": "kuber.loan.fee@ybl",
+        "suspect_social": "@instant_cash_tn_demo",
+        "suspect_phone": "+91-9000000122"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://kuber-cash-loan.example/apply"
+        },
+        {
+          "type": "domain",
+          "value": "kuber-cash-loan.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "kuber.loan.fee@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@instant_cash_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000122"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0023",
+      "language": "Tamil",
+      "category": "loan app",
+      "raw_text": "உடனடி கடன் தருவதாகக் கூறிய Rupee Instant Help App விளம்பரத்தை நம்பி https://rupee-instant-help.example/kyc தளத்தில் விண்ணப்பித்தேன். +91-9000000123 எண்ணில் பேசிய நபரும் @emi_support_demo கணக்கும் செயலாக்கக் கட்டணமாக ரூ.15000 ஐ rupee.care24@okicici UPI க்கு அனுப்பச் சொல்லி கடன் தராமல் ஏமாற்றினர்.",
+      "suspect_fields": {
+        "suspect_url": "https://rupee-instant-help.example/kyc",
+        "suspect_payment": "rupee.care24@okicici",
+        "suspect_social": "@emi_support_demo",
+        "suspect_phone": "+91-9000000123"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://rupee-instant-help.example/kyc"
+        },
+        {
+          "type": "domain",
+          "value": "rupee-instant-help.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "rupee.care24@okicici"
+        },
+        {
+          "type": "telegram",
+          "value": "@emi_support_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000123"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0024",
+      "language": "Tamil",
+      "category": "loan app",
+      "raw_text": "Vellore புகார்தாரர் https://fastcredit-tn.example/disburse வழியாக கடன் விண்ணப்பம் செய்தபோது @flash_loan_desk_demo மூலம் GST மற்றும் CIBIL கட்டணம் என fastcredit.emi@paytm முகவரிக்கு ரூ.9800 பெறப்பட்டது. பின்னர் +91-9000000124 எண்ணிலிருந்து மிரட்டல் அழைப்புகள் வருகின்றன.",
+      "suspect_fields": {
+        "suspect_url": "https://fastcredit-tn.example/disburse",
+        "suspect_payment": "fastcredit.emi@paytm",
+        "suspect_social": "@flash_loan_desk_demo",
+        "suspect_phone": "+91-9000000124"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://fastcredit-tn.example/disburse"
+        },
+        {
+          "type": "domain",
+          "value": "fastcredit-tn.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "fastcredit.emi@paytm"
+        },
+        {
+          "type": "telegram",
+          "value": "@flash_loan_desk_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000124"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0025",
+      "language": "Tamil",
+      "category": "loan app",
+      "raw_text": "உடனடி கடன் தருவதாகக் கூறிய Easy EMI Bazaar விளம்பரத்தை நம்பி https://easy-emi-bazaar.example/noc-fee தளத்தில் விண்ணப்பித்தேன். +91-9000000125 எண்ணில் பேசிய நபரும் @kuber_loan_help_demo கணக்கும் செயலாக்கக் கட்டணமாக ரூ.4500 ஐ loan.gst.clear@oksbi UPI க்கு அனுப்பச் சொல்லி கடன் தராமல் ஏமாற்றினர்.",
+      "suspect_fields": {
+        "suspect_url": "https://easy-emi-bazaar.example/noc-fee",
+        "suspect_payment": "loan.gst.clear@oksbi",
+        "suspect_social": "@kuber_loan_help_demo",
+        "suspect_phone": "+91-9000000125"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://easy-emi-bazaar.example/noc-fee"
+        },
+        {
+          "type": "domain",
+          "value": "easy-emi-bazaar.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "loan.gst.clear@oksbi"
+        },
+        {
+          "type": "telegram",
+          "value": "@kuber_loan_help_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000125"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0026",
+      "language": "Tamil",
+      "category": "loan app",
+      "raw_text": "Thoothukudi புகார்தாரர் https://flash-loan-care.example/app வழியாக கடன் விண்ணப்பம் செய்தபோது @instant_cash_tn_demo மூலம் GST மற்றும் CIBIL கட்டணம் என flash.disburse@axl முகவரிக்கு ரூ.12500 பெறப்பட்டது. பின்னர் +91-9000000126 எண்ணிலிருந்து மிரட்டல் அழைப்புகள் வருகின்றன.",
+      "suspect_fields": {
+        "suspect_url": "https://flash-loan-care.example/app",
+        "suspect_payment": "flash.disburse@axl",
+        "suspect_social": "@instant_cash_tn_demo",
+        "suspect_phone": "+91-9000000126"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://flash-loan-care.example/app"
+        },
+        {
+          "type": "domain",
+          "value": "flash-loan-care.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "flash.disburse@axl"
+        },
+        {
+          "type": "telegram",
+          "value": "@instant_cash_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000126"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0027",
+      "language": "Tamil",
+      "category": "loan app",
+      "raw_text": "உடனடி கடன் தருவதாகக் கூறிய Kuber Cash Instant Loan விளம்பரத்தை நம்பி https://kuber-cash-loan.example/apply தளத்தில் விண்ணப்பித்தேன். +91-9000000127 எண்ணில் பேசிய நபரும் @emi_support_demo கணக்கும் செயலாக்கக் கட்டணமாக ரூ.8000 ஐ kuber.loan.fee@ybl UPI க்கு அனுப்பச் சொல்லி கடன் தராமல் ஏமாற்றினர்.",
+      "suspect_fields": {
+        "suspect_url": "https://kuber-cash-loan.example/apply",
+        "suspect_payment": "kuber.loan.fee@ybl",
+        "suspect_social": "@emi_support_demo",
+        "suspect_phone": "+91-9000000127"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://kuber-cash-loan.example/apply"
+        },
+        {
+          "type": "domain",
+          "value": "kuber-cash-loan.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "kuber.loan.fee@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@emi_support_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000127"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0028",
+      "language": "Tanglish",
+      "category": "loan app",
+      "raw_text": "Urgent cash venum nu https://rupee-instant-help.example/kyc loan link click panni @flash_loan_desk_demo kitta pesinen. NOC clearance charges nu rupee.care24@okicici UPI ku INR 18500 anupinen. Ippo +91-9000000128 la irundhu call panni extra money kekkuranga.",
+      "suspect_fields": {
+        "suspect_url": "https://rupee-instant-help.example/kyc",
+        "suspect_payment": "rupee.care24@okicici",
+        "suspect_social": "@flash_loan_desk_demo",
+        "suspect_phone": "+91-9000000128"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://rupee-instant-help.example/kyc"
+        },
+        {
+          "type": "domain",
+          "value": "rupee-instant-help.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "rupee.care24@okicici"
+        },
+        {
+          "type": "telegram",
+          "value": "@flash_loan_desk_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000128"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0029",
+      "language": "Tanglish",
+      "category": "loan app",
+      "raw_text": "5 minutes la instant loan kidaikum nu https://fastcredit-tn.example/disburse (FastCredit TN) site la apply panninen. Telegram @kuber_loan_help_demo matrum +91-9000000129 la pesunavanga processing fee & GST nu solli Rs.6500 ah fastcredit.emi@paytm ku GPay panna sonnanga. Loan varala, contact list ah vachu miratturanga.",
+      "suspect_fields": {
+        "suspect_url": "https://fastcredit-tn.example/disburse",
+        "suspect_payment": "fastcredit.emi@paytm",
+        "suspect_social": "@kuber_loan_help_demo",
+        "suspect_phone": "+91-9000000129"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://fastcredit-tn.example/disburse"
+        },
+        {
+          "type": "domain",
+          "value": "fastcredit-tn.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "fastcredit.emi@paytm"
+        },
+        {
+          "type": "telegram",
+          "value": "@kuber_loan_help_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000129"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0030",
+      "language": "Tanglish",
+      "category": "loan app",
+      "raw_text": "Urgent cash venum nu https://easy-emi-bazaar.example/noc-fee loan link click panni @instant_cash_tn_demo kitta pesinen. NOC clearance charges nu loan.gst.clear@oksbi UPI ku INR 24000 anupinen. Ippo +91-9000000130 la irundhu call panni extra money kekkuranga.",
+      "suspect_fields": {
+        "suspect_url": "https://easy-emi-bazaar.example/noc-fee",
+        "suspect_payment": "loan.gst.clear@oksbi",
+        "suspect_social": "@instant_cash_tn_demo",
+        "suspect_phone": "+91-9000000130"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://easy-emi-bazaar.example/noc-fee"
+        },
+        {
+          "type": "domain",
+          "value": "easy-emi-bazaar.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "loan.gst.clear@oksbi"
+        },
+        {
+          "type": "telegram",
+          "value": "@instant_cash_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000130"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0031",
+      "language": "Tanglish",
+      "category": "loan app",
+      "raw_text": "5 minutes la instant loan kidaikum nu https://flash-loan-care.example/app (Flash Loan Care) site la apply panninen. Telegram @emi_support_demo matrum +91-9000000131 la pesunavanga processing fee & GST nu solli Rs.15000 ah flash.disburse@axl ku GPay panna sonnanga. Loan varala, contact list ah vachu miratturanga.",
+      "suspect_fields": {
+        "suspect_url": "https://flash-loan-care.example/app",
+        "suspect_payment": "flash.disburse@axl",
+        "suspect_social": "@emi_support_demo",
+        "suspect_phone": "+91-9000000131"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://flash-loan-care.example/app"
+        },
+        {
+          "type": "domain",
+          "value": "flash-loan-care.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "flash.disburse@axl"
+        },
+        {
+          "type": "telegram",
+          "value": "@emi_support_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000131"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0032",
+      "language": "Tanglish",
+      "category": "loan app",
+      "raw_text": "Urgent cash venum nu https://kuber-cash-loan.example/apply loan link click panni @flash_loan_desk_demo kitta pesinen. NOC clearance charges nu kuber.loan.fee@ybl UPI ku INR 9800 anupinen. Ippo +91-9000000132 la irundhu call panni extra money kekkuranga.",
+      "suspect_fields": {
+        "suspect_url": "https://kuber-cash-loan.example/apply",
+        "suspect_payment": "kuber.loan.fee@ybl",
+        "suspect_social": "@flash_loan_desk_demo",
+        "suspect_phone": "+91-9000000132"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://kuber-cash-loan.example/apply"
+        },
+        {
+          "type": "domain",
+          "value": "kuber-cash-loan.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "kuber.loan.fee@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@flash_loan_desk_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000132"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0033",
+      "language": "English",
+      "category": "job scam",
+      "raw_text": "Victim in Chennai received a part-time work-from-home offer from @chennai_wfh_demo on Telegram to rate merchants on https://chennai-wfh-jobs.example/tasks (Chennai WFH Media Tasks). After small initial payouts, victim deposited INR 7500 into hr.taskfee@ybl for prepaid VIP tasks; contact +91-9000000133 later stopped responding.",
+      "suspect_fields": {
+        "suspect_url": "https://chennai-wfh-jobs.example/tasks",
+        "suspect_payment": "hr.taskfee@ybl",
+        "suspect_social": "@chennai_wfh_demo",
+        "suspect_phone": "+91-9000000133"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://chennai-wfh-jobs.example/tasks"
+        },
+        {
+          "type": "domain",
+          "value": "chennai-wfh-jobs.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "hr.taskfee@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@chennai_wfh_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000133"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0034",
+      "language": "English",
+      "category": "job scam",
+      "raw_text": "Complainant paid Rs.22000 via UPI wfh.recharge01@okicici on https://taskpay-india.example/recharge after @task_hr_priya_demo promised daily data-entry income and registration confirmation. Suspect using +91-9000000134 demanded more top-up to unlock frozen wallet balance.",
+      "suspect_fields": {
+        "suspect_url": "https://taskpay-india.example/recharge",
+        "suspect_payment": "wfh.recharge01@okicici",
+        "suspect_social": "@task_hr_priya_demo",
+        "suspect_phone": "+91-9000000134"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://taskpay-india.example/recharge"
+        },
+        {
+          "type": "domain",
+          "value": "taskpay-india.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "wfh.recharge01@okicici"
+        },
+        {
+          "type": "telegram",
+          "value": "@task_hr_priya_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000134"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0035",
+      "language": "English",
+      "category": "job scam",
+      "raw_text": "Victim in Madurai received a part-time work-from-home offer from @parttime_bonus_demo on Telegram to rate merchants on https://digital-earn-tn.example/register (Digital Earn TN). After small initial payouts, victim deposited INR 38000 into taskpay.bonus@paytm for prepaid VIP tasks; contact +91-9000000135 later stopped responding.",
+      "suspect_fields": {
+        "suspect_url": "https://digital-earn-tn.example/register",
+        "suspect_payment": "taskpay.bonus@paytm",
+        "suspect_social": "@parttime_bonus_demo",
+        "suspect_phone": "+91-9000000135"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://digital-earn-tn.example/register"
+        },
+        {
+          "type": "domain",
+          "value": "digital-earn-tn.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "taskpay.bonus@paytm"
+        },
+        {
+          "type": "telegram",
+          "value": "@parttime_bonus_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000135"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0036",
+      "language": "English",
+      "category": "job scam",
+      "raw_text": "Complainant paid Rs.14000 via UPI career.regfee@oksbi on https://career-portal-hr.example/offer after @earn_daily_tn_demo promised daily data-entry income and registration confirmation. Suspect using +91-9000000136 demanded more top-up to unlock frozen wallet balance.",
+      "suspect_fields": {
+        "suspect_url": "https://career-portal-hr.example/offer",
+        "suspect_payment": "career.regfee@oksbi",
+        "suspect_social": "@earn_daily_tn_demo",
+        "suspect_phone": "+91-9000000136"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://career-portal-hr.example/offer"
+        },
+        {
+          "type": "domain",
+          "value": "career-portal-hr.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "career.regfee@oksbi"
+        },
+        {
+          "type": "telegram",
+          "value": "@earn_daily_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000136"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0037",
+      "language": "English",
+      "category": "job scam",
+      "raw_text": "Victim in Salem received a part-time work-from-home offer from @chennai_wfh_demo on Telegram to rate merchants on https://rating-bonus-hub.example/login (Rating Bonus Hub). After small initial payouts, victim deposited INR 54000 into earn.daily88@axl for prepaid VIP tasks; contact +91-9000000137 later stopped responding.",
+      "suspect_fields": {
+        "suspect_url": "https://rating-bonus-hub.example/login",
+        "suspect_payment": "earn.daily88@axl",
+        "suspect_social": "@chennai_wfh_demo",
+        "suspect_phone": "+91-9000000137"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://rating-bonus-hub.example/login"
+        },
+        {
+          "type": "domain",
+          "value": "rating-bonus-hub.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "earn.daily88@axl"
+        },
+        {
+          "type": "telegram",
+          "value": "@chennai_wfh_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000137"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0038",
+      "language": "English",
+      "category": "job scam",
+      "raw_text": "Complainant paid Rs.19500 via UPI hr.taskfee@ybl on https://chennai-wfh-jobs.example/tasks after @task_hr_priya_demo promised daily data-entry income and registration confirmation. Suspect using +91-9000000138 demanded more top-up to unlock frozen wallet balance.",
+      "suspect_fields": {
+        "suspect_url": "https://chennai-wfh-jobs.example/tasks",
+        "suspect_payment": "hr.taskfee@ybl",
+        "suspect_social": "@task_hr_priya_demo",
+        "suspect_phone": "+91-9000000138"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://chennai-wfh-jobs.example/tasks"
+        },
+        {
+          "type": "domain",
+          "value": "chennai-wfh-jobs.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "hr.taskfee@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@task_hr_priya_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000138"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0039",
+      "language": "Tamil",
+      "category": "job scam",
+      "raw_text": "வீட்டிலிருந்தே பகுதி நேர வேலை என @parttime_bonus_demo மூலம் https://taskpay-india.example/recharge (TaskPay Merchant Rating) தளம் அறிமுகப்படுத்தப்பட்டது. முதலில் சிறிய தொகை வழங்கி நம்பவைத்து, பின்னர் ப்ரீபெய்ட் டாஸ்க் கட்டணமாக wfh.recharge01@okicici க்கு ரூ.31000 செலுத்த வைத்தனர். இப்போது +91-9000000139 எண் பதிலளிக்கவில்லை.",
+      "suspect_fields": {
+        "suspect_url": "https://taskpay-india.example/recharge",
+        "suspect_payment": "wfh.recharge01@okicici",
+        "suspect_social": "@parttime_bonus_demo",
+        "suspect_phone": "+91-9000000139"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://taskpay-india.example/recharge"
+        },
+        {
+          "type": "domain",
+          "value": "taskpay-india.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "wfh.recharge01@okicici"
+        },
+        {
+          "type": "telegram",
+          "value": "@parttime_bonus_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000139"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0040",
+      "language": "Tamil",
+      "category": "job scam",
+      "raw_text": "Vellore பகுதியைச் சேர்ந்த நபருக்கு https://digital-earn-tn.example/register இணையதளத்தில் மதிப்பீடு செய்யும் வேலை எனக் கூறி @earn_daily_tn_demo தொடர்பு கொண்டார். முன்பணமாக taskpay.bonus@paytm UPI க்கு ரூ.46000 அனுப்பிய பிறகு +91-9000000140 எண்ணிலிருந்து மேலும் பணம் கேட்கின்றனர்.",
+      "suspect_fields": {
+        "suspect_url": "https://digital-earn-tn.example/register",
+        "suspect_payment": "taskpay.bonus@paytm",
+        "suspect_social": "@earn_daily_tn_demo",
+        "suspect_phone": "+91-9000000140"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://digital-earn-tn.example/register"
+        },
+        {
+          "type": "domain",
+          "value": "digital-earn-tn.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "taskpay.bonus@paytm"
+        },
+        {
+          "type": "telegram",
+          "value": "@earn_daily_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000140"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0041",
+      "language": "Tamil",
+      "category": "job scam",
+      "raw_text": "வீட்டிலிருந்தே பகுதி நேர வேலை என @chennai_wfh_demo மூலம் https://career-portal-hr.example/offer (Career Portal HR Desk) தளம் அறிமுகப்படுத்தப்பட்டது. முதலில் சிறிய தொகை வழங்கி நம்பவைத்து, பின்னர் ப்ரீபெய்ட் டாஸ்க் கட்டணமாக career.regfee@oksbi க்கு ரூ.7500 செலுத்த வைத்தனர். இப்போது +91-9000000141 எண் பதிலளிக்கவில்லை.",
+      "suspect_fields": {
+        "suspect_url": "https://career-portal-hr.example/offer",
+        "suspect_payment": "career.regfee@oksbi",
+        "suspect_social": "@chennai_wfh_demo",
+        "suspect_phone": "+91-9000000141"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://career-portal-hr.example/offer"
+        },
+        {
+          "type": "domain",
+          "value": "career-portal-hr.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "career.regfee@oksbi"
+        },
+        {
+          "type": "telegram",
+          "value": "@chennai_wfh_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000141"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0042",
+      "language": "Tamil",
+      "category": "job scam",
+      "raw_text": "Thoothukudi பகுதியைச் சேர்ந்த நபருக்கு https://rating-bonus-hub.example/login இணையதளத்தில் மதிப்பீடு செய்யும் வேலை எனக் கூறி @task_hr_priya_demo தொடர்பு கொண்டார். முன்பணமாக earn.daily88@axl UPI க்கு ரூ.22000 அனுப்பிய பிறகு +91-9000000142 எண்ணிலிருந்து மேலும் பணம் கேட்கின்றனர்.",
+      "suspect_fields": {
+        "suspect_url": "https://rating-bonus-hub.example/login",
+        "suspect_payment": "earn.daily88@axl",
+        "suspect_social": "@task_hr_priya_demo",
+        "suspect_phone": "+91-9000000142"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://rating-bonus-hub.example/login"
+        },
+        {
+          "type": "domain",
+          "value": "rating-bonus-hub.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "earn.daily88@axl"
+        },
+        {
+          "type": "telegram",
+          "value": "@task_hr_priya_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000142"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0043",
+      "language": "Tamil",
+      "category": "job scam",
+      "raw_text": "வீட்டிலிருந்தே பகுதி நேர வேலை என @parttime_bonus_demo மூலம் https://chennai-wfh-jobs.example/tasks (Chennai WFH Media Tasks) தளம் அறிமுகப்படுத்தப்பட்டது. முதலில் சிறிய தொகை வழங்கி நம்பவைத்து, பின்னர் ப்ரீபெய்ட் டாஸ்க் கட்டணமாக hr.taskfee@ybl க்கு ரூ.38000 செலுத்த வைத்தனர். இப்போது +91-9000000143 எண் பதிலளிக்கவில்லை.",
+      "suspect_fields": {
+        "suspect_url": "https://chennai-wfh-jobs.example/tasks",
+        "suspect_payment": "hr.taskfee@ybl",
+        "suspect_social": "@parttime_bonus_demo",
+        "suspect_phone": "+91-9000000143"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://chennai-wfh-jobs.example/tasks"
+        },
+        {
+          "type": "domain",
+          "value": "chennai-wfh-jobs.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "hr.taskfee@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@parttime_bonus_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000143"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0044",
+      "language": "Tanglish",
+      "category": "job scam",
+      "raw_text": "YouTube video like & rating work nu @earn_daily_tn_demo enna https://taskpay-india.example/recharge portal ku kootitu ponanga. Account upgrade panna Rs.14000 ah wfh.recharge01@okicici UPI ID ku anupa sonnanga. Ippo +91-9000000144 ku call panna invalid nu varudhu.",
+      "suspect_fields": {
+        "suspect_url": "https://taskpay-india.example/recharge",
+        "suspect_payment": "wfh.recharge01@okicici",
+        "suspect_social": "@earn_daily_tn_demo",
+        "suspect_phone": "+91-9000000144"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://taskpay-india.example/recharge"
+        },
+        {
+          "type": "domain",
+          "value": "taskpay-india.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "wfh.recharge01@okicici"
+        },
+        {
+          "type": "telegram",
+          "value": "@earn_daily_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000144"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0045",
+      "language": "Tanglish",
+      "category": "job scam",
+      "raw_text": "Part-time WFH job nu @chennai_wfh_demo Telegram la message anuppunga. https://digital-earn-tn.example/register (Digital Earn TN) site la review podura task nu start la Rs.300 kuduthanga, apram prepaid task recharge nu solli taskpay.bonus@paytm ku Rs.54000 vaangitu +91-9000000145 number block pannitanga.",
+      "suspect_fields": {
+        "suspect_url": "https://digital-earn-tn.example/register",
+        "suspect_payment": "taskpay.bonus@paytm",
+        "suspect_social": "@chennai_wfh_demo",
+        "suspect_phone": "+91-9000000145"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://digital-earn-tn.example/register"
+        },
+        {
+          "type": "domain",
+          "value": "digital-earn-tn.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "taskpay.bonus@paytm"
+        },
+        {
+          "type": "telegram",
+          "value": "@chennai_wfh_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000145"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0046",
+      "language": "Tanglish",
+      "category": "job scam",
+      "raw_text": "YouTube video like & rating work nu @task_hr_priya_demo enna https://career-portal-hr.example/offer portal ku kootitu ponanga. Account upgrade panna Rs.19500 ah career.regfee@oksbi UPI ID ku anupa sonnanga. Ippo +91-9000000146 ku call panna invalid nu varudhu.",
+      "suspect_fields": {
+        "suspect_url": "https://career-portal-hr.example/offer",
+        "suspect_payment": "career.regfee@oksbi",
+        "suspect_social": "@task_hr_priya_demo",
+        "suspect_phone": "+91-9000000146"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://career-portal-hr.example/offer"
+        },
+        {
+          "type": "domain",
+          "value": "career-portal-hr.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "career.regfee@oksbi"
+        },
+        {
+          "type": "telegram",
+          "value": "@task_hr_priya_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000146"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0047",
+      "language": "Tanglish",
+      "category": "job scam",
+      "raw_text": "Part-time WFH job nu @parttime_bonus_demo Telegram la message anuppunga. https://rating-bonus-hub.example/login (Rating Bonus Hub) site la review podura task nu start la Rs.300 kuduthanga, apram prepaid task recharge nu solli earn.daily88@axl ku Rs.31000 vaangitu +91-9000000147 number block pannitanga.",
+      "suspect_fields": {
+        "suspect_url": "https://rating-bonus-hub.example/login",
+        "suspect_payment": "earn.daily88@axl",
+        "suspect_social": "@parttime_bonus_demo",
+        "suspect_phone": "+91-9000000147"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://rating-bonus-hub.example/login"
+        },
+        {
+          "type": "domain",
+          "value": "rating-bonus-hub.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "earn.daily88@axl"
+        },
+        {
+          "type": "telegram",
+          "value": "@parttime_bonus_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000147"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0048",
+      "language": "Tanglish",
+      "category": "job scam",
+      "raw_text": "YouTube video like & rating work nu @earn_daily_tn_demo enna https://chennai-wfh-jobs.example/tasks portal ku kootitu ponanga. Account upgrade panna Rs.46000 ah hr.taskfee@ybl UPI ID ku anupa sonnanga. Ippo +91-9000000148 ku call panna invalid nu varudhu.",
+      "suspect_fields": {
+        "suspect_url": "https://chennai-wfh-jobs.example/tasks",
+        "suspect_payment": "hr.taskfee@ybl",
+        "suspect_social": "@earn_daily_tn_demo",
+        "suspect_phone": "+91-9000000148"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://chennai-wfh-jobs.example/tasks"
+        },
+        {
+          "type": "domain",
+          "value": "chennai-wfh-jobs.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "hr.taskfee@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@earn_daily_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000148"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0049",
+      "language": "English",
+      "category": "fake bank login",
+      "raw_text": "Complainant received an SMS warning of account suspension and opened https://sbi-kyc-helpdesk.example/pan-update (SBI YONO KYC Desk). After entering netbanking credentials and OTP, Rs.28000 was debited and routed via kyc.verify.help@oksbi. Fake support handle @sbi_kyc_assist_demo and caller +91-9000000149 posed as bank KYC officers.",
+      "suspect_fields": {
+        "suspect_url": "https://sbi-kyc-helpdesk.example/pan-update",
+        "suspect_payment": "kyc.verify.help@oksbi",
+        "suspect_social": "@sbi_kyc_assist_demo",
+        "suspect_phone": "+91-9000000149"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://sbi-kyc-helpdesk.example/pan-update"
+        },
+        {
+          "type": "domain",
+          "value": "sbi-kyc-helpdesk.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "kyc.verify.help@oksbi"
+        },
+        {
+          "type": "telegram",
+          "value": "@sbi_kyc_assist_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000149"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0050",
+      "language": "English",
+      "category": "fake bank login",
+      "raw_text": "Victim from Coimbatore clicked a reward-point redemption link https://yono-pan-update.example/verify shared by +91-9000000150. Page mimicked YONO PAN Verification login and tricked victim into approving a UPI collect to bank.rekyc.desk@ybl for INR 49500 while @bank_helpdesk_demo posed as customer care.",
+      "suspect_fields": {
+        "suspect_url": "https://yono-pan-update.example/verify",
+        "suspect_payment": "bank.rekyc.desk@ybl",
+        "suspect_social": "@bank_helpdesk_demo",
+        "suspect_phone": "+91-9000000150"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://yono-pan-update.example/verify"
+        },
+        {
+          "type": "domain",
+          "value": "yono-pan-update.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "bank.rekyc.desk@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@bank_helpdesk_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000150"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0051",
+      "language": "English",
+      "category": "fake bank login",
+      "raw_text": "Complainant received an SMS warning of account suspension and opened https://hdfc-reward-claim.example/redeem (HDFC Reward Claim). After entering netbanking credentials and OTP, Rs.72000 was debited and routed via reward.claim.fee@okicici. Fake support handle @yono_alert_demo and caller +91-9000000151 posed as bank KYC officers.",
+      "suspect_fields": {
+        "suspect_url": "https://hdfc-reward-claim.example/redeem",
+        "suspect_payment": "reward.claim.fee@okicici",
+        "suspect_social": "@yono_alert_demo",
+        "suspect_phone": "+91-9000000151"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://hdfc-reward-claim.example/redeem"
+        },
+        {
+          "type": "domain",
+          "value": "hdfc-reward-claim.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "reward.claim.fee@okicici"
+        },
+        {
+          "type": "telegram",
+          "value": "@yono_alert_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000151"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0052",
+      "language": "English",
+      "category": "fake bank login",
+      "raw_text": "Victim from Tiruchirappalli clicked a reward-point redemption link https://icici-netsecure-login.example/unblock shared by +91-9000000152. Page mimicked ICICI NetSecure Alert login and tricked victim into approving a UPI collect to netsec.unblock@paytm for INR 19000 while @card_support_tn_demo posed as customer care.",
+      "suspect_fields": {
+        "suspect_url": "https://icici-netsecure-login.example/unblock",
+        "suspect_payment": "netsec.unblock@paytm",
+        "suspect_social": "@card_support_tn_demo",
+        "suspect_phone": "+91-9000000152"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://icici-netsecure-login.example/unblock"
+        },
+        {
+          "type": "domain",
+          "value": "icici-netsecure-login.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "netsec.unblock@paytm"
+        },
+        {
+          "type": "telegram",
+          "value": "@card_support_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000152"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0053",
+      "language": "English",
+      "category": "fake bank login",
+      "raw_text": "Complainant received an SMS warning of account suspension and opened https://axis-kyc-verify.example/rekyc (Axis Re-KYC Portal). After entering netbanking credentials and OTP, Rs.115000 was debited and routed via card.limit.up@axl. Fake support handle @sbi_kyc_assist_demo and caller +91-9000000153 posed as bank KYC officers.",
+      "suspect_fields": {
+        "suspect_url": "https://axis-kyc-verify.example/rekyc",
+        "suspect_payment": "card.limit.up@axl",
+        "suspect_social": "@sbi_kyc_assist_demo",
+        "suspect_phone": "+91-9000000153"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://axis-kyc-verify.example/rekyc"
+        },
+        {
+          "type": "domain",
+          "value": "axis-kyc-verify.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "card.limit.up@axl"
+        },
+        {
+          "type": "telegram",
+          "value": "@sbi_kyc_assist_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000153"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0054",
+      "language": "Tamil",
+      "category": "fake bank login",
+      "raw_text": "Tirunelveli புகார்தாரருக்கு வங்கி ரிவார்டு புள்ளிகள் பெற https://sbi-kyc-helpdesk.example/pan-update இணைப்பு அனுப்பப்பட்டது. போலி உள்நுழைவு பக்கத்தில் OTP கொடுத்தவுடன் kyc.verify.help@oksbi க்கு ரூ.36000 கழிக்கப்பட்டது. @bank_helpdesk_demo மற்றும் +91-9000000154 வங்கி அதிகாரிகள் போல் நடித்தனர்.",
+      "suspect_fields": {
+        "suspect_url": "https://sbi-kyc-helpdesk.example/pan-update",
+        "suspect_payment": "kyc.verify.help@oksbi",
+        "suspect_social": "@bank_helpdesk_demo",
+        "suspect_phone": "+91-9000000154"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://sbi-kyc-helpdesk.example/pan-update"
+        },
+        {
+          "type": "domain",
+          "value": "sbi-kyc-helpdesk.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "kyc.verify.help@oksbi"
+        },
+        {
+          "type": "telegram",
+          "value": "@bank_helpdesk_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000154"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0055",
+      "language": "Tamil",
+      "category": "fake bank login",
+      "raw_text": "வங்கி கணக்கு KYC காலாவதியாகிவிட்டது என +91-9000000155 எண்ணிலிருந்து வந்த குறுஞ்செய்தியை நம்பி https://yono-pan-update.example/verify (YONO PAN Verification) பக்கத்தில் விவரங்களை உள்ளிட்டேன். @yono_alert_demo உதவி எனக் கூறி bank.rekyc.desk@ybl வழியாக ரூ.64000 மோசடியாக எடுக்கப்பட்டது.",
+      "suspect_fields": {
+        "suspect_url": "https://yono-pan-update.example/verify",
+        "suspect_payment": "bank.rekyc.desk@ybl",
+        "suspect_social": "@yono_alert_demo",
+        "suspect_phone": "+91-9000000155"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://yono-pan-update.example/verify"
+        },
+        {
+          "type": "domain",
+          "value": "yono-pan-update.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "bank.rekyc.desk@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@yono_alert_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000155"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0056",
+      "language": "Tamil",
+      "category": "fake bank login",
+      "raw_text": "Vellore புகார்தாரருக்கு வங்கி ரிவார்டு புள்ளிகள் பெற https://hdfc-reward-claim.example/redeem இணைப்பு அனுப்பப்பட்டது. போலி உள்நுழைவு பக்கத்தில் OTP கொடுத்தவுடன் reward.claim.fee@okicici க்கு ரூ.88000 கழிக்கப்பட்டது. @card_support_tn_demo மற்றும் +91-9000000156 வங்கி அதிகாரிகள் போல் நடித்தனர்.",
+      "suspect_fields": {
+        "suspect_url": "https://hdfc-reward-claim.example/redeem",
+        "suspect_payment": "reward.claim.fee@okicici",
+        "suspect_social": "@card_support_tn_demo",
+        "suspect_phone": "+91-9000000156"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://hdfc-reward-claim.example/redeem"
+        },
+        {
+          "type": "domain",
+          "value": "hdfc-reward-claim.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "reward.claim.fee@okicici"
+        },
+        {
+          "type": "telegram",
+          "value": "@card_support_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000156"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0057",
+      "language": "Tamil",
+      "category": "fake bank login",
+      "raw_text": "வங்கி கணக்கு KYC காலாவதியாகிவிட்டது என +91-9000000157 எண்ணிலிருந்து வந்த குறுஞ்செய்தியை நம்பி https://icici-netsecure-login.example/unblock (ICICI NetSecure Alert) பக்கத்தில் விவரங்களை உள்ளிட்டேன். @sbi_kyc_assist_demo உதவி எனக் கூறி netsec.unblock@paytm வழியாக ரூ.28000 மோசடியாக எடுக்கப்பட்டது.",
+      "suspect_fields": {
+        "suspect_url": "https://icici-netsecure-login.example/unblock",
+        "suspect_payment": "netsec.unblock@paytm",
+        "suspect_social": "@sbi_kyc_assist_demo",
+        "suspect_phone": "+91-9000000157"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://icici-netsecure-login.example/unblock"
+        },
+        {
+          "type": "domain",
+          "value": "icici-netsecure-login.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "netsec.unblock@paytm"
+        },
+        {
+          "type": "telegram",
+          "value": "@sbi_kyc_assist_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000157"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0058",
+      "language": "Tamil",
+      "category": "fake bank login",
+      "raw_text": "Thoothukudi புகார்தாரருக்கு வங்கி ரிவார்டு புள்ளிகள் பெற https://axis-kyc-verify.example/rekyc இணைப்பு அனுப்பப்பட்டது. போலி உள்நுழைவு பக்கத்தில் OTP கொடுத்தவுடன் card.limit.up@axl க்கு ரூ.49500 கழிக்கப்பட்டது. @bank_helpdesk_demo மற்றும் +91-9000000158 வங்கி அதிகாரிகள் போல் நடித்தனர்.",
+      "suspect_fields": {
+        "suspect_url": "https://axis-kyc-verify.example/rekyc",
+        "suspect_payment": "card.limit.up@axl",
+        "suspect_social": "@bank_helpdesk_demo",
+        "suspect_phone": "+91-9000000158"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://axis-kyc-verify.example/rekyc"
+        },
+        {
+          "type": "domain",
+          "value": "axis-kyc-verify.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "card.limit.up@axl"
+        },
+        {
+          "type": "telegram",
+          "value": "@bank_helpdesk_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000158"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0059",
+      "language": "Tamil",
+      "category": "fake bank login",
+      "raw_text": "வங்கி கணக்கு KYC காலாவதியாகிவிட்டது என +91-9000000159 எண்ணிலிருந்து வந்த குறுஞ்செய்தியை நம்பி https://sbi-kyc-helpdesk.example/pan-update (SBI YONO KYC Desk) பக்கத்தில் விவரங்களை உள்ளிட்டேன். @yono_alert_demo உதவி எனக் கூறி kyc.verify.help@oksbi வழியாக ரூ.72000 மோசடியாக எடுக்கப்பட்டது.",
+      "suspect_fields": {
+        "suspect_url": "https://sbi-kyc-helpdesk.example/pan-update",
+        "suspect_payment": "kyc.verify.help@oksbi",
+        "suspect_social": "@yono_alert_demo",
+        "suspect_phone": "+91-9000000159"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://sbi-kyc-helpdesk.example/pan-update"
+        },
+        {
+          "type": "domain",
+          "value": "sbi-kyc-helpdesk.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "kyc.verify.help@oksbi"
+        },
+        {
+          "type": "telegram",
+          "value": "@yono_alert_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000159"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0060",
+      "language": "Tanglish",
+      "category": "fake bank login",
+      "raw_text": "Bank reward points expire aagudhu nu +91-9000000160 la irundhu link vandhuchu. https://yono-pan-update.example/verify page exactly real bank login maari irundhuchu. Login panna apram bank.rekyc.desk@ybl ku INR 19000 pochu; Telegram la @card_support_tn_demo fake support kuduthanga.",
+      "suspect_fields": {
+        "suspect_url": "https://yono-pan-update.example/verify",
+        "suspect_payment": "bank.rekyc.desk@ybl",
+        "suspect_social": "@card_support_tn_demo",
+        "suspect_phone": "+91-9000000160"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://yono-pan-update.example/verify"
+        },
+        {
+          "type": "domain",
+          "value": "yono-pan-update.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "bank.rekyc.desk@ybl"
+        },
+        {
+          "type": "telegram",
+          "value": "@card_support_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000160"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0061",
+      "language": "Tanglish",
+      "category": "fake bank login",
+      "raw_text": "Unnga bank account block aagidum nu SMS vandhuchu, athula irundha https://hdfc-reward-claim.example/redeem (HDFC Reward Claim) link la PAN update pannen. Udane reward.claim.fee@okicici ku Rs.115000 debit aayiduchu. Customer care nu solli @sbi_kyc_assist_demo matrum +91-9000000161 la OTP kettanga.",
+      "suspect_fields": {
+        "suspect_url": "https://hdfc-reward-claim.example/redeem",
+        "suspect_payment": "reward.claim.fee@okicici",
+        "suspect_social": "@sbi_kyc_assist_demo",
+        "suspect_phone": "+91-9000000161"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://hdfc-reward-claim.example/redeem"
+        },
+        {
+          "type": "domain",
+          "value": "hdfc-reward-claim.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "reward.claim.fee@okicici"
+        },
+        {
+          "type": "telegram",
+          "value": "@sbi_kyc_assist_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000161"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0062",
+      "language": "Tanglish",
+      "category": "fake bank login",
+      "raw_text": "Bank reward points expire aagudhu nu +91-9000000162 la irundhu link vandhuchu. https://icici-netsecure-login.example/unblock page exactly real bank login maari irundhuchu. Login panna apram netsec.unblock@paytm ku INR 36000 pochu; Telegram la @bank_helpdesk_demo fake support kuduthanga.",
+      "suspect_fields": {
+        "suspect_url": "https://icici-netsecure-login.example/unblock",
+        "suspect_payment": "netsec.unblock@paytm",
+        "suspect_social": "@bank_helpdesk_demo",
+        "suspect_phone": "+91-9000000162"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://icici-netsecure-login.example/unblock"
+        },
+        {
+          "type": "domain",
+          "value": "icici-netsecure-login.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "netsec.unblock@paytm"
+        },
+        {
+          "type": "telegram",
+          "value": "@bank_helpdesk_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000162"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0063",
+      "language": "Tanglish",
+      "category": "fake bank login",
+      "raw_text": "Unnga bank account block aagidum nu SMS vandhuchu, athula irundha https://axis-kyc-verify.example/rekyc (Axis Re-KYC Portal) link la PAN update pannen. Udane card.limit.up@axl ku Rs.64000 debit aayiduchu. Customer care nu solli @yono_alert_demo matrum +91-9000000163 la OTP kettanga.",
+      "suspect_fields": {
+        "suspect_url": "https://axis-kyc-verify.example/rekyc",
+        "suspect_payment": "card.limit.up@axl",
+        "suspect_social": "@yono_alert_demo",
+        "suspect_phone": "+91-9000000163"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://axis-kyc-verify.example/rekyc"
+        },
+        {
+          "type": "domain",
+          "value": "axis-kyc-verify.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "card.limit.up@axl"
+        },
+        {
+          "type": "telegram",
+          "value": "@yono_alert_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000163"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0064",
+      "language": "Tanglish",
+      "category": "fake bank login",
+      "raw_text": "Bank reward points expire aagudhu nu +91-9000000164 la irundhu link vandhuchu. https://sbi-kyc-helpdesk.example/pan-update page exactly real bank login maari irundhuchu. Login panna apram kyc.verify.help@oksbi ku INR 88000 pochu; Telegram la @card_support_tn_demo fake support kuduthanga.",
+      "suspect_fields": {
+        "suspect_url": "https://sbi-kyc-helpdesk.example/pan-update",
+        "suspect_payment": "kyc.verify.help@oksbi",
+        "suspect_social": "@card_support_tn_demo",
+        "suspect_phone": "+91-9000000164"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://sbi-kyc-helpdesk.example/pan-update"
+        },
+        {
+          "type": "domain",
+          "value": "sbi-kyc-helpdesk.example"
+        },
+        {
+          "type": "upi_id",
+          "value": "kyc.verify.help@oksbi"
+        },
+        {
+          "type": "telegram",
+          "value": "@card_support_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000164"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0065",
+      "language": "English",
+      "category": "crypto-only",
+      "raw_text": "Victim in Chennai was lured by @bharat_usdt_demo into USDT arbitrage on https://bharat-usdt-desk.example/p2p (Bharat USDT P2P Desk) accepting cryptocurrency transfers only. Complainant sent INR 90000 worth of USDT to wallet T9xDemoUSDTWallet0000000000000001; operator on +91-9000000165 demanded additional crypto-only gas fees.",
+      "suspect_fields": {
+        "suspect_url": "https://bharat-usdt-desk.example/p2p",
+        "suspect_payment": "T9xDemoUSDTWallet0000000000000001",
+        "suspect_social": "@bharat_usdt_demo",
+        "suspect_phone": "+91-9000000165"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://bharat-usdt-desk.example/p2p"
+        },
+        {
+          "type": "domain",
+          "value": "bharat-usdt-desk.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "T9xDemoUSDTWallet0000000000000001"
+        },
+        {
+          "type": "telegram",
+          "value": "@bharat_usdt_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000165"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0066",
+      "language": "English",
+      "category": "crypto-only",
+      "raw_text": "Complainant joined a Web3 staking portal https://trc20-yield-pool.example/stake recommended by @trc20_arbitrage_demo (TRC20 High-Yield Pool). Site refused bank or UPI payments and accepted only crypto deposits to T7yDemoTRC20Pool00000000000000002, defrauding Rs.180000. Suspect on +91-9000000166 vanished after final transfer.",
+      "suspect_fields": {
+        "suspect_url": "https://trc20-yield-pool.example/stake",
+        "suspect_payment": "T7yDemoTRC20Pool00000000000000002",
+        "suspect_social": "@trc20_arbitrage_demo",
+        "suspect_phone": "+91-9000000166"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://trc20-yield-pool.example/stake"
+        },
+        {
+          "type": "domain",
+          "value": "trc20-yield-pool.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "T7yDemoTRC20Pool00000000000000002"
+        },
+        {
+          "type": "telegram",
+          "value": "@trc20_arbitrage_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000166"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0067",
+      "language": "English",
+      "category": "crypto-only",
+      "raw_text": "Victim in Madurai was lured by @crypto_vip_signal_demo into USDT arbitrage on https://crypto-arb-india.example/deposit (Crypto Arb India) accepting cryptocurrency transfers only. Complainant sent INR 135000 worth of USDT to wallet 0xDeMoEthWallet000000000000000000000003; operator on +91-9000000167 demanded additional crypto-only gas fees.",
+      "suspect_fields": {
+        "suspect_url": "https://crypto-arb-india.example/deposit",
+        "suspect_payment": "0xDeMoEthWallet000000000000000000000003",
+        "suspect_social": "@crypto_vip_signal_demo",
+        "suspect_phone": "+91-9000000167"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://crypto-arb-india.example/deposit"
+        },
+        {
+          "type": "domain",
+          "value": "crypto-arb-india.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "0xDeMoEthWallet000000000000000000000003"
+        },
+        {
+          "type": "telegram",
+          "value": "@crypto_vip_signal_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000167"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0068",
+      "language": "English",
+      "category": "crypto-only",
+      "raw_text": "Complainant joined a Web3 staking portal https://web3-airdrop-claim.example/connect recommended by @web3_airdrop_tn_demo (Web3 Airdrop Claim). Site refused bank or UPI payments and accepted only crypto deposits to bc1qdemocryptowallet000000000000004, defrauding Rs.295000. Suspect on +91-9000000168 vanished after final transfer.",
+      "suspect_fields": {
+        "suspect_url": "https://web3-airdrop-claim.example/connect",
+        "suspect_payment": "bc1qdemocryptowallet000000000000004",
+        "suspect_social": "@web3_airdrop_tn_demo",
+        "suspect_phone": "+91-9000000168"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://web3-airdrop-claim.example/connect"
+        },
+        {
+          "type": "domain",
+          "value": "web3-airdrop-claim.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "bc1qdemocryptowallet000000000000004"
+        },
+        {
+          "type": "telegram",
+          "value": "@web3_airdrop_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000168"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0069",
+      "language": "English",
+      "category": "crypto-only",
+      "raw_text": "Victim in Salem was lured by @bharat_usdt_demo into USDT arbitrage on https://coinvault-pro-ex.example/wallet (CoinVault Pro Exchange) accepting cryptocurrency transfers only. Complainant sent INR 75000 worth of USDT to wallet T5zDemoArbitrage00000000000000005; operator on +91-9000000169 demanded additional crypto-only gas fees.",
+      "suspect_fields": {
+        "suspect_url": "https://coinvault-pro-ex.example/wallet",
+        "suspect_payment": "T5zDemoArbitrage00000000000000005",
+        "suspect_social": "@bharat_usdt_demo",
+        "suspect_phone": "+91-9000000169"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://coinvault-pro-ex.example/wallet"
+        },
+        {
+          "type": "domain",
+          "value": "coinvault-pro-ex.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "T5zDemoArbitrage00000000000000005"
+        },
+        {
+          "type": "telegram",
+          "value": "@bharat_usdt_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000169"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0070",
+      "language": "Tamil",
+      "category": "crypto-only",
+      "raw_text": "Tirunelveli பகுதியைச் சேர்ந்தவர் https://bharat-usdt-desk.example/p2p இணையதளத்தில் USDT முதலீடு செய்ய @trc20_arbitrage_demo மூலம் வழிநடத்தப்பட்டார். T9xDemoUSDTWallet0000000000000001 என்ற கிரிப்டோ முகவரிக்கு ரூ.420000 அனுப்பிய பின் +91-9000000170 எண்ணில் பேசியவர் கணக்கை முடக்கினார்.",
+      "suspect_fields": {
+        "suspect_url": "https://bharat-usdt-desk.example/p2p",
+        "suspect_payment": "T9xDemoUSDTWallet0000000000000001",
+        "suspect_social": "@trc20_arbitrage_demo",
+        "suspect_phone": "+91-9000000170"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://bharat-usdt-desk.example/p2p"
+        },
+        {
+          "type": "domain",
+          "value": "bharat-usdt-desk.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "T9xDemoUSDTWallet0000000000000001"
+        },
+        {
+          "type": "telegram",
+          "value": "@trc20_arbitrage_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000170"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0071",
+      "language": "Tamil",
+      "category": "crypto-only",
+      "raw_text": "TRC20 High-Yield Pool என்ற போலி கிரிப்டோ தளத்தில் (https://trc20-yield-pool.example/stake) அதிக லாபம் கிடைக்கும் என @crypto_vip_signal_demo நம்பவைத்தார். கிரிப்டோ வாலட் மட்டுமே ஏற்கப்படும் எனக் கூறி T7yDemoTRC20Pool00000000000000002 முகவரிக்கு ரூ.155000 மதிப்பிலான USDT அனுப்ப வைத்தனர்; +91-9000000171 எண் தற்போது தொடர்பு கொள்ள முடியாத நிலையில் உள்ளது.",
+      "suspect_fields": {
+        "suspect_url": "https://trc20-yield-pool.example/stake",
+        "suspect_payment": "T7yDemoTRC20Pool00000000000000002",
+        "suspect_social": "@crypto_vip_signal_demo",
+        "suspect_phone": "+91-9000000171"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://trc20-yield-pool.example/stake"
+        },
+        {
+          "type": "domain",
+          "value": "trc20-yield-pool.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "T7yDemoTRC20Pool00000000000000002"
+        },
+        {
+          "type": "telegram",
+          "value": "@crypto_vip_signal_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000171"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0072",
+      "language": "Tamil",
+      "category": "crypto-only",
+      "raw_text": "Vellore பகுதியைச் சேர்ந்தவர் https://crypto-arb-india.example/deposit இணையதளத்தில் USDT முதலீடு செய்ய @web3_airdrop_tn_demo மூலம் வழிநடத்தப்பட்டார். 0xDeMoEthWallet000000000000000000000003 என்ற கிரிப்டோ முகவரிக்கு ரூ.210000 அனுப்பிய பின் +91-9000000172 எண்ணில் பேசியவர் கணக்கை முடக்கினார்.",
+      "suspect_fields": {
+        "suspect_url": "https://crypto-arb-india.example/deposit",
+        "suspect_payment": "0xDeMoEthWallet000000000000000000000003",
+        "suspect_social": "@web3_airdrop_tn_demo",
+        "suspect_phone": "+91-9000000172"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://crypto-arb-india.example/deposit"
+        },
+        {
+          "type": "domain",
+          "value": "crypto-arb-india.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "0xDeMoEthWallet000000000000000000000003"
+        },
+        {
+          "type": "telegram",
+          "value": "@web3_airdrop_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000172"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0073",
+      "language": "Tamil",
+      "category": "crypto-only",
+      "raw_text": "Web3 Airdrop Claim என்ற போலி கிரிப்டோ தளத்தில் (https://web3-airdrop-claim.example/connect) அதிக லாபம் கிடைக்கும் என @bharat_usdt_demo நம்பவைத்தார். கிரிப்டோ வாலட் மட்டுமே ஏற்கப்படும் எனக் கூறி bc1qdemocryptowallet000000000000004 முகவரிக்கு ரூ.90000 மதிப்பிலான USDT அனுப்ப வைத்தனர்; +91-9000000173 எண் தற்போது தொடர்பு கொள்ள முடியாத நிலையில் உள்ளது.",
+      "suspect_fields": {
+        "suspect_url": "https://web3-airdrop-claim.example/connect",
+        "suspect_payment": "bc1qdemocryptowallet000000000000004",
+        "suspect_social": "@bharat_usdt_demo",
+        "suspect_phone": "+91-9000000173"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://web3-airdrop-claim.example/connect"
+        },
+        {
+          "type": "domain",
+          "value": "web3-airdrop-claim.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "bc1qdemocryptowallet000000000000004"
+        },
+        {
+          "type": "telegram",
+          "value": "@bharat_usdt_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000173"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0074",
+      "language": "Tamil",
+      "category": "crypto-only",
+      "raw_text": "Thoothukudi பகுதியைச் சேர்ந்தவர் https://coinvault-pro-ex.example/wallet இணையதளத்தில் USDT முதலீடு செய்ய @trc20_arbitrage_demo மூலம் வழிநடத்தப்பட்டார். T5zDemoArbitrage00000000000000005 என்ற கிரிப்டோ முகவரிக்கு ரூ.180000 அனுப்பிய பின் +91-9000000174 எண்ணில் பேசியவர் கணக்கை முடக்கினார்.",
+      "suspect_fields": {
+        "suspect_url": "https://coinvault-pro-ex.example/wallet",
+        "suspect_payment": "T5zDemoArbitrage00000000000000005",
+        "suspect_social": "@trc20_arbitrage_demo",
+        "suspect_phone": "+91-9000000174"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://coinvault-pro-ex.example/wallet"
+        },
+        {
+          "type": "domain",
+          "value": "coinvault-pro-ex.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "T5zDemoArbitrage00000000000000005"
+        },
+        {
+          "type": "telegram",
+          "value": "@trc20_arbitrage_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000174"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0075",
+      "language": "Tanglish",
+      "category": "crypto-only",
+      "raw_text": "Crypto P2P arbitrage la high margin kidaikum nu @crypto_vip_signal_demo enna https://bharat-usdt-desk.example/p2p (Bharat USDT P2P Desk) site ku anupinanga. UPI laam illa, crypto-only deposit dhaan nu solli T9xDemoUSDTWallet0000000000000001 wallet ku Rs.135000 worth USDT transfer panna vachanga. Ippo +91-9000000175 respond panna maatengudhu.",
+      "suspect_fields": {
+        "suspect_url": "https://bharat-usdt-desk.example/p2p",
+        "suspect_payment": "T9xDemoUSDTWallet0000000000000001",
+        "suspect_social": "@crypto_vip_signal_demo",
+        "suspect_phone": "+91-9000000175"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://bharat-usdt-desk.example/p2p"
+        },
+        {
+          "type": "domain",
+          "value": "bharat-usdt-desk.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "T9xDemoUSDTWallet0000000000000001"
+        },
+        {
+          "type": "telegram",
+          "value": "@crypto_vip_signal_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000175"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0076",
+      "language": "Tanglish",
+      "category": "crypto-only",
+      "raw_text": "Chengalpattu la irundhu complain panren. https://trc20-yield-pool.example/stake Web3 pool la stake panna @web3_airdrop_tn_demo sonnanga. INR 295000 value crypto ah T7yDemoTRC20Pool00000000000000002 address ku anupinen. Withdrawal ku thirumba USDT kettanga, +91-9000000176 number um switch off aayiduchu.",
+      "suspect_fields": {
+        "suspect_url": "https://trc20-yield-pool.example/stake",
+        "suspect_payment": "T7yDemoTRC20Pool00000000000000002",
+        "suspect_social": "@web3_airdrop_tn_demo",
+        "suspect_phone": "+91-9000000176"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://trc20-yield-pool.example/stake"
+        },
+        {
+          "type": "domain",
+          "value": "trc20-yield-pool.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "T7yDemoTRC20Pool00000000000000002"
+        },
+        {
+          "type": "telegram",
+          "value": "@web3_airdrop_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000176"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0077",
+      "language": "Tanglish",
+      "category": "crypto-only",
+      "raw_text": "Crypto P2P arbitrage la high margin kidaikum nu @bharat_usdt_demo enna https://crypto-arb-india.example/deposit (Crypto Arb India) site ku anupinanga. UPI laam illa, crypto-only deposit dhaan nu solli 0xDeMoEthWallet000000000000000000000003 wallet ku Rs.75000 worth USDT transfer panna vachanga. Ippo +91-9000000177 respond panna maatengudhu.",
+      "suspect_fields": {
+        "suspect_url": "https://crypto-arb-india.example/deposit",
+        "suspect_payment": "0xDeMoEthWallet000000000000000000000003",
+        "suspect_social": "@bharat_usdt_demo",
+        "suspect_phone": "+91-9000000177"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://crypto-arb-india.example/deposit"
+        },
+        {
+          "type": "domain",
+          "value": "crypto-arb-india.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "0xDeMoEthWallet000000000000000000000003"
+        },
+        {
+          "type": "telegram",
+          "value": "@bharat_usdt_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000177"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0078",
+      "language": "Tanglish",
+      "category": "crypto-only",
+      "raw_text": "Dindigul la irundhu complain panren. https://web3-airdrop-claim.example/connect Web3 pool la stake panna @trc20_arbitrage_demo sonnanga. INR 420000 value crypto ah bc1qdemocryptowallet000000000000004 address ku anupinen. Withdrawal ku thirumba USDT kettanga, +91-9000000178 number um switch off aayiduchu.",
+      "suspect_fields": {
+        "suspect_url": "https://web3-airdrop-claim.example/connect",
+        "suspect_payment": "bc1qdemocryptowallet000000000000004",
+        "suspect_social": "@trc20_arbitrage_demo",
+        "suspect_phone": "+91-9000000178"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://web3-airdrop-claim.example/connect"
+        },
+        {
+          "type": "domain",
+          "value": "web3-airdrop-claim.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "bc1qdemocryptowallet000000000000004"
+        },
+        {
+          "type": "telegram",
+          "value": "@trc20_arbitrage_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000178"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0079",
+      "language": "Tanglish",
+      "category": "crypto-only",
+      "raw_text": "Crypto P2P arbitrage la high margin kidaikum nu @crypto_vip_signal_demo enna https://coinvault-pro-ex.example/wallet (CoinVault Pro Exchange) site ku anupinanga. UPI laam illa, crypto-only deposit dhaan nu solli T5zDemoArbitrage00000000000000005 wallet ku Rs.155000 worth USDT transfer panna vachanga. Ippo +91-9000000179 respond panna maatengudhu.",
+      "suspect_fields": {
+        "suspect_url": "https://coinvault-pro-ex.example/wallet",
+        "suspect_payment": "T5zDemoArbitrage00000000000000005",
+        "suspect_social": "@crypto_vip_signal_demo",
+        "suspect_phone": "+91-9000000179"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://coinvault-pro-ex.example/wallet"
+        },
+        {
+          "type": "domain",
+          "value": "coinvault-pro-ex.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "T5zDemoArbitrage00000000000000005"
+        },
+        {
+          "type": "telegram",
+          "value": "@crypto_vip_signal_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000179"
+        }
+      ]
+    },
+    {
+      "complaint_id": "NCRP-2026-TN-0080",
+      "language": "Tanglish",
+      "category": "crypto-only",
+      "raw_text": "Kanniyakumari la irundhu complain panren. https://bharat-usdt-desk.example/p2p Web3 pool la stake panna @web3_airdrop_tn_demo sonnanga. INR 210000 value crypto ah T9xDemoUSDTWallet0000000000000001 address ku anupinen. Withdrawal ku thirumba USDT kettanga, +91-9000000180 number um switch off aayiduchu.",
+      "suspect_fields": {
+        "suspect_url": "https://bharat-usdt-desk.example/p2p",
+        "suspect_payment": "T9xDemoUSDTWallet0000000000000001",
+        "suspect_social": "@web3_airdrop_tn_demo",
+        "suspect_phone": "+91-9000000180"
+      },
+      "indicators": [
+        {
+          "type": "url",
+          "value": "https://bharat-usdt-desk.example/p2p"
+        },
+        {
+          "type": "domain",
+          "value": "bharat-usdt-desk.example"
+        },
+        {
+          "type": "crypto_wallet",
+          "value": "T9xDemoUSDTWallet0000000000000001"
+        },
+        {
+          "type": "telegram",
+          "value": "@web3_airdrop_tn_demo"
+        },
+        {
+          "type": "phone",
+          "value": "+919000000180"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+# RESILEX Website and Fraud Types (PLAN.md Appendix D.1)
+# New categories can be added here without changing application code.
+# AI classification outputs are recommendations only; officer verification is mandatory.
+
+version: "1.0"
+
+categories:
+  - id: phishing_website
+    name: "Phishing website"
+    is_benign: false
+    description: "Deceptive site attempting to steal user credentials, OTPs, or sensitive personal data."
+
+  - id: fake_website
+    name: "Fake website"
+    is_benign: false
+    description: "Fraudulent site misrepresenting goods, services, or identity without legitimate operations."
+
+  - id: impersonation_website
+    name: "Impersonation website"
+    is_benign: false
+    description: "Website pretending to represent a known brand, organisation, or public figure."
+
+  - id: fake_government_website
+    name: "Fake government website"
+    is_benign: false
+    description: "Website impersonating a central, state, or local government portal or scheme."
+
+  - id: fake_banking_financial_website
+    name: "Fake banking/financial website"
+    is_benign: false
+    description: "Website impersonating a bank, NBFC, or regulated financial institution."
+
+  - id: fake_investment_trading_website
+    name: "Fake investment/trading website"
+    is_benign: false
+    description: "Fraudulent trading, stock, forex, or high-return investment platform."
+
+  - id: fake_loan_website
+    name: "Fake loan website"
+    is_benign: false
+    description: "Predatory or advance-fee fraudulent loan portal."
+
+  - id: fake_job_recruitment_website
+    name: "Fake job/recruitment website"
+    is_benign: false
+    description: "Fraudulent employment or recruitment portal demanding registration or processing fees."
+
+  - id: fake_ecommerce_shopping_website
+    name: "Fake e-commerce/shopping website"
+    is_benign: false
+    description: "Fake online store collecting payments without delivering genuine products."
+
+  - id: fake_customer_care_support_website
+    name: "Fake customer-care/support website"
+    is_benign: false
+    description: "Deceptive helpline or customer-care portal harvesting banking details or remote access."
+
+  - id: fake_service_provider_website
+    name: "Fake service-provider website"
+    is_benign: false
+    description: "Fraudulent utility, courier, travel, visa, or telecom service portal."
+
+  - id: fake_social_media_login_page
+    name: "Fake social-media/login page"
+    is_benign: false
+    description: "Credential-harvesting clone of a social-media authentication page."
+
+  - id: malware_malicious_download_website
+    name: "Malware/malicious download website"
+    is_benign: false
+    description: "Website distributing malicious APKs, executables, or trojanised installers."
+
+  - id: scam_fraud_landing_page
+    name: "Scam/fraud landing page"
+    is_benign: false
+    description: "Promotional or redirect landing page funneling victims into a scam workflow."
+
+  - id: gambling_betting_website
+    name: "Gambling/betting-related website"
+    is_benign: false
+    description: "Unauthorised online betting, casino, or illegal gambling portal."
+
+  - id: illegal_content_website
+    name: "Illegal content website"
+    is_benign: false
+    description: "Website hosting or facilitating prohibited or unlawful digital content."
+
+  - id: fraudulent_payment_website
+    name: "Fraudulent payment website"
+    is_benign: false
+    description: "Fake payment gateway, checkout link, or QR collection page."
+
+  - id: crypto_virtual_asset_scam_website
+    name: "Cryptocurrency/virtual-asset scam website"
+    is_benign: false
+    description: "Fraudulent cryptocurrency exchange, wallet drainer, or virtual-asset scheme."
+
+  - id: other_cyber_fraud_website
+    name: "Other cyber-fraud website"
+    is_benign: false
+    description: "Confirmed or suspected cyber-fraud website not fitting the specific categories above."
+
+  - id: suspicious_undetermined
+    name: "Suspicious website - category undetermined"
+    is_benign: false
+    description: "Website exhibits suspicious indicators requiring further human examination."
+
+  - id: benign_legitimate_website
+    name: "Benign/legitimate website"
+    is_benign: true
+    description: "Verified legitimate or benign website (false positive or official domain)."

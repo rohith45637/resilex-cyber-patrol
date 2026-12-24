@@ -1,0 +1,79 @@
+# RESILEX UPI PSP Handle Suffixes & IFSC Bank Prefix Reference
+# Starter public mappings to help identify the PSP/bank behind a UPI ID or bank account
+# and flag mismatches with a website's claimed business identity.
+
+version: "1.0"
+
+# Public UPI Virtual Payment Address (VPA) handle suffixes (after '@')
+upi_handles:
+  ybl:
+    psp: "PhonePe"
+    sponsor_bank: "Yes Bank"
+    account_nature: "consumer_or_merchant"
+  ibl:
+    psp: "PhonePe"
+    sponsor_bank: "ICICI Bank"
+    account_nature: "consumer_or_merchant"
+  axl:
+    psp: "PhonePe"
+    sponsor_bank: "Axis Bank"
+    account_nature: "consumer_or_merchant"
+  okicici:
+    psp: "Google Pay"
+    sponsor_bank: "ICICI Bank"
+    account_nature: "consumer_or_merchant"
+  oksbi:
+    psp: "Google Pay"
+    sponsor_bank: "State Bank of India"
+    account_nature: "consumer_or_merchant"
+  okaxis:
+    psp: "Google Pay"
+    sponsor_bank: "Axis Bank"
+    account_nature: "consumer_or_merchant"
+  okhdfcbank:
+    psp: "Google Pay"
+    sponsor_bank: "HDFC Bank"
+    account_nature: "consumer_or_merchant"
+  paytm:
+    psp: "Paytm"
+    sponsor_bank: "Paytm / Partner Banks"
+    account_nature: "consumer_or_merchant"
+  apl:
+    psp: "Amazon Pay"
+    sponsor_bank: "Axis Bank"
+    account_nature: "consumer_or_merchant"
+  sbi:
+    psp: "BHIM SBI Pay"
+    sponsor_bank: "State Bank of India"
+    account_nature: "consumer_or_merchant"
+  upi:
+    psp: "BHIM"
+    sponsor_bank: "NPCI / Participating Banks"
+    account_nature: "consumer_or_merchant"
+  icici:
+    psp: "iMobile Pay"
+    sponsor_bank: "ICICI Bank"
+    account_nature: "consumer_or_merchant"
+  hdfcbank:
+    psp: "HDFC PayZapp / MobileBanking"
+    sponsor_bank: "HDFC Bank"
+    account_nature: "consumer_or_merchant"
+  axisbank:
+    psp: "Axis Mobile"
+    sponsor_bank: "Axis Bank"
+    account_nature: "consumer_or_merchant"
+
+# Placeholder starter IFSC 4-character bank prefixes (replace/extend with full public RBI IFSC table if needed)
+ifsc_prefixes:
+  SBIN: "State Bank of India (Placeholder starter mapping)"
+  HDFC: "HDFC Bank (Placeholder starter mapping)"
+  ICIC: "ICICI Bank (Placeholder starter mapping)"
+  UTIB: "Axis Bank (Placeholder starter mapping)"
+  IPOS: "India Post Payments Bank (Placeholder starter mapping)"
+  BARB: "Bank of Baroda (Placeholder starter mapping)"
+  CNRB: "Canara Bank (Placeholder starter mapping)"
+  PUNB: "Punjab National Bank (Placeholder starter mapping)"
+  IDIB: "Indian Bank (Placeholder starter mapping)"
+  IOBA: "Indian Overseas Bank (Placeholder starter mapping)"
+  KKBK: "Kotak Mahindra Bank (Placeholder starter mapping)"
+  YESB: "Yes Bank (Placeholder starter mapping)"

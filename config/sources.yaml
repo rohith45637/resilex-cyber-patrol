@@ -1,0 +1,47 @@
+# RESILEX Authorised Intelligence & Blacklist Sources (PLAN.md Section 13.2)
+# Local-first design: internal CSV intelligence is enabled by default.
+# External feeds are disabled by default to preserve local-only privacy and respect feed terms.
+# Note: A blacklist match is an indicator only, never final proof of fraud.
+
+version: "1.0"
+
+sources:
+  - id: local_intel_csv
+    name: "Local Internal Intelligence CSV"
+    type: local_csv
+    enabled: true
+    path: "./data/feeds/intel_entries.csv"
+    reliability: high
+    description: "Internal Cyber Crime Wing intelligence list (blacklisted, whitelisted, monitored, actioned, reported)."
+
+  - id: urlhaus
+    name: "URLhaus (abuse.ch)"
+    type: external_feed
+    enabled: false
+    url: "https://urlhaus-api.abuse.ch/v1/"
+    auth_env_var: "URLHAUS_AUTH_KEY"
+    reliability: high
+    notes: >
+      Disabled by default for local-first operation.
+      Requires a free Auth-Key from auth.abuse.ch (set URLHAUS_AUTH_KEY in .env).
+      Subject to non-commercial/non-profit fair-use terms (verify terms before enabling).
+
+  - id: openphish
+    name: "OpenPhish Community Feed"
+    type: external_feed
+    enabled: false
+    url: "https://openphish.com/feed.txt"
+    reliability: medium
+    notes: >
+      Disabled by default for local-first operation.
+      Free community feed is for non-commercial use only; law enforcement agencies may check
+      eligibility for the OpenPhish Premium Gov Feed before enabling.
+
+  - id: google_safe_browsing
+    name: "Google Safe Browsing API"
+    type: external_api
+    enabled: false
+    reliability: high
+    notes: >
+      Disabled by default: sends inspected URLs to an external third-party API, which conflicts
+      with RESILEX's local-first privacy design unless explicitly authorised and configured.

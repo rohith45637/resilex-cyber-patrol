@@ -1,0 +1,92 @@
+# RESILEX Official Indian Banks, Payment & Government Domains
+# Used for impersonation checks, look-alike/typosquatting detection, and brand mismatch rules.
+# Add official domains here without changing application code.
+
+version: "1.0"
+
+brands:
+  - id: sbi
+    name: "State Bank of India (SBI)"
+    category: bank
+    official_domains:
+      - "sbi.co.in"
+      - "onlinesbi.sbi"
+      - "sbi.bank.in"
+    keywords: ["sbi", "state bank of india", "yono", "onlinesbi"]
+
+  - id: hdfc
+    name: "HDFC Bank"
+    category: bank
+    official_domains:
+      - "hdfcbank.com"
+      - "netbanking.hdfcbank.com"
+    keywords: ["hdfc", "hdfc bank", "payzapp"]
+
+  - id: icici
+    name: "ICICI Bank"
+    category: bank
+    official_domains:
+      - "icicibank.com"
+    keywords: ["icici", "icici bank", "imobile"]
+
+  - id: axis
+    name: "Axis Bank"
+    category: bank
+    official_domains:
+      - "axisbank.com"
+    keywords: ["axis", "axis bank"]
+
+  - id: india_post
+    name: "India Post & India Post Payments Bank"
+    category: government
+    official_domains:
+      - "indiapost.gov.in"
+      - "ippbonline.com"
+    keywords: ["india post", "indiapost", "dak", "ippb", "speed post"]
+
+  - id: gst
+    name: "Goods and Services Tax (GST) Portal"
+    category: government
+    official_domains:
+      - "gst.gov.in"
+      - "ewaybillgst.gov.in"
+    keywords: ["gst", "gst portal", "goods and services tax", "e-way bill"]
+
+  - id: income_tax
+    name: "Income Tax Department of India"
+    category: government
+    official_domains:
+      - "incometax.gov.in"
+      - "incometaxindia.gov.in"
+    keywords: ["income tax", "e-filing", "itr", "pan", "efiling"]
+
+  - id: rbi
+    name: "Reserve Bank of India (RBI)"
+    category: government
+    official_domains:
+      - "rbi.org.in"
+    keywords: ["rbi", "reserve bank of india"]
+
+  - id: npci_upi
+    name: "NPCI / BHIM UPI"
+    category: payment
+    official_domains:
+      - "npci.org.in"
+      - "bhimupi.org.in"
+    keywords: ["npci", "bhim", "upi", "rupay"]
+
+  - id: epfo
+    name: "Employees' Provident Fund Organisation (EPFO)"
+    category: government
+    official_domains:
+      - "epfindia.gov.in"
+      - "unifiedportal-mem.epfindia.gov.in"
+    keywords: ["epfo", "epf", "provident fund", "uan"]
+
+  - id: cybercrime_gov
+    name: "National Cyber Crime Reporting Portal (I4C / MHA)"
+    category: government
+    official_domains:
+      - "cybercrime.gov.in"
+      - "i4c.mha.gov.in"
+    keywords: ["cybercrime", "ncrp", "i4c", "1930"]

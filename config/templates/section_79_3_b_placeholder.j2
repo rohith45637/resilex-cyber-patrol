@@ -1,0 +1,41 @@
+[PLACEHOLDER - REPLACE WITH APPROVED LEGAL WORDING]
+================================================================================
+DRAFT NOTICE UNDER SECTION 79(3)(b) OF THE INFORMATION TECHNOLOGY ACT, 2000
+(TEMPLATE FOR OFFICER REVIEW ONLY — DO NOT ISSUE WITHOUT LEGAL APPROVAL)
+================================================================================
+
+Date: {{ date }}
+Issuing / Reviewing Officer: {{ officer_name }}
+
+[PLACEHOLDER - REPLACE WITH APPROVED LEGAL WORDING: Add official header,
+reference number, issuing authority details, and addressee/intermediary block
+approved by the Cyber Crime Wing / legal advisor.]
+
+1. Subject Resource / URL:
+   {{ url }}
+
+2. Verified Website / Fraud Category:
+   {{ category }}
+
+3. Reason / Category-Based Justification:
+   {{ justification }}
+
+4. Preserved Evidence Reference(s):
+{% if evidence_list %}
+{% for item in evidence_list %}
+   - {{ item }}
+{% endfor %}
+{% else %}
+   - [No evidence entries supplied]
+{% endif %}
+
+[PLACEHOLDER - REPLACE WITH APPROVED LEGAL WORDING: Insert exact statutory
+intimation wording approved by the Cyber Crime Wing / legal advisor. Ensure
+wording conforms to applicable law and avoids directions reserved for
+Section 69A orders, per PLAN.md Section 13.2.]
+
+Authorised Officer Signature Block:
+Name: {{ officer_name }}
+Date: {{ date }}
+================================================================================
+[PLACEHOLDER - REPLACE WITH APPROVED LEGAL WORDING]

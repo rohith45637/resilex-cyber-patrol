@@ -1,0 +1,390 @@
+[
+  {
+    "complaint_id": "BLIND-001",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "domain",
+        "value": "www.goldcrest-trade.com"
+      },
+      {
+        "type": "upi_id",
+        "value": "vikram.trades88@okaxis"
+      },
+      {
+        "type": "phone",
+        "value": "9876501234"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-002",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "url",
+        "value": "https://sbi-kyc-update.in/login"
+      },
+      {
+        "type": "phone",
+        "value": "9000344556"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-003",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "telegram",
+        "value": "hr_careers_india_official"
+      },
+      {
+        "type": "email",
+        "value": "hiring.desk2026@gmail.com"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-004",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "telegram",
+        "value": "t.me/cryptoearn_daily_pro"
+      },
+      {
+        "type": "crypto_wallet",
+        "value": "T8MZZix7yFzfgcTsdcvorrYqreVG1g68Ku"
+      },
+      {
+        "type": "domain",
+        "value": "cryptoearn-pro.net"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-005",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "facebook",
+        "value": "facebook.com/megamobiledeals.official"
+      },
+      {
+        "type": "phone",
+        "value": "8754321098"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-006",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "whatsapp",
+        "value": "wa.me/919123456780"
+      },
+      {
+        "type": "email",
+        "value": "support@quickcash-pro-loans.com"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-007",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "phone",
+        "value": "9944112233"
+      },
+      {
+        "type": "url",
+        "value": "http://tneb-bill-help.com/app.apk"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-008",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "instagram",
+        "value": "rahul_fx_signals"
+      },
+      {
+        "type": "upi_id",
+        "value": "rahulfxsignals@ybl"
+      },
+      {
+        "type": "upi_id",
+        "value": "signal.payments@paytm"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-009",
+    "language": "English",
+    "indicators": []
+  },
+  {
+    "complaint_id": "BLIND-010",
+    "language": "English",
+    "indicators": [
+      {
+        "type": "url",
+        "value": "https://lotto-mega-win.xyz/claim"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-011",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "domain",
+        "value": "www.profitgrow-india.com"
+      },
+      {
+        "type": "upi_id",
+        "value": "ravi.invest@okhdfcbank"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-012",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "whatsapp",
+        "value": "9047556612"
+      },
+      {
+        "type": "telegram",
+        "value": "https://t.me/+AbCdEf12GhIjK"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-013",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "domain",
+        "value": "hdfc-secure-login.co.in"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-014",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "url",
+        "value": "https://taskpay-earn.online/register"
+      },
+      {
+        "type": "upi_id",
+        "value": "taskpay.admin@okicici"
+      },
+      {
+        "type": "phone",
+        "value": "7010223345"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-015",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "phone",
+        "value": "9884300700"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-016",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "facebook",
+        "value": "facebook.com/chennai.gold.offers"
+      },
+      {
+        "type": "email",
+        "value": "goldoffers.chennai@gmail.com"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-017",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "telegram",
+        "value": "stock_guru_tamil"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-018",
+    "language": "Tamil",
+    "indicators": []
+  },
+  {
+    "complaint_id": "BLIND-019",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "domain",
+        "value": "bitmax-earn.io"
+      },
+      {
+        "type": "crypto_wallet",
+        "value": "bc1qxuql5deskkcy49jjafnphham9el8mles67pwgr"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-020",
+    "language": "Tamil",
+    "indicators": [
+      {
+        "type": "phone",
+        "value": "8870112334"
+      },
+      {
+        "type": "domain",
+        "value": "instaloan-fast.in"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-021",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "url",
+        "value": "https://primewealth-fx.com/download"
+      },
+      {
+        "type": "whatsapp",
+        "value": "9361200100"
+      },
+      {
+        "type": "upi_id",
+        "value": "primewealth@axl"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-022",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "instagram",
+        "value": "sweetpriya_chennai"
+      },
+      {
+        "type": "phone",
+        "value": "9500678123"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-023",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "email",
+        "value": "careers@infosys-hiring-portal.com"
+      },
+      {
+        "type": "upi_id",
+        "value": "infosys.hr2026@okaxis"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-024",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "domain",
+        "value": "bestdealz-mart.shop"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-025",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "phone",
+        "value": "9876543210"
+      },
+      {
+        "type": "url",
+        "value": "http://sharepro-ipo.in/app"
+      },
+      {
+        "type": "telegram",
+        "value": "sharepro_support"
+      },
+      {
+        "type": "email",
+        "value": "support@sharepro-ipo.in"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-026",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "phone",
+        "value": "9840122334"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-027",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "telegram",
+        "value": "quick_money_tamil"
+      },
+      {
+        "type": "upi_id",
+        "value": "quickmoney.tn@ibl"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-028",
+    "language": "Tanglish",
+    "indicators": [
+      {
+        "type": "facebook",
+        "value": "fb.com/chennaicheapbikes"
+      },
+      {
+        "type": "phone",
+        "value": "7305998877"
+      }
+    ]
+  },
+  {
+    "complaint_id": "BLIND-029",
+    "language": "Tanglish",
+    "indicators": []
+  },
+  {
+    "complaint_id": "BLIND-030",
+    "language": "Tanglish",
+    "indicators": []
+  }
+]

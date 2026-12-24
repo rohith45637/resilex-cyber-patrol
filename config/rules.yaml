@@ -1,0 +1,247 @@
+# RESILEX Scoring Rules & Red-Flag Catalogue
+# Based on PLAN.md Section 3.5, Section 5, Appendix A, and Appendix C.
+# Weights and thresholds can be updated by authorised Admin personnel without code changes.
+
+version: "1.0"
+
+# Indicator extraction & local LLM fallback configuration
+# use_llm: auto | never | always
+extraction:
+  use_llm: auto
+  llm_confidence_threshold: 0.85
+  llm_long_text_chars: 300
+
+# Risk level lower-bound thresholds (0-100%)
+levels:
+  low: 0
+  medium: 25
+  high: 50
+  critical: 75
+
+# Action recommendation mapping per risk level (human verification mandatory before any action)
+actions:
+  low: Monitor
+  medium: Verify
+  high: Notice
+  critical: Block/Notice
+
+# Red-flag rules: every flag has id, category (domain|content|payment|intel), weight, and human-readable text
+flags:
+  # --- Domain Red Flags (Appendix C) ---
+  - id: DOM_NEW
+    category: domain
+    weight: 15
+    text: "Domain was registered less than 30 days ago."
+
+  - id: DOM_NO_WHOIS
+    category: domain
+    weight: 5
+    text: "Domain registration information is unavailable or privacy protected."
+
+  - id: DOM_INFRA_CHANGE
+    category: domain
+    weight: 10
+    text: "Suspicious or frequently changing hosting infrastructure detected."
+
+  - id: DOM_BAD_HOSTING
+    category: domain
+    weight: 10
+    text: "Hosting or IP address is linked to known malicious infrastructure."
+
+  - id: DOM_CLUSTER
+    category: domain
+    weight: 10
+    text: "Multiple suspicious domains share common hosting or infrastructure."
+
+  - id: DOM_LOOKALIKE
+    category: domain
+    weight: 15
+    text: "Domain exhibits look-alike or typosquatting characteristics against a known brand."
+
+  - id: DOM_BLACKLIST
+    category: domain
+    weight: 15
+    text: "Domain matches a blacklist or threat-intelligence entry."
+
+  - id: DOM_SSL_SUSP
+    category: domain
+    weight: 5
+    text: "SSL certificate exhibits suspicious, mismatched, or very short-lived characteristics."
+
+  - id: DOM_DNS_CHURN
+    category: domain
+    weight: 8
+    text: "Frequent DNS or IP address changes observed across snapshots."
+
+  # --- Content Red Flags (Appendix C) ---
+  - id: CNT_FALSE_CLAIMS
+    category: content
+    weight: 10
+    text: "Website contains false or misleading claims."
+
+  - id: CNT_FAKE_IDENTITY
+    category: content
+    weight: 15
+    text: "Website impersonates a government body, bank, or institutional identity."
+
+  - id: CNT_UNREAL_RETURNS
+    category: content
+    weight: 10
+    text: "Website advertises unrealistic returns, prizes, or offers."
+
+  - id: CNT_URGENT_PAY
+    category: content
+    weight: 8
+    text: "Website presents urgent payment demands or artificial countdown pressure."
+
+  - id: CNT_SENSITIVE_REQ
+    category: content
+    weight: 10
+    text: "Website requests sensitive personal, KYC, OTP, or banking information."
+
+  - id: CNT_FAKE_CONTACT
+    category: content
+    weight: 8
+    text: "Website provides fake or unverifiable customer-support or contact details."
+
+  - id: CNT_FAKE_LOGIN
+    category: content
+    weight: 15
+    text: "Website presents a fake login or credential-collection form."
+
+  - id: CNT_BRAND_MISMATCH
+    category: content
+    weight: 12
+    text: "Website branding is inconsistent with its registered domain identity."
+
+  - id: CNT_SUSP_REDIRECT
+    category: content
+    weight: 10
+    text: "Website performs suspicious or deceptive URL redirects."
+
+  - id: CNT_NEW_HIGHRISK
+    category: content
+    weight: 12
+    text: "Newly created website displays high-risk fraudulent content."
+
+  - id: CNT_MATCH_KNOWN
+    category: content
+    weight: 12
+    text: "Website text or structure matches previously reported fraudulent websites."
+
+  # --- Payment Red Flags (All 16 from Appendix A) ---
+  - id: PAY_ANON
+    category: payment
+    weight: 12
+    text: "Website uses anonymous fund transfer mechanisms with no named beneficiary."
+
+  - id: PAY_PERSONAL_ACC
+    category: payment
+    weight: 15
+    text: "Payment instructions direct funds to personal or individual bank accounts."
+
+  - id: PAY_THIRD_PARTY
+    category: payment
+    weight: 12
+    text: "Payment is directed to unrelated third-party accounts."
+
+  - id: PAY_UPI_MISMATCH
+    category: payment
+    weight: 12
+    text: "UPI ID name or handle is inconsistent with the claimed business or entity."
+
+  - id: PAY_MULTI_ID
+    category: payment
+    weight: 10
+    text: "Website uses multiple unrelated UPI IDs or payment accounts."
+
+  - id: PAY_LINK_SUSP
+    category: payment
+    weight: 12
+    text: "Payment links redirect to unknown, newly registered, or suspicious domains."
+
+  - id: PAY_GW_UNKNOWN
+    category: payment
+    weight: 10
+    text: "Website integrates a suspicious or unidentified payment gateway."
+
+  - id: PAY_GW_ILLEGAL
+    category: payment
+    weight: 15
+    text: "Payment gateway appears illegal or unauthorised (requires officer verification)."
+
+  - id: PAY_GW_MISMATCH
+    category: payment
+    weight: 10
+    text: "Payment gateway brand differs from the claimed payee domain."
+
+  - id: PAY_PAGE_OFFDOMAIN
+    category: payment
+    weight: 12
+    text: "Payment page is hosted on a different suspicious domain."
+
+  - id: PAY_CRYPTO_ONLY
+    category: payment
+    weight: 12
+    text: "Website requests cryptocurrency-only or difficult-to-trace payments."
+
+  - id: PAY_GIFTCARD
+    category: payment
+    weight: 12
+    text: "Website requests payment through gift cards or prepaid vouchers."
+
+  - id: PAY_QR_NOBENEF
+    category: payment
+    weight: 10
+    text: "QR payment code lacks identifiable beneficiary information."
+
+  - id: PAY_METHOD_ODD
+    category: payment
+    weight: 8
+    text: "Payment methods are inconsistent with the claimed business."
+
+  - id: PAY_ID_CHANGES
+    category: payment
+    weight: 10
+    text: "Repeated changes in payment identifiers detected over time."
+
+  - id: PAY_IMAGE_ONLY
+    category: payment
+    weight: 8
+    text: "Payment details are hidden inside images or plain text rather than a recognised payment interface."
+
+  # --- Intelligence Red Flags (Appendix C) ---
+  - id: INT_PREV_NCRP
+    category: intel
+    weight: 12
+    text: "Domain or indicator appears in previous NCRP complaints."
+
+  - id: INT_PREV_REPORT
+    category: intel
+    weight: 10
+    text: "Domain or indicator has previous internal cybercrime reports."
+
+  - id: INT_PREV_ACTION
+    category: intel
+    weight: 15
+    text: "Domain or indicator was subject to previous blocking or takedown action."
+
+  - id: INT_ASSOC_BLACKLIST
+    category: intel
+    weight: 10
+    text: "Domain is associated with known blacklisted domains."
+
+  - id: INT_ASSOC_MALINFRA
+    category: intel
+    weight: 10
+    text: "Domain is associated with known malicious infrastructure."
+
+  - id: INT_SIMILAR_KNOWN
+    category: intel
+    weight: 10
+    text: "Website shows high similarity to known fraudulent websites."
+
+  - id: INT_REPEAT_PAYID
+    category: intel
+    weight: 12
+    text: "Same payment identifier (UPI ID, bank account, or wallet) appears in earlier complaints."
