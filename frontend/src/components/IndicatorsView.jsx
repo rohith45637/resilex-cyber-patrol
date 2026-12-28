@@ -23,6 +23,7 @@ import {
   Upload,
 } from 'lucide-react'
 import { apiRequest } from '../api/client'
+import WebsiteInspectionPanel from './WebsiteInspectionPanel'
 import {
   getIndicatorMeta,
   segmentTextWithIndicators,
@@ -1207,6 +1208,15 @@ function formatHistoryNote(earlierCount, laterCount) {
                     )}
                   </section>
                 )}
+
+                {/* Phase 4 Website Inspection & Evidence Vault */}
+                <WebsiteInspectionPanel
+                  complaintPk={detail.id}
+                  indicators={detail.indicators}
+                  token={token}
+                  user={user}
+                  onSessionExpired={onSessionExpired}
+                />
               </>
             ) : null}
           </section>

@@ -1,0 +1,61 @@
+# RESILEX Demo Host Mapping (Phase 4)
+# Maps fictional sample domains from data/sample/complaints.xlsx to local static mock scam pages.
+# Active ONLY when DEMO_MODE=true in .env. When DEMO_MODE=false, these mappings are ignored.
+
+version: "1.0"
+
+hosts:
+  fastprofit-india.example:
+    site: fake_investment
+    label: "Fake Investment / VIP Trading Portal"
+    mock_path: "/mock-sites/fake_investment/index.html"
+
+  tn-wealthclub.example:
+    site: fake_investment
+    label: "Fake Investment Club"
+    mock_path: "/mock-sites/fake_investment/index.html"
+
+  nse-vip-desk.example:
+    site: fake_investment
+    label: "Fake VIP Equity Desk"
+    mock_path: "/mock-sites/fake_investment/index.html"
+
+  sbi-kyc-helpdesk.example:
+    site: fake_bank_login
+    label: "Fake Bank KYC Phishing Login"
+    mock_path: "/mock-sites/fake_bank_login/index.html"
+
+  yono-pan-update.example:
+    site: fake_bank_login
+    label: "Fake YONO PAN Verification Portal"
+    mock_path: "/mock-sites/fake_bank_login/index.html"
+
+  hdfc-reward-claim.example:
+    site: fake_bank_login
+    label: "Fake Bank Reward Login"
+    mock_path: "/mock-sites/fake_bank_login/index.html"
+
+  kuber-cash-loan.example:
+    site: fake_loan_app
+    label: "Fake Instant Loan Portal"
+    mock_path: "/mock-sites/fake_loan_app/index.html"
+
+  rupee-instant-help.example:
+    site: fake_loan_app
+    label: "Fake Loan Approval Desk"
+    mock_path: "/mock-sites/fake_loan_app/index.html"
+
+  fastcredit-tn.example:
+    site: fake_loan_app
+    label: "Fake Instant Credit Portal"
+    mock_path: "/mock-sites/fake_loan_app/index.html"
+
+  bharat-usdt-desk.example:
+    site: crypto_payment
+    label: "Crypto-Only Arbitrage Payment Page"
+    mock_path: "/mock-sites/crypto_payment/index.html"
+
+  trc20-yield-pool.example:
+    site: crypto_payment
+    label: "Crypto-Only Staking Pool"
+    mock_path: "/mock-sites/crypto_payment/index.html"

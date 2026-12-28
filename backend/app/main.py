@@ -5,8 +5,9 @@ from __future__ import annotations
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 
 from api.audit import router as audit_router
 from api.auth import router as auth_router
@@ -14,6 +15,8 @@ from api.correlation import router as correlation_router
 from api.health import router as health_router
 from api.ingestion import router as ingestion_router
 from api.intel import router as intel_router
+from api.scans import router as scans_router
+from app.config import settings
 from db.session import init_db
 
 
@@ -50,6 +53,20 @@ def create_app() -> FastAPI:
     application.include_router(ingestion_router)
     application.include_router(intel_router)
     application.include_router(correlation_router)
+    application.include_router(scans_router)
+
+    @application.get("/mock-sites/{site_slug}/{file_path:path}", include_in_schema=False)
+    def serve_demo_mock_site(site_slug: str, file_path: str = "index.html") -> FileResponse:
+        """Serve local static mock scam pages ONLY when DEMO_MODE=true."""
+        if not settings.DEMO_MODE:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Demo mock sites are disabled.")
+        mock_root = settings.resolved_mock_sites_dir.resolve()
+        rel_file = (file_path or "index.html").strip("/") or "index.html"
+        target = (mock_root / site_slug / rel_file).resolve()
+        if not target.is_relative_to(mock_root) or not target.is_file():
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mock page not found.")
+        return FileResponse(path=str(target), media_type="text/html; charset=utf-8")
+
     return application
 
 

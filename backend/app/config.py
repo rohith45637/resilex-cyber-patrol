@@ -55,6 +55,13 @@ class Settings(BaseSettings):
     DEMO_MODE: bool = False
     GEOLITE2_ASN_PATH: str = "./data/feeds/GeoLite2-ASN.mmdb"
     CONFIG_DIR: str = "./config"
+    EVIDENCE_DIR: str = "./data/evidence"
+    MOCK_SITES_DIR: str = "./data/mock_sites"
+    DEMO_HOSTS_PATH: str = "./config/demo_hosts.yaml"
+    SANDBOX_IMAGE: str = "resilex-playwright-inspector:latest"
+    SANDBOX_MEMORY_LIMIT: str = "768m"
+    SANDBOX_PAGE_TIMEOUT_MS: int = 15000
+    SANDBOX_CONTAINER_TIMEOUT_SEC: int = 45
     MAX_UPLOAD_MB: int = 20
     WATCH_FOLDER_PATH: str = "./data/feeds/watch"
     OLLAMA_BASE_URL: str = "http://127.0.0.1:11434"
@@ -115,6 +122,21 @@ class Settings(BaseSettings):
         """Return the resolved path to the daily feed watch folder."""
         return resolve_project_path(self.WATCH_FOLDER_PATH)
 
+    @property
+    def resolved_evidence_dir(self) -> Path:
+        """Return the resolved path to the write-once evidence vault root."""
+        return resolve_project_path(self.EVIDENCE_DIR)
+
+    @property
+    def resolved_mock_sites_dir(self) -> Path:
+        """Return the resolved path to local static mock scam pages."""
+        return resolve_project_path(self.MOCK_SITES_DIR)
+
+    @property
+    def resolved_demo_hosts_path(self) -> Path:
+        """Return the resolved path to config/demo_hosts.yaml."""
+        return resolve_project_path(self.DEMO_HOSTS_PATH)
+
 
 settings = Settings()
 
@@ -139,6 +161,27 @@ def load_all_configs(config_dir: Path | str | None = None) -> dict[str, dict[str
         key: load_yaml_file(target_dir / filename)
         for key, filename in CONFIG_FILES.items()
     }
+
+
+def load_demo_hosts_config(demo_hosts_path: Path | str | None = None) -> dict[str, dict[str, Any]]:
+    """Load demo_hosts.yaml mapping fictional sample domains to local mock sites."""
+    target = (
+        resolve_project_path(demo_hosts_path)
+        if demo_hosts_path is not None
+        else settings.resolved_demo_hosts_path
+    )
+    raw = load_yaml_file(target)
+    raw_hosts = raw.get("hosts")
+    if not isinstance(raw_hosts, dict):
+        return {}
+    cleaned: dict[str, dict[str, Any]] = {}
+    for host, meta in raw_hosts.items():
+        norm_host = str(host or "").strip().lower()
+        if norm_host.startswith("www."):
+            norm_host = norm_host[4:]
+        if norm_host and isinstance(meta, dict) and meta.get("site") and meta.get("mock_path"):
+            cleaned[norm_host] = dict(meta)
+    return cleaned
 
 
 def is_config_loaded(config_dir: Path | str | None = None) -> bool:

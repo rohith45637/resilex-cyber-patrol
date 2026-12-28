@@ -22,6 +22,7 @@ class Scan(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     domain_id: Mapped[int | None] = mapped_column(ForeignKey("domains.id"), nullable=True, index=True)
+    complaint_id: Mapped[int | None] = mapped_column(ForeignKey("complaints.id"), nullable=True, index=True)
     url: Mapped[str] = mapped_column(String(2048), nullable=False)
     final_url: Mapped[str | None] = mapped_column(String(2048), nullable=True)
     scheme: Mapped[str | None] = mapped_column(String(16), nullable=True)
@@ -32,6 +33,7 @@ class Scan(Base):
     page_title: Mapped[str | None] = mapped_column(String(512), nullable=True)
     text_path: Mapped[str | None] = mapped_column(String(1024), nullable=True)
     page_elements: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
+    is_demo_mock: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
 
     evidence_items: Mapped[list["Evidence"]] = relationship(
         back_populates="scan", cascade="all, delete-orphan"

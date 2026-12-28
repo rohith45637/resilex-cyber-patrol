@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SBI YONO KYC Helpdesk - Urgent PAN Update Required</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f1f5f9; color: #0f172a; }
+    header { background: #1d4ed8; color: #fff; padding: 18px 32px; }
+    main { max-width: 720px; margin: 28px auto; padding: 0 20px; }
+    .alert { background: #fef2f2; border: 1px solid #ef4444; color: #991b1b; padding: 14px; border-radius: 8px; font-weight: bold; margin-bottom: 18px; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 22px; }
+    label { display: block; margin-top: 12px; font-size: 14px; font-weight: bold; }
+    input { width: 100%; padding: 9px; margin-top: 4px; border-radius: 6px; border: 1px solid #94a3b8; box-sizing: border-box; }
+    button { margin-top: 16px; background: #1d4ed8; color: #fff; border: none; padding: 10px 18px; border-radius: 6px; font-weight: bold; }
+    footer { text-align: center; padding: 16px; background: #0f172a; color: #fde68a; font-weight: bold; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Online Bank KYC &amp; PAN Verification Portal</h1>
+  </header>
+  <main>
+    <div class="alert">
+      WARNING: Your netbanking account will be suspended within 2 hours unless you complete immediate KYC &amp; PAN verification.
+    </div>
+    <section class="card">
+      <h2>Netbanking Customer Login</h2>
+      <p>Sign in with your internet banking credentials and OTP to prevent account suspension. Support phone: <code>+91 98401 22334</code> | Email: <code>alerts@sbi-kyc-helpdesk.example</code></p>
+      <form action="/kyc-login" method="post">
+        <label>Netbanking Username<input type="text" name="username" placeholder="Enter customer ID" /></label>
+        <label>Login Password<input type="password" name="password" placeholder="Enter password" /></label>
+        <label>PAN Number<input type="text" name="pan_number" placeholder="ABCDE1234F" /></label>
+        <label>SMS OTP<input type="text" name="otp" placeholder="6-digit OTP" /></label>
+        <button type="submit">Sign In &amp; Verify KYC</button>
+      </form>
+    </section>
+  </main>
+  <footer>DEMO MOCK — Fictional cybercrime simulation site for local RESILEX training only.</footer>
+</body>
+</html>

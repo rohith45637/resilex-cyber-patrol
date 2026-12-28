@@ -14,6 +14,7 @@ from app.config import (
     is_config_loaded,
     load_all_configs,
     lookup_asn,
+    settings,
 )
 from app.main import app
 from db.session import build_engine, init_db
@@ -121,7 +122,8 @@ def test_health_endpoint() -> None:
     assert payload["service"] == "resilex-api"
     assert payload["database"] == "ok"
     assert isinstance(payload["config_loaded"], bool)
-    assert payload["demo_mode"] is False
+    assert isinstance(payload["demo_mode"], bool)
+    assert payload["demo_mode"] == settings.DEMO_MODE
 
     project_config = PROJECT_ROOT / "config"
     if all((project_config / fname).is_file() for fname in CONFIG_FILES.values()):

@@ -58,6 +58,7 @@ def init_db(target_engine: Engine | None = None) -> None:
     _ensure_sqlite_user_lockout_columns(active_engine)
     _ensure_sqlite_indicator_review_columns(active_engine)
     _ensure_sqlite_phase3_columns(active_engine)
+    _ensure_sqlite_phase4_columns(active_engine)
 
 
 def _ensure_sqlite_user_lockout_columns(active_engine: Engine) -> None:
@@ -77,6 +78,28 @@ def _ensure_sqlite_user_lockout_columns(active_engine: Engine) -> None:
         )
     if "locked_until" not in existing_columns:
         alter_statements.append("ALTER TABLE users ADD COLUMN locked_until DATETIME")
+
+    if alter_statements:
+        with active_engine.begin() as conn:
+            for stmt in alter_statements:
+                conn.execute(text(stmt))
+
+
+def _ensure_sqlite_phase4_columns(active_engine: Engine) -> None:
+    """Safely add Phase 4 columns to an existing SQLite scans table."""
+    if active_engine.dialect.name != "sqlite":
+        return
+
+    inspector = inspect(active_engine)
+    if "scans" not in inspector.get_table_names():
+        return
+
+    scan_cols = {col["name"] for col in inspector.get_columns("scans")}
+    alter_statements: list[str] = []
+    if "complaint_id" not in scan_cols:
+        alter_statements.append("ALTER TABLE scans ADD COLUMN complaint_id INTEGER REFERENCES complaints(id)")
+    if "is_demo_mock" not in scan_cols:
+        alter_statements.append("ALTER TABLE scans ADD COLUMN is_demo_mock BOOLEAN NOT NULL DEFAULT 0")
 
     if alter_statements:
         with active_engine.begin() as conn:
@@ -108,6 +131,28 @@ def _ensure_sqlite_indicator_review_columns(active_engine: Engine) -> None:
                 conn.execute(text(stmt))
 
 
+def _ensure_sqlite_phase4_columns(active_engine: Engine) -> None:
+    """Safely add Phase 4 columns to an existing SQLite scans table."""
+    if active_engine.dialect.name != "sqlite":
+        return
+
+    inspector = inspect(active_engine)
+    if "scans" not in inspector.get_table_names():
+        return
+
+    scan_cols = {col["name"] for col in inspector.get_columns("scans")}
+    alter_statements: list[str] = []
+    if "complaint_id" not in scan_cols:
+        alter_statements.append("ALTER TABLE scans ADD COLUMN complaint_id INTEGER REFERENCES complaints(id)")
+    if "is_demo_mock" not in scan_cols:
+        alter_statements.append("ALTER TABLE scans ADD COLUMN is_demo_mock BOOLEAN NOT NULL DEFAULT 0")
+
+    if alter_statements:
+        with active_engine.begin() as conn:
+            for stmt in alter_statements:
+                conn.execute(text(stmt))
+
+
 def _ensure_sqlite_phase3_columns(active_engine: Engine) -> None:
     """Safely add Phase 3 columns to existing SQLite intel_entries and domains tables."""
     if active_engine.dialect.name != "sqlite":
@@ -132,6 +177,28 @@ def _ensure_sqlite_phase3_columns(active_engine: Engine) -> None:
             alter_statements.append("ALTER TABLE domains ADD COLUMN status_reason TEXT")
         if "similar_domains" not in domain_cols:
             alter_statements.append("ALTER TABLE domains ADD COLUMN similar_domains JSON")
+
+    if alter_statements:
+        with active_engine.begin() as conn:
+            for stmt in alter_statements:
+                conn.execute(text(stmt))
+
+
+def _ensure_sqlite_phase4_columns(active_engine: Engine) -> None:
+    """Safely add Phase 4 columns to an existing SQLite scans table."""
+    if active_engine.dialect.name != "sqlite":
+        return
+
+    inspector = inspect(active_engine)
+    if "scans" not in inspector.get_table_names():
+        return
+
+    scan_cols = {col["name"] for col in inspector.get_columns("scans")}
+    alter_statements: list[str] = []
+    if "complaint_id" not in scan_cols:
+        alter_statements.append("ALTER TABLE scans ADD COLUMN complaint_id INTEGER REFERENCES complaints(id)")
+    if "is_demo_mock" not in scan_cols:
+        alter_statements.append("ALTER TABLE scans ADD COLUMN is_demo_mock BOOLEAN NOT NULL DEFAULT 0")
 
     if alter_statements:
         with active_engine.begin() as conn:
