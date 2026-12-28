@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse
 from api.audit import router as audit_router
 from api.auth import router as auth_router
 from api.correlation import router as correlation_router
+from api.domain_intel import router as domain_intel_router
 from api.health import router as health_router
 from api.ingestion import router as ingestion_router
 from api.intel import router as intel_router
@@ -54,6 +55,7 @@ def create_app() -> FastAPI:
     application.include_router(intel_router)
     application.include_router(correlation_router)
     application.include_router(scans_router)
+    application.include_router(domain_intel_router)
 
     @application.get("/mock-sites/{site_slug}/{file_path:path}", include_in_schema=False)
     def serve_demo_mock_site(site_slug: str, file_path: str = "index.html") -> FileResponse:

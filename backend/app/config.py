@@ -58,6 +58,9 @@ class Settings(BaseSettings):
     EVIDENCE_DIR: str = "./data/evidence"
     MOCK_SITES_DIR: str = "./data/mock_sites"
     DEMO_HOSTS_PATH: str = "./config/demo_hosts.yaml"
+    DEMO_DOMAIN_INTEL_PATH: str = "./config/demo_domain_intel.yaml"
+    DOMAIN_LOOKUP_TIMEOUT_SEC: float = 8.0
+    URLHAUS_AUTH_KEY: str = ""
     SANDBOX_IMAGE: str = "resilex-playwright-inspector:latest"
     SANDBOX_MEMORY_LIMIT: str = "768m"
     SANDBOX_PAGE_TIMEOUT_MS: int = 15000
@@ -137,6 +140,11 @@ class Settings(BaseSettings):
         """Return the resolved path to config/demo_hosts.yaml."""
         return resolve_project_path(self.DEMO_HOSTS_PATH)
 
+    @property
+    def resolved_demo_domain_intel_path(self) -> Path:
+        """Return the resolved path to config/demo_domain_intel.yaml."""
+        return resolve_project_path(self.DEMO_DOMAIN_INTEL_PATH)
+
 
 settings = Settings()
 
@@ -181,6 +189,27 @@ def load_demo_hosts_config(demo_hosts_path: Path | str | None = None) -> dict[st
             norm_host = norm_host[4:]
         if norm_host and isinstance(meta, dict) and meta.get("site") and meta.get("mock_path"):
             cleaned[norm_host] = dict(meta)
+    return cleaned
+
+
+def load_demo_domain_intel_config(demo_intel_path: Path | str | None = None) -> dict[str, dict[str, Any]]:
+    """Load demo_domain_intel.yaml mapping fictional .example domains to simulated domain intel."""
+    target = (
+        resolve_project_path(demo_intel_path)
+        if demo_intel_path is not None
+        else settings.resolved_demo_domain_intel_path
+    )
+    raw = load_yaml_file(target)
+    raw_domains = raw.get("domains")
+    if not isinstance(raw_domains, dict):
+        return {}
+    cleaned: dict[str, dict[str, Any]] = {}
+    for dom, meta in raw_domains.items():
+        norm_dom = str(dom or "").strip().lower()
+        if norm_dom.startswith("www."):
+            norm_dom = norm_dom[4:]
+        if norm_dom and isinstance(meta, dict):
+            cleaned[norm_dom] = dict(meta)
     return cleaned
 
 

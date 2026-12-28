@@ -68,11 +68,13 @@ class DomainInfo(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     domain_id: Mapped[int | None] = mapped_column(ForeignKey("domains.id"), nullable=True, index=True)
+    domain_name: Mapped[str | None] = mapped_column(String(255), nullable=True, index=True)
     scan_id: Mapped[int | None] = mapped_column(ForeignKey("scans.id"), nullable=True, index=True)
     registrar: Mapped[str | None] = mapped_column(String(255), nullable=True)
     registration_details: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
     created: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     expires: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    domain_age_days: Mapped[int | None] = mapped_column(Integer, nullable=True)
     domain_status: Mapped[str | None] = mapped_column(String(255), nullable=True)
     abuse_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
     legal_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
@@ -86,6 +88,10 @@ class DomainInfo(Base):
     ssl_issuer: Mapped[str | None] = mapped_column(String(255), nullable=True)
     ssl_valid_from: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     ssl_valid_to: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    ssl_valid_now: Mapped[bool | None] = mapped_column(Boolean, nullable=True)
+    is_demo_data: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    lookup_status: Mapped[str] = mapped_column(String(64), nullable=False, default="ok")
+    lookup_error: Mapped[str | None] = mapped_column(Text, nullable=True)
     checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now)
 
 

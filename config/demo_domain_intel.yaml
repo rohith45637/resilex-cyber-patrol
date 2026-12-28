@@ -1,0 +1,632 @@
+# RESILEX Fictional Domain Intelligence (Phase 5 DEMO DATA)
+# Used ONLY when DEMO_MODE=true in .env because fictional .example TLDs cannot resolve on the real Internet.
+# Every record served from this file is tagged is_demo_data=true and badged "DEMO DATA" in the UI.
+# Shares hosting IPs and nameservers across linked scam clusters for later network graph correlation.
+
+version: "1.0"
+
+domains:
+  fastprofit-india.example:
+    registrar: "Demo Offshore Registrar Ltd. (IANA-9991)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "REDACTED FOR PRIVACY"
+      country: "PA"
+    days_ago_created: 11
+    days_until_expiry: 354
+    domain_status: "clientTransferProhibited"
+    abuse_email: "abuse@demo-offshore-reg.example"
+    legal_email: "legal@demo-offshore-reg.example"
+    dns_records:
+      A: ["198.51.100.42"]
+      AAAA: []
+      TXT: ["v=spf1 ~all"]
+      CNAME: []
+    nameservers: ["ns1.offshore-demo-dns.example", "ns2.offshore-demo-dns.example"]
+    mx: ["mail.fastprofit-india.example"]
+    ip: "198.51.100.42"
+    hosting_org: "Demo Bulletproof Cloud Hosting Ltd."
+    cdn_proxy: "Cloudflare Proxy (Simulated)"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 10
+    ssl_days_valid: 90
+
+  tn-wealthclub.example:
+    registrar: "Demo Offshore Registrar Ltd. (IANA-9991)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "REDACTED FOR PRIVACY"
+      country: "PA"
+    days_ago_created: 14
+    days_until_expiry: 351
+    domain_status: "clientTransferProhibited"
+    abuse_email: "abuse@demo-offshore-reg.example"
+    legal_email: "legal@demo-offshore-reg.example"
+    dns_records:
+      A: ["198.51.100.42"]
+      AAAA: []
+      TXT: ["v=spf1 ~all"]
+      CNAME: []
+    nameservers: ["ns1.offshore-demo-dns.example", "ns2.offshore-demo-dns.example"]
+    mx: ["mail.tn-wealthclub.example"]
+    ip: "198.51.100.42"
+    hosting_org: "Demo Bulletproof Cloud Hosting Ltd."
+    cdn_proxy: "Cloudflare Proxy (Simulated)"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 13
+    ssl_days_valid: 90
+
+  nse-vip-desk.example:
+    registrar: "Demo Offshore Registrar Ltd. (IANA-9991)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "Withheld for Privacy"
+      country: "IS"
+    days_ago_created: 8
+    days_until_expiry: 357
+    domain_status: "ok"
+    abuse_email: "abuse@demo-offshore-reg.example"
+    legal_email: null
+    dns_records:
+      A: ["198.51.100.42"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.offshore-demo-dns.example", "ns2.offshore-demo-dns.example"]
+    mx: []
+    ip: "198.51.100.42"
+    hosting_org: "Demo Bulletproof Cloud Hosting Ltd."
+    cdn_proxy: "None detected"
+    ssl_issuer: "ZeroSSL RSA Domain Secure Site CA"
+    ssl_days_ago: 7
+    ssl_days_valid: 90
+
+  bharat-alpha-trade.example:
+    registrar: "Demo FastNames LLC (IANA-9992)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "Privacy Guardian Demo"
+      country: "SC"
+    days_ago_created: 19
+    days_until_expiry: 346
+    domain_status: "clientHold"
+    abuse_email: "abuse@demo-fastnames.example"
+    legal_email: "legal@demo-fastnames.example"
+    dns_records:
+      A: ["198.51.100.55"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.alpha-demo-dns.example", "ns2.alpha-demo-dns.example"]
+    mx: []
+    ip: "198.51.100.55"
+    hosting_org: "Demo VPS Network"
+    cdn_proxy: "None detected"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 18
+    ssl_days_valid: 90
+
+  bullrun-pro.example:
+    registrar: "Demo FastNames LLC (IANA-9992)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "REDACTED FOR PRIVACY"
+      country: "SC"
+    days_ago_created: 5
+    days_until_expiry: 360
+    domain_status: "addPeriod"
+    abuse_email: "abuse@demo-fastnames.example"
+    legal_email: "legal@demo-fastnames.example"
+    dns_records:
+      A: ["198.51.100.55"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.alpha-demo-dns.example", "ns2.alpha-demo-dns.example"]
+    mx: []
+    ip: "198.51.100.55"
+    hosting_org: "Demo VPS Network"
+    cdn_proxy: "None detected"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 4
+    ssl_days_valid: 90
+
+  kuber-cash-loan.example:
+    registrar: "Demo QuickReg Pvt Ltd (IANA-9993)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "WhoisGuard Protected Demo"
+      country: "VG"
+    days_ago_created: 16
+    days_until_expiry: 349
+    domain_status: "clientTransferProhibited"
+    abuse_email: "abuse@demo-quickreg.example"
+    legal_email: "compliance@demo-quickreg.example"
+    dns_records:
+      A: ["203.0.113.77"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.fastloan-cdn-demo.example", "ns2.fastloan-cdn-demo.example"]
+    mx: ["mx.kuber-cash-loan.example"]
+    ip: "203.0.113.77"
+    hosting_org: "Demo Asian Cloud Servers"
+    cdn_proxy: "Cloudflare Proxy (Simulated)"
+    ssl_issuer: "Let's Encrypt E5 (Free DV SSL)"
+    ssl_days_ago: 15
+    ssl_days_valid: 90
+
+  rupee-instant-help.example:
+    registrar: "Demo QuickReg Pvt Ltd (IANA-9993)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "WhoisGuard Protected Demo"
+      country: "VG"
+    days_ago_created: 12
+    days_until_expiry: 353
+    domain_status: "clientTransferProhibited"
+    abuse_email: "abuse@demo-quickreg.example"
+    legal_email: "compliance@demo-quickreg.example"
+    dns_records:
+      A: ["203.0.113.77"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.fastloan-cdn-demo.example", "ns2.fastloan-cdn-demo.example"]
+    mx: []
+    ip: "203.0.113.77"
+    hosting_org: "Demo Asian Cloud Servers"
+    cdn_proxy: "Cloudflare Proxy (Simulated)"
+    ssl_issuer: "Let's Encrypt E5 (Free DV SSL)"
+    ssl_days_ago: 11
+    ssl_days_valid: 90
+
+  fastcredit-tn.example:
+    registrar: "Demo QuickReg Pvt Ltd (IANA-9993)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "REDACTED FOR PRIVACY"
+      country: "VG"
+    days_ago_created: 22
+    days_until_expiry: 343
+    domain_status: "serverHold"
+    abuse_email: "abuse@demo-quickreg.example"
+    legal_email: "compliance@demo-quickreg.example"
+    dns_records:
+      A: ["203.0.113.77"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.fastloan-cdn-demo.example", "ns2.fastloan-cdn-demo.example"]
+    mx: []
+    ip: "203.0.113.77"
+    hosting_org: "Demo Asian Cloud Servers"
+    cdn_proxy: "None detected"
+    ssl_issuer: "ZeroSSL RSA Domain Secure Site CA"
+    ssl_days_ago: 21
+    ssl_days_valid: 90
+
+  easy-emi-bazaar.example:
+    registrar: "Demo QuickReg Pvt Ltd (IANA-9993)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "REDACTED FOR PRIVACY"
+      country: "VG"
+    days_ago_created: 9
+    days_until_expiry: 356
+    domain_status: "ok"
+    abuse_email: "abuse@demo-quickreg.example"
+    legal_email: null
+    dns_records:
+      A: ["203.0.113.79"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.fastloan-cdn-demo.example", "ns2.fastloan-cdn-demo.example"]
+    mx: []
+    ip: "203.0.113.79"
+    hosting_org: "Demo Asian Cloud Servers"
+    cdn_proxy: "None detected"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 8
+    ssl_days_valid: 90
+
+  flash-loan-care.example:
+    registrar: "Demo FastNames LLC (IANA-9992)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "REDACTED FOR PRIVACY"
+      country: "SC"
+    days_ago_created: 6
+    days_until_expiry: 359
+    domain_status: "addPeriod"
+    abuse_email: "abuse@demo-fastnames.example"
+    legal_email: null
+    dns_records:
+      A: ["203.0.113.79"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.fastloan-cdn-demo.example", "ns2.fastloan-cdn-demo.example"]
+    mx: []
+    ip: "203.0.113.79"
+    hosting_org: "Demo Asian Cloud Servers"
+    cdn_proxy: "None detected"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 5
+    ssl_days_valid: 90
+
+  chennai-wfh-jobs.example:
+    registrar: "Demo TaskHost Registrar (IANA-9994)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "Privacy Protected"
+      country: "CY"
+    days_ago_created: 17
+    days_until_expiry: 348
+    domain_status: "clientTransferProhibited"
+    abuse_email: "abuse@demo-taskhost.example"
+    legal_email: "legal@demo-taskhost.example"
+    dns_records:
+      A: ["198.51.100.64"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.taskscam-demo-dns.example", "ns2.taskscam-demo-dns.example"]
+    mx: []
+    ip: "198.51.100.64"
+    hosting_org: "Demo Shared Job Portal Hosting"
+    cdn_proxy: "None detected"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 16
+    ssl_days_valid: 90
+
+  taskpay-india.example:
+    registrar: "Demo TaskHost Registrar (IANA-9994)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "Privacy Protected"
+      country: "CY"
+    days_ago_created: 13
+    days_until_expiry: 352
+    domain_status: "clientTransferProhibited"
+    abuse_email: "abuse@demo-taskhost.example"
+    legal_email: "legal@demo-taskhost.example"
+    dns_records:
+      A: ["198.51.100.64"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.taskscam-demo-dns.example", "ns2.taskscam-demo-dns.example"]
+    mx: []
+    ip: "198.51.100.64"
+    hosting_org: "Demo Shared Job Portal Hosting"
+    cdn_proxy: "None detected"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 12
+    ssl_days_valid: 90
+
+  digital-earn-tn.example:
+    registrar: "State Registry Demo Registrar"
+    registration_details:
+      privacy_protected: false
+      registrant_org: "Tamil Nadu Digital Literacy Demo Partner"
+      country: "IN"
+    days_ago_created: 740
+    days_until_expiry: 355
+    domain_status: "ok"
+    abuse_email: "abuse@state-demo-reg.example"
+    legal_email: "legal@state-demo-reg.example"
+    dns_records:
+      A: ["203.0.113.10"]
+      AAAA: []
+      TXT: ["v=spf1 -all"]
+      CNAME: []
+    nameservers: ["ns1.tn-demo-gov.example", "ns2.tn-demo-gov.example"]
+    mx: ["mail.digital-earn-tn.example"]
+    ip: "203.0.113.10"
+    hosting_org: "Demo State Data Centre"
+    cdn_proxy: "None detected"
+    ssl_issuer: "GlobalSign GCC R3 DV TLS CA"
+    ssl_days_ago: 60
+    ssl_days_valid: 365
+
+  career-portal-hr.example:
+    registrar: "State Registry Demo Registrar"
+    registration_details:
+      privacy_protected: false
+      registrant_org: "Regional Employment Directory Demo"
+      country: "IN"
+    days_ago_created: 910
+    days_until_expiry: 185
+    domain_status: "ok"
+    abuse_email: "abuse@state-demo-reg.example"
+    legal_email: "legal@state-demo-reg.example"
+    dns_records:
+      A: ["203.0.113.11"]
+      AAAA: []
+      TXT: ["v=spf1 -all"]
+      CNAME: []
+    nameservers: ["ns1.tn-demo-gov.example", "ns2.tn-demo-gov.example"]
+    mx: ["mail.career-portal-hr.example"]
+    ip: "203.0.113.11"
+    hosting_org: "Demo State Data Centre"
+    cdn_proxy: "None detected"
+    ssl_issuer: "GlobalSign GCC R3 DV TLS CA"
+    ssl_days_ago: 45
+    ssl_days_valid: 365
+
+  rating-bonus-hub.example:
+    registrar: "Demo TaskHost Registrar (IANA-9994)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "REDACTED FOR PRIVACY"
+      country: "CY"
+    days_ago_created: 10
+    days_until_expiry: 355
+    domain_status: "ok"
+    abuse_email: "abuse@demo-taskhost.example"
+    legal_email: null
+    dns_records:
+      A: ["198.51.100.64"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.taskscam-demo-dns.example", "ns2.taskscam-demo-dns.example"]
+    mx: []
+    ip: "198.51.100.64"
+    hosting_org: "Demo Shared Job Portal Hosting"
+    cdn_proxy: "None detected"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 9
+    ssl_days_valid: 90
+
+  sbi-kyc-helpdesk.example:
+    registrar: "Demo Offshore Registrar Ltd. (IANA-9991)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "Withheld for Privacy"
+      country: "PA"
+    days_ago_created: 4
+    days_until_expiry: 361
+    domain_status: "clientTransferProhibited"
+    abuse_email: "abuse@demo-offshore-reg.example"
+    legal_email: "legal@demo-offshore-reg.example"
+    dns_records:
+      A: ["198.51.100.88"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.phish-kit-demo.example", "ns2.phish-kit-demo.example"]
+    mx: ["mail.sbi-kyc-helpdesk.example"]
+    ip: "198.51.100.88"
+    hosting_org: "Demo Phishing Kit VPS Host"
+    cdn_proxy: "Cloudflare Proxy (Simulated)"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 3
+    ssl_days_valid: 90
+
+  yono-pan-update.example:
+    registrar: "Demo Offshore Registrar Ltd. (IANA-9991)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "Withheld for Privacy"
+      country: "PA"
+    days_ago_created: 7
+    days_until_expiry: 358
+    domain_status: "serverHold"
+    abuse_email: "abuse@demo-offshore-reg.example"
+    legal_email: "legal@demo-offshore-reg.example"
+    dns_records:
+      A: ["198.51.100.88"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.phish-kit-demo.example", "ns2.phish-kit-demo.example"]
+    mx: []
+    ip: "198.51.100.88"
+    hosting_org: "Demo Phishing Kit VPS Host"
+    cdn_proxy: "Cloudflare Proxy (Simulated)"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 6
+    ssl_days_valid: 90
+
+  hdfc-reward-claim.example:
+    registrar: "Demo Offshore Registrar Ltd. (IANA-9991)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "REDACTED FOR PRIVACY"
+      country: "PA"
+    days_ago_created: 9
+    days_until_expiry: 356
+    domain_status: "clientTransferProhibited"
+    abuse_email: "abuse@demo-offshore-reg.example"
+    legal_email: null
+    dns_records:
+      A: ["198.51.100.88"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.phish-kit-demo.example", "ns2.phish-kit-demo.example"]
+    mx: []
+    ip: "198.51.100.88"
+    hosting_org: "Demo Phishing Kit VPS Host"
+    cdn_proxy: "None detected"
+    ssl_issuer: "ZeroSSL RSA Domain Secure Site CA"
+    ssl_days_ago: 8
+    ssl_days_valid: 90
+
+  icici-netsecure-login.example:
+    registrar: "Demo FastNames LLC (IANA-9992)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "REDACTED FOR PRIVACY"
+      country: "SC"
+    days_ago_created: 15
+    days_until_expiry: 350
+    domain_status: "clientTransferProhibited"
+    abuse_email: "abuse@demo-fastnames.example"
+    legal_email: "legal@demo-fastnames.example"
+    dns_records:
+      A: ["198.51.100.89"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.phish-kit-demo.example", "ns2.phish-kit-demo.example"]
+    mx: []
+    ip: "198.51.100.89"
+    hosting_org: "Demo Phishing Kit VPS Host"
+    cdn_proxy: "None detected"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 14
+    ssl_days_valid: 90
+
+  axis-kyc-verify.example:
+    registrar: "Demo FastNames LLC (IANA-9992)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "REDACTED FOR PRIVACY"
+      country: "SC"
+    days_ago_created: 3
+    days_until_expiry: 362
+    domain_status: "addPeriod"
+    abuse_email: "abuse@demo-fastnames.example"
+    legal_email: null
+    dns_records:
+      A: ["198.51.100.89"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.phish-kit-demo.example", "ns2.phish-kit-demo.example"]
+    mx: []
+    ip: "198.51.100.89"
+    hosting_org: "Demo Phishing Kit VPS Host"
+    cdn_proxy: "None detected"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 2
+    ssl_days_valid: 90
+
+  bharat-usdt-desk.example:
+    registrar: "Demo CryptoNames AG (IANA-9995)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "Anonymous Proxy Service"
+      country: "CH"
+    days_ago_created: 18
+    days_until_expiry: 347
+    domain_status: "serverHold"
+    abuse_email: "abuse@demo-cryptonames.example"
+    legal_email: "legal@demo-cryptonames.example"
+    dns_records:
+      A: ["203.0.113.109"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.crypto-relay-demo.example", "ns2.crypto-relay-demo.example"]
+    mx: []
+    ip: "203.0.113.109"
+    hosting_org: "Demo Offshore Relay Hosting"
+    cdn_proxy: "Cloudflare Proxy (Simulated)"
+    ssl_issuer: "Let's Encrypt E5 (Free DV SSL)"
+    ssl_days_ago: 17
+    ssl_days_valid: 90
+
+  trc20-yield-pool.example:
+    registrar: "Demo CryptoNames AG (IANA-9995)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "Anonymous Proxy Service"
+      country: "CH"
+    days_ago_created: 12
+    days_until_expiry: 353
+    domain_status: "clientTransferProhibited"
+    abuse_email: "abuse@demo-cryptonames.example"
+    legal_email: "legal@demo-cryptonames.example"
+    dns_records:
+      A: ["203.0.113.109"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.crypto-relay-demo.example", "ns2.crypto-relay-demo.example"]
+    mx: []
+    ip: "203.0.113.109"
+    hosting_org: "Demo Offshore Relay Hosting"
+    cdn_proxy: "Cloudflare Proxy (Simulated)"
+    ssl_issuer: "Let's Encrypt E5 (Free DV SSL)"
+    ssl_days_ago: 11
+    ssl_days_valid: 90
+
+  crypto-arb-india.example:
+    registrar: "Demo CryptoNames AG (IANA-9995)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "REDACTED FOR PRIVACY"
+      country: "CH"
+    days_ago_created: 20
+    days_until_expiry: 345
+    domain_status: "ok"
+    abuse_email: "abuse@demo-cryptonames.example"
+    legal_email: null
+    dns_records:
+      A: ["203.0.113.112"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.crypto-relay-demo.example", "ns2.crypto-relay-demo.example"]
+    mx: []
+    ip: "203.0.113.112"
+    hosting_org: "Demo Offshore Relay Hosting"
+    cdn_proxy: "None detected"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 19
+    ssl_days_valid: 90
+
+  web3-airdrop-claim.example:
+    registrar: "Demo CryptoNames AG (IANA-9995)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "REDACTED FOR PRIVACY"
+      country: "CH"
+    days_ago_created: 7
+    days_until_expiry: 358
+    domain_status: "clientTransferProhibited"
+    abuse_email: "abuse@demo-cryptonames.example"
+    legal_email: null
+    dns_records:
+      A: ["203.0.113.112"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.crypto-relay-demo.example", "ns2.crypto-relay-demo.example"]
+    mx: []
+    ip: "203.0.113.112"
+    hosting_org: "Demo Offshore Relay Hosting"
+    cdn_proxy: "None detected"
+    ssl_issuer: "ZeroSSL RSA Domain Secure Site CA"
+    ssl_days_ago: 6
+    ssl_days_valid: 90
+
+  coinvault-pro-ex.example:
+    registrar: "Demo CryptoNames AG (IANA-9995)"
+    registration_details:
+      privacy_protected: true
+      registrant_org: "REDACTED FOR PRIVACY"
+      country: "CH"
+    days_ago_created: 4
+    days_until_expiry: 361
+    domain_status: "addPeriod"
+    abuse_email: "abuse@demo-cryptonames.example"
+    legal_email: null
+    dns_records:
+      A: ["203.0.113.112"]
+      AAAA: []
+      TXT: []
+      CNAME: []
+    nameservers: ["ns1.crypto-relay-demo.example", "ns2.crypto-relay-demo.example"]
+    mx: []
+    ip: "203.0.113.112"
+    hosting_org: "Demo Offshore Relay Hosting"
+    cdn_proxy: "None detected"
+    ssl_issuer: "Let's Encrypt R3 (Free DV SSL)"
+    ssl_days_ago: 3
+    ssl_days_valid: 90

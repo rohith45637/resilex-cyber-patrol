@@ -59,6 +59,7 @@ def init_db(target_engine: Engine | None = None) -> None:
     _ensure_sqlite_indicator_review_columns(active_engine)
     _ensure_sqlite_phase3_columns(active_engine)
     _ensure_sqlite_phase4_columns(active_engine)
+    _ensure_sqlite_phase5_columns(active_engine)
 
 
 def _ensure_sqlite_user_lockout_columns(active_engine: Engine) -> None:
@@ -85,6 +86,36 @@ def _ensure_sqlite_user_lockout_columns(active_engine: Engine) -> None:
                 conn.execute(text(stmt))
 
 
+def _ensure_sqlite_phase5_columns(active_engine: Engine) -> None:
+    """Safely add Phase 5 columns to an existing SQLite domain_info table."""
+    if active_engine.dialect.name != "sqlite":
+        return
+
+    inspector = inspect(active_engine)
+    if "domain_info" not in inspector.get_table_names():
+        return
+
+    cols = {col["name"] for col in inspector.get_columns("domain_info")}
+    alter_statements: list[str] = []
+    if "domain_name" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN domain_name VARCHAR(255)")
+    if "domain_age_days" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN domain_age_days INTEGER")
+    if "ssl_valid_now" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN ssl_valid_now BOOLEAN")
+    if "is_demo_data" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN is_demo_data BOOLEAN NOT NULL DEFAULT 0")
+    if "lookup_status" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN lookup_status VARCHAR(64) NOT NULL DEFAULT 'ok'")
+    if "lookup_error" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN lookup_error TEXT")
+
+    if alter_statements:
+        with active_engine.begin() as conn:
+            for stmt in alter_statements:
+                conn.execute(text(stmt))
+
+
 def _ensure_sqlite_phase4_columns(active_engine: Engine) -> None:
     """Safely add Phase 4 columns to an existing SQLite scans table."""
     if active_engine.dialect.name != "sqlite":
@@ -100,6 +131,36 @@ def _ensure_sqlite_phase4_columns(active_engine: Engine) -> None:
         alter_statements.append("ALTER TABLE scans ADD COLUMN complaint_id INTEGER REFERENCES complaints(id)")
     if "is_demo_mock" not in scan_cols:
         alter_statements.append("ALTER TABLE scans ADD COLUMN is_demo_mock BOOLEAN NOT NULL DEFAULT 0")
+
+    if alter_statements:
+        with active_engine.begin() as conn:
+            for stmt in alter_statements:
+                conn.execute(text(stmt))
+
+
+def _ensure_sqlite_phase5_columns(active_engine: Engine) -> None:
+    """Safely add Phase 5 columns to an existing SQLite domain_info table."""
+    if active_engine.dialect.name != "sqlite":
+        return
+
+    inspector = inspect(active_engine)
+    if "domain_info" not in inspector.get_table_names():
+        return
+
+    cols = {col["name"] for col in inspector.get_columns("domain_info")}
+    alter_statements: list[str] = []
+    if "domain_name" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN domain_name VARCHAR(255)")
+    if "domain_age_days" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN domain_age_days INTEGER")
+    if "ssl_valid_now" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN ssl_valid_now BOOLEAN")
+    if "is_demo_data" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN is_demo_data BOOLEAN NOT NULL DEFAULT 0")
+    if "lookup_status" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN lookup_status VARCHAR(64) NOT NULL DEFAULT 'ok'")
+    if "lookup_error" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN lookup_error TEXT")
 
     if alter_statements:
         with active_engine.begin() as conn:
@@ -131,6 +192,36 @@ def _ensure_sqlite_indicator_review_columns(active_engine: Engine) -> None:
                 conn.execute(text(stmt))
 
 
+def _ensure_sqlite_phase5_columns(active_engine: Engine) -> None:
+    """Safely add Phase 5 columns to an existing SQLite domain_info table."""
+    if active_engine.dialect.name != "sqlite":
+        return
+
+    inspector = inspect(active_engine)
+    if "domain_info" not in inspector.get_table_names():
+        return
+
+    cols = {col["name"] for col in inspector.get_columns("domain_info")}
+    alter_statements: list[str] = []
+    if "domain_name" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN domain_name VARCHAR(255)")
+    if "domain_age_days" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN domain_age_days INTEGER")
+    if "ssl_valid_now" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN ssl_valid_now BOOLEAN")
+    if "is_demo_data" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN is_demo_data BOOLEAN NOT NULL DEFAULT 0")
+    if "lookup_status" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN lookup_status VARCHAR(64) NOT NULL DEFAULT 'ok'")
+    if "lookup_error" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN lookup_error TEXT")
+
+    if alter_statements:
+        with active_engine.begin() as conn:
+            for stmt in alter_statements:
+                conn.execute(text(stmt))
+
+
 def _ensure_sqlite_phase4_columns(active_engine: Engine) -> None:
     """Safely add Phase 4 columns to an existing SQLite scans table."""
     if active_engine.dialect.name != "sqlite":
@@ -146,6 +237,36 @@ def _ensure_sqlite_phase4_columns(active_engine: Engine) -> None:
         alter_statements.append("ALTER TABLE scans ADD COLUMN complaint_id INTEGER REFERENCES complaints(id)")
     if "is_demo_mock" not in scan_cols:
         alter_statements.append("ALTER TABLE scans ADD COLUMN is_demo_mock BOOLEAN NOT NULL DEFAULT 0")
+
+    if alter_statements:
+        with active_engine.begin() as conn:
+            for stmt in alter_statements:
+                conn.execute(text(stmt))
+
+
+def _ensure_sqlite_phase5_columns(active_engine: Engine) -> None:
+    """Safely add Phase 5 columns to an existing SQLite domain_info table."""
+    if active_engine.dialect.name != "sqlite":
+        return
+
+    inspector = inspect(active_engine)
+    if "domain_info" not in inspector.get_table_names():
+        return
+
+    cols = {col["name"] for col in inspector.get_columns("domain_info")}
+    alter_statements: list[str] = []
+    if "domain_name" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN domain_name VARCHAR(255)")
+    if "domain_age_days" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN domain_age_days INTEGER")
+    if "ssl_valid_now" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN ssl_valid_now BOOLEAN")
+    if "is_demo_data" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN is_demo_data BOOLEAN NOT NULL DEFAULT 0")
+    if "lookup_status" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN lookup_status VARCHAR(64) NOT NULL DEFAULT 'ok'")
+    if "lookup_error" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN lookup_error TEXT")
 
     if alter_statements:
         with active_engine.begin() as conn:
@@ -184,6 +305,36 @@ def _ensure_sqlite_phase3_columns(active_engine: Engine) -> None:
                 conn.execute(text(stmt))
 
 
+def _ensure_sqlite_phase5_columns(active_engine: Engine) -> None:
+    """Safely add Phase 5 columns to an existing SQLite domain_info table."""
+    if active_engine.dialect.name != "sqlite":
+        return
+
+    inspector = inspect(active_engine)
+    if "domain_info" not in inspector.get_table_names():
+        return
+
+    cols = {col["name"] for col in inspector.get_columns("domain_info")}
+    alter_statements: list[str] = []
+    if "domain_name" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN domain_name VARCHAR(255)")
+    if "domain_age_days" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN domain_age_days INTEGER")
+    if "ssl_valid_now" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN ssl_valid_now BOOLEAN")
+    if "is_demo_data" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN is_demo_data BOOLEAN NOT NULL DEFAULT 0")
+    if "lookup_status" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN lookup_status VARCHAR(64) NOT NULL DEFAULT 'ok'")
+    if "lookup_error" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN lookup_error TEXT")
+
+    if alter_statements:
+        with active_engine.begin() as conn:
+            for stmt in alter_statements:
+                conn.execute(text(stmt))
+
+
 def _ensure_sqlite_phase4_columns(active_engine: Engine) -> None:
     """Safely add Phase 4 columns to an existing SQLite scans table."""
     if active_engine.dialect.name != "sqlite":
@@ -199,6 +350,36 @@ def _ensure_sqlite_phase4_columns(active_engine: Engine) -> None:
         alter_statements.append("ALTER TABLE scans ADD COLUMN complaint_id INTEGER REFERENCES complaints(id)")
     if "is_demo_mock" not in scan_cols:
         alter_statements.append("ALTER TABLE scans ADD COLUMN is_demo_mock BOOLEAN NOT NULL DEFAULT 0")
+
+    if alter_statements:
+        with active_engine.begin() as conn:
+            for stmt in alter_statements:
+                conn.execute(text(stmt))
+
+
+def _ensure_sqlite_phase5_columns(active_engine: Engine) -> None:
+    """Safely add Phase 5 columns to an existing SQLite domain_info table."""
+    if active_engine.dialect.name != "sqlite":
+        return
+
+    inspector = inspect(active_engine)
+    if "domain_info" not in inspector.get_table_names():
+        return
+
+    cols = {col["name"] for col in inspector.get_columns("domain_info")}
+    alter_statements: list[str] = []
+    if "domain_name" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN domain_name VARCHAR(255)")
+    if "domain_age_days" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN domain_age_days INTEGER")
+    if "ssl_valid_now" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN ssl_valid_now BOOLEAN")
+    if "is_demo_data" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN is_demo_data BOOLEAN NOT NULL DEFAULT 0")
+    if "lookup_status" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN lookup_status VARCHAR(64) NOT NULL DEFAULT 'ok'")
+    if "lookup_error" not in cols:
+        alter_statements.append("ALTER TABLE domain_info ADD COLUMN lookup_error TEXT")
 
     if alter_statements:
         with active_engine.begin() as conn:

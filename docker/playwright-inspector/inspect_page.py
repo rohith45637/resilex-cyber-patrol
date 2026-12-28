@@ -244,7 +244,7 @@ def _detect_page_elements(page, visible_text: str) -> dict[str, object]:
 
     emails = re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", visible_text or "")
     phones = re.findall(r"(?:\+91[-\s]?)?[6-9]\d{4}[-\s]?\d{5}", visible_text or "")
-    handles = re.findall(r"@[A-Za-z0-9_]{4,}", visible_text or "")
+    handles = re.findall(r"(?<![A-Za-z0-9._%+-])@[A-Za-z0-9_]{4,}", visible_text or "")
     contacts = list(dict.fromkeys(emails + phones + handles))[:10]
 
     claims: list[str] = []

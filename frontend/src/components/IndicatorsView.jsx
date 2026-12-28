@@ -23,6 +23,7 @@ import {
   Upload,
 } from 'lucide-react'
 import { apiRequest } from '../api/client'
+import DomainIntelBlacklistPanel from './DomainIntelBlacklistPanel'
 import WebsiteInspectionPanel from './WebsiteInspectionPanel'
 import {
   getIndicatorMeta,
@@ -1211,6 +1212,15 @@ function formatHistoryNote(earlierCount, laterCount) {
 
                 {/* Phase 4 Website Inspection & Evidence Vault */}
                 <WebsiteInspectionPanel
+                  complaintPk={detail.id}
+                  indicators={detail.indicators}
+                  token={token}
+                  user={user}
+                  onSessionExpired={onSessionExpired}
+                />
+
+                {/* Phase 5 Domain Intelligence & Blacklist Cards */}
+                <DomainIntelBlacklistPanel
                   complaintPk={detail.id}
                   indicators={detail.indicators}
                   token={token}
