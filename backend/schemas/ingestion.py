@@ -93,6 +93,14 @@ class IndicatorResponse(BaseModel):
     confidence: float
     needs_review: bool = False
     review_reason: str | None = None
+    correlation_status: str | None = None
+    correlation_rule: str | None = None
+    correlation_reason: str | None = None
+    similar_domains: list[dict[str, Any]] = Field(default_factory=list)
+    seen_in_complaints: int = 1
+    earlier_complaints_count: int = 0
+    later_complaints_count: int = 0
+    repeat_note: str | None = None
 
 
 class ComplaintListItem(BaseModel):
@@ -135,3 +143,4 @@ class ComplaintDetailResponse(BaseModel):
     upload_batch: str | None = None
     created_at: datetime
     indicators: list[IndicatorResponse] = Field(default_factory=list)
+    similar_domains: list[dict[str, Any]] = Field(default_factory=list)

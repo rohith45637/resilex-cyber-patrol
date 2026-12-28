@@ -19,6 +19,7 @@ from openpyxl import load_workbook
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from agents.correlation import correlate_all_domains
 from agents.extraction import extract_indicators
 from app.config import settings
 from models.intake import Complaint, Indicator
@@ -818,6 +819,7 @@ def ingest_parsed_table(
             )
 
     db.commit()
+    correlate_all_domains(db, commit=True)
 
     if progress_cb:
         progress_cb(

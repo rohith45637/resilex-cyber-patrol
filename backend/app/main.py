@@ -10,8 +10,10 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from api.audit import router as audit_router
 from api.auth import router as auth_router
+from api.correlation import router as correlation_router
 from api.health import router as health_router
 from api.ingestion import router as ingestion_router
+from api.intel import router as intel_router
 from db.session import init_db
 
 
@@ -46,6 +48,8 @@ def create_app() -> FastAPI:
     application.include_router(auth_router)
     application.include_router(audit_router)
     application.include_router(ingestion_router)
+    application.include_router(intel_router)
+    application.include_router(correlation_router)
     return application
 
 

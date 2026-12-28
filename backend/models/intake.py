@@ -58,6 +58,9 @@ class Domain(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     domain: Mapped[str] = mapped_column(String(255), unique=True, nullable=False, index=True)
     status_label: Mapped[str] = mapped_column(String(64), nullable=False, default="New")
+    rule_fired: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    status_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    similar_domains: Mapped[list[dict[str, Any]] | None] = mapped_column(JSON, nullable=True)
     first_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now)
     last_seen: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now)
     tld: Mapped[str | None] = mapped_column(String(32), nullable=True)
@@ -71,6 +74,7 @@ class IntelEntry(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     indicator: Mapped[str] = mapped_column(String(512), nullable=False, index=True)
+    indicator_type: Mapped[str] = mapped_column(String(64), nullable=False, default="domain")
     list_type: Mapped[str] = mapped_column("list", String(32), nullable=False, index=True)
     source: Mapped[str] = mapped_column(String(128), nullable=False)
     date: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

@@ -9,6 +9,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, File, Form, HTTPExcepti
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
+from agents.correlation import correlate_complaint_indicators, deduplicate_similar_domains
 from agents.ingestion import (
     CANONICAL_FIELDS,
     VALID_LLM_MODES,
@@ -349,12 +350,38 @@ def get_complaint_detail(
         .all()
     )
 
+    corr_by_indicator = correlate_complaint_indicators(db, complaint, indicators)
+
     record_audit(
         db,
         user=current_user.username,
         action=ACTION_VIEW,
         obj=f"complaint:{complaint.complaint_id}",
         details={"role": current_user.role, "complaint_pk": complaint.id},
+    )
+
+    indicator_responses = [
+        IndicatorResponse(
+            id=ind.id,
+            type=ind.type,
+            value=ind.value,
+            extraction_method=ind.extraction_method,
+            confidence=ind.confidence,
+            needs_review=bool(ind.needs_review),
+            review_reason=ind.review_reason,
+            **corr_by_indicator.get(ind.id, {}),
+        )
+        for ind in indicators
+    ]
+    deduped_similar = deduplicate_similar_domains(
+        [
+            {
+                "type": item.type,
+                "value": item.value,
+                "similar_domains": item.similar_domains,
+            }
+            for item in indicator_responses
+        ]
     )
 
     return ComplaintDetailResponse(
@@ -365,16 +392,6 @@ def get_complaint_detail(
         amount=complaint.amount,
         upload_batch=complaint.upload_batch,
         created_at=_as_utc(complaint.created_at),
-        indicators=[
-            IndicatorResponse(
-                id=ind.id,
-                type=ind.type,
-                value=ind.value,
-                extraction_method=ind.extraction_method,
-                confidence=ind.confidence,
-                needs_review=bool(ind.needs_review),
-                review_reason=ind.review_reason,
-            )
-            for ind in indicators
-        ],
+        indicators=indicator_responses,
+        similar_domains=deduped_similar,
     )

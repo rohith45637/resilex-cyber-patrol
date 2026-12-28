@@ -6,6 +6,7 @@ import {
   Check,
   CheckCircle2,
   ClipboardCheck,
+  Database,
   Eye,
   FileSearch,
   FileText,
@@ -30,6 +31,7 @@ import AuditLogView from '../components/AuditLogView'
 import HealthBadge from '../components/HealthBadge'
 import IndicatorsView from '../components/IndicatorsView'
 import LegalFooter from '../components/LegalFooter'
+import IntelPage from './IntelPage'
 import UploadPage from './UploadPage'
 
 const GUIDED_STEPS = [
@@ -43,6 +45,7 @@ const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'upload', label: 'Upload', icon: Upload },
   { id: 'indicators', label: 'Indicators', icon: FileSearch },
+  { id: 'intel', label: 'Intel', icon: Database, adminOnly: true },
   { id: 'websites', label: 'Websites', icon: Globe },
   { id: 'network', label: 'Network Graph', icon: Network },
   { id: 'notices', label: 'Notices', icon: FileText },
@@ -107,6 +110,7 @@ export default function DashboardPage({
   const roleMeta = ROLE_CONFIG[roleKey] || ROLE_CONFIG.viewer
   const RoleIcon = roleMeta.icon
   const isViewer = roleKey === 'viewer'
+  const isAdmin = roleKey === 'admin'
   const canUpload = roleKey === 'admin' || roleKey === 'officer'
   const canManageSettings =
     user?.permissions?.can_manage_settings ?? roleKey === 'admin'
@@ -169,9 +173,9 @@ export default function DashboardPage({
       helper:
         (summary?.domains_count ?? 0) === 0
           ? hasComplaints
-            ? 'Domain correlation runs in Phase 3'
+            ? 'No domains extracted from complaints yet'
             : 'No URLs extracted or scanned yet'
-          : `${summary?.scans_count ?? 0} scans recorded`,
+          : `${summary?.scans_count ?? 0} scans recorded · Correlated with local intel`,
     },
     {
       id: 'risks',
@@ -214,7 +218,7 @@ export default function DashboardPage({
             <div>
               <h1 className="text-xl font-bold text-slate-950">RESILEX</h1>
               <p className="text-sm font-medium text-slate-700">
-                Cyber Patrolling Console &middot; Phase 2 Ingestion &amp; Extraction
+                Cyber Patrolling Console &middot; Phase 3 Threat Intel &amp; Correlation
               </p>
             </div>
           </div>
@@ -333,7 +337,7 @@ export default function DashboardPage({
           className="w-full border-b border-slate-300 bg-white p-4 md:w-64 md:shrink-0 md:border-b-0 md:border-r"
         >
           <ul className="space-y-1.5">
-            {NAV_ITEMS.map((item) => {
+            {NAV_ITEMS.filter((item) => item.id !== 'intel' || isAdmin).map((item) => {
               const Icon = item.icon
               const isActive = activeNav === item.id
               return (
@@ -591,6 +595,48 @@ export default function DashboardPage({
             />
           )}
 
+          {activeNav === 'intel' &&
+            (isAdmin ? (
+              <IntelPage
+                token={token}
+                user={user}
+                onSessionExpired={onSessionExpired}
+                onIntelUpdated={() => loadSummary()}
+              />
+            ) : (
+              <div className="mx-auto max-w-3xl">
+                <div
+                  className="rounded-xl border border-red-300 bg-white p-8 shadow-sm"
+                  role="alert"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-red-100 text-red-800">
+                      <Lock className="h-6 w-6" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <h2 className="text-2xl font-bold text-slate-950">
+                        Access Denied &mdash; Admin Only
+                      </h2>
+                      <p className="text-sm font-semibold text-red-800">
+                        Role: {roleMeta.label}
+                      </p>
+                    </div>
+                  </div>
+                  <p className="mt-4 text-base text-slate-700">
+                    Threat Intelligence list management is restricted to{' '}
+                    <strong>Admin</strong> accounts.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setActiveNav('dashboard')}
+                    className="mt-6 rounded-lg bg-indigo-800 px-5 py-2.5 text-base font-semibold text-white transition hover:bg-indigo-900"
+                  >
+                    Back to Dashboard
+                  </button>
+                </div>
+              </div>
+            ))}
+
           {activeNav === 'audit' && (
             <AuditLogView
               token={token}
@@ -659,6 +705,7 @@ export default function DashboardPage({
           {activeNav !== 'dashboard' &&
             activeNav !== 'upload' &&
             activeNav !== 'indicators' &&
+            activeNav !== 'intel' &&
             activeNav !== 'audit' &&
             activeNav !== 'health' && (
               <div className="mx-auto max-w-3xl">

@@ -57,6 +57,7 @@ def init_db(target_engine: Engine | None = None) -> None:
     Base.metadata.create_all(bind=active_engine)
     _ensure_sqlite_user_lockout_columns(active_engine)
     _ensure_sqlite_indicator_review_columns(active_engine)
+    _ensure_sqlite_phase3_columns(active_engine)
 
 
 def _ensure_sqlite_user_lockout_columns(active_engine: Engine) -> None:
@@ -100,6 +101,37 @@ def _ensure_sqlite_indicator_review_columns(active_engine: Engine) -> None:
         )
     if "review_reason" not in existing_columns:
         alter_statements.append("ALTER TABLE indicators ADD COLUMN review_reason VARCHAR(255)")
+
+    if alter_statements:
+        with active_engine.begin() as conn:
+            for stmt in alter_statements:
+                conn.execute(text(stmt))
+
+
+def _ensure_sqlite_phase3_columns(active_engine: Engine) -> None:
+    """Safely add Phase 3 columns to existing SQLite intel_entries and domains tables."""
+    if active_engine.dialect.name != "sqlite":
+        return
+
+    inspector = inspect(active_engine)
+    table_names = set(inspector.get_table_names())
+    alter_statements: list[str] = []
+
+    if "intel_entries" in table_names:
+        intel_cols = {col["name"] for col in inspector.get_columns("intel_entries")}
+        if "indicator_type" not in intel_cols:
+            alter_statements.append(
+                "ALTER TABLE intel_entries ADD COLUMN indicator_type VARCHAR(64) NOT NULL DEFAULT 'domain'"
+            )
+
+    if "domains" in table_names:
+        domain_cols = {col["name"] for col in inspector.get_columns("domains")}
+        if "rule_fired" not in domain_cols:
+            alter_statements.append("ALTER TABLE domains ADD COLUMN rule_fired VARCHAR(64)")
+        if "status_reason" not in domain_cols:
+            alter_statements.append("ALTER TABLE domains ADD COLUMN status_reason TEXT")
+        if "similar_domains" not in domain_cols:
+            alter_statements.append("ALTER TABLE domains ADD COLUMN similar_domains JSON")
 
     if alter_statements:
         with active_engine.begin() as conn:

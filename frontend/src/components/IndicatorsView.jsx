@@ -1,16 +1,24 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import {
+  AlertOctagon,
   AlertTriangle,
+  Ban,
   Bot,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Cpu,
+  Eye,
   FileSearch,
   Filter,
+  Globe,
   Inbox,
   Loader2,
   RefreshCw,
+  Repeat,
   Search,
+  ShieldAlert,
+  ShieldCheck,
   Sparkles,
   Upload,
 } from 'lucide-react'
@@ -33,6 +41,79 @@ const SUSPECT_FIELD_LABELS = {
   language: 'Language',
   district: 'District',
   state: 'State',
+}
+
+const CORRELATION_STATUS_META = {
+  Blacklisted: {
+    label: 'Blacklisted',
+    icon: Ban,
+    badgeClass: 'border-rose-400 bg-rose-50 text-rose-950',
+  },
+  'Previously Actioned': {
+    label: 'Previously Actioned',
+    icon: ShieldAlert,
+    badgeClass: 'border-purple-400 bg-purple-50 text-purple-950',
+  },
+  'Under Monitoring': {
+    label: 'Under Monitoring',
+    icon: Eye,
+    badgeClass: 'border-amber-400 bg-amber-50 text-amber-950',
+  },
+  'Previously Reported': {
+    label: 'Previously Reported',
+    icon: AlertOctagon,
+    badgeClass: 'border-orange-400 bg-orange-50 text-orange-950',
+  },
+  'Whitelisted/Benign': {
+    label: 'Whitelisted/Benign',
+    icon: ShieldCheck,
+    badgeClass: 'border-emerald-400 bg-emerald-50 text-emerald-950',
+  },
+  New: {
+    label: 'New',
+    icon: Sparkles,
+    badgeClass: 'border-slate-300 bg-slate-100 text-slate-800',
+  },
+}
+
+const MATCH_TYPE_META = {
+  lookalike: {
+    label: 'Look-alike',
+    badgeClass: 'border-rose-300 bg-rose-50 text-rose-950',
+  },
+  tld_variant: {
+    label: 'TLD Variant',
+    badgeClass: 'border-amber-300 bg-amber-50 text-amber-950',
+  },
+  typo_variant: {
+    label: 'Typo Variant',
+    badgeClass: 'border-orange-300 bg-orange-50 text-orange-950',
+  },
+  related_infra: {
+    label: 'Related Infra',
+    badgeClass: 'border-purple-300 bg-purple-50 text-purple-950',
+  },
+}
+
+function getCorrelationStatusMeta(status) {
+  if (!status) return null
+  return (
+    CORRELATION_STATUS_META[status] || {
+      label: String(status),
+      icon: Globe,
+      badgeClass: 'border-slate-300 bg-slate-100 text-slate-800',
+    }
+  )
+}
+
+function getMatchTypeMeta(matchType) {
+  const key = String(matchType || '').toLowerCase()
+  return (
+    MATCH_TYPE_META[key] || {
+      label: matchType ? String(matchType).replace(/_/g, ' ') : 'Similar',
+      badgeClass: 'border-slate-300 bg-slate-100 text-slate-900',
+    }
+  )
 }
 
 function formatAmount(amount) {
@@ -108,6 +189,7 @@ export default function IndicatorsView({
 }) {
   const roleKey = (user?.role || 'viewer').toLowerCase()
   const canUpload = roleKey === 'admin' || roleKey === 'officer'
+  const canRunCorrelation = roleKey === 'admin' || roleKey === 'officer'
 
   const [searchInput, setSearchInput] = useState('')
   const [debouncedSearch, setDebouncedSearch] = useState('')
@@ -130,6 +212,9 @@ export default function IndicatorsView({
   const [detail, setDetail] = useState(null)
   const [detailLoading, setDetailLoading] = useState(false)
   const [detailError, setDetailError] = useState('')
+  const [correlating, setCorrelating] = useState(false)
+  const [correlationMessage, setCorrelationMessage] = useState('')
+  const [correlationError, setCorrelationError] = useState('')
 
   useEffect(() => {
     if (initialBatch) {
@@ -205,23 +290,21 @@ export default function IndicatorsView({
     return () => controller.abort()
   }, [loadComplaints])
 
-  useEffect(() => {
-    if (!selectedId) {
-      setDetail(null)
-      setDetailError('')
-      return
-    }
-
-    const controller = new AbortController()
-    async function loadDetail() {
+  const loadDetail = useCallback(
+    async (complaintPk, signal) => {
+      if (!complaintPk) {
+        setDetail(null)
+        setDetailError('')
+        return
+      }
       setDetailLoading(true)
       setDetailError('')
       try {
-        const data = await apiRequest(`/api/complaints/${selectedId}`, {
+        const data = await apiRequest(`/api/complaints/${complaintPk}`, {
           method: 'GET',
           token,
           onUnauthorized: onSessionExpired,
-          signal: controller.signal,
+          signal,
         })
         setDetail(data)
       } catch (err) {
@@ -230,11 +313,50 @@ export default function IndicatorsView({
       } finally {
         setDetailLoading(false)
       }
-    }
+    },
+    [token, onSessionExpired],
+  )
 
-    loadDetail()
+  useEffect(() => {
+    setCorrelationMessage('')
+    setCorrelationError('')
+    if (!selectedId) {
+      setDetail(null)
+      setDetailError('')
+      return
+    }
+    const controller = new AbortController()
+    loadDetail(selectedId, controller.signal)
     return () => controller.abort()
-  }, [selectedId, token, onSessionExpired])
+  }, [selectedId, loadDetail])
+
+  const handleRerunCorrelation = async () => {
+    if (!canRunCorrelation || correlating) return
+    setCorrelating(true)
+    setCorrelationMessage('')
+    setCorrelationError('')
+    try {
+      const res = await apiRequest('/api/correlation/run', {
+        method: 'POST',
+        token,
+        onUnauthorized: onSessionExpired,
+      })
+      const count = res?.correlated_domains ?? res?.domains_correlated ?? 0
+      setCorrelationMessage(
+        `Correlation refreshed (${count} ${count === 1 ? 'domain' : 'domains'} evaluated).`,
+      )
+      if (selectedId) {
+        await loadDetail(selectedId)
+      }
+    } catch (err) {
+      if (err?.status === 401) return
+      setCorrelationError(
+        err?.data?.detail || err?.message || 'Failed to re-run correlation.',
+      )
+    } finally {
+      setCorrelating(false)
+    }
+  }
 
   const indicatorSummaryByType = useMemo(() => {
     const counts = {}
@@ -251,6 +373,83 @@ export default function IndicatorsView({
       ([, val]) => val !== null && val !== undefined && String(val).trim() !== '',
     )
   }, [detail])
+
+function normalizeIndicatorForMatchDedupe(ind) {
+  const raw = String(ind?.value || '').trim().toLowerCase()
+  if (!raw) return ''
+  const indType = String(ind?.type || '').toLowerCase()
+  if (indType === 'email' && raw.includes('@')) {
+    return raw.split('@')[1].replace(/^www\./, '').replace(/\.+$/, '')
+  }
+  if (indType === 'url' || indType === 'domain' || raw.includes('://') || raw.includes('/')) {
+    try {
+      const parsed = new URL(raw.includes('://') ? raw : `https://${raw}`)
+      return parsed.hostname.toLowerCase().replace(/^www\./, '').replace(/\.+$/, '')
+    } catch {
+      return raw
+        .replace(/^[a-z]+:\/\//i, '')
+        .split('/')[0]
+        .split(':')[0]
+        .replace(/^www\./, '')
+        .replace(/\.+$/, '')
+    }
+  }
+  return raw
+}
+
+function formatHistoryNote(earlierCount, laterCount) {
+  if (earlierCount > 0 && laterCount > 0) {
+    return `Seen in ${earlierCount} earlier ${earlierCount === 1 ? 'complaint' : 'complaints'}; appears in ${laterCount} later ${laterCount === 1 ? 'complaint' : 'complaints'}`
+  }
+  if (earlierCount > 0) {
+    return `Seen in ${earlierCount} earlier ${earlierCount === 1 ? 'complaint' : 'complaints'}`
+  }
+  if (laterCount > 0) {
+    return `First seen in this complaint; appears in ${laterCount} later ${laterCount === 1 ? 'complaint' : 'complaints'}`
+  }
+  return null
+}
+
+  const similarDomainMatches = useMemo(() => {
+    const items = []
+    const seen = new Set()
+    const orderedIndicators = [...(detail?.indicators || [])].sort((a, b) => {
+      const aIsDom = String(a?.type || '').toLowerCase() === 'domain' ? 0 : 1
+      const bIsDom = String(b?.type || '').toLowerCase() === 'domain' ? 0 : 1
+      return aIsDom - bIsDom
+    })
+    for (const ind of orderedIndicators) {
+      if (!Array.isArray(ind.similar_domains)) continue
+      const normalizedHost = normalizeIndicatorForMatchDedupe(ind)
+      for (const match of ind.similar_domains) {
+        if (!match || !match.domain) continue
+        const dedupeKey = [
+          normalizedHost,
+          String(match.domain || '').toLowerCase(),
+          String(match.match_type || '').toLowerCase(),
+          String(match.target || '').toLowerCase(),
+          String(match.reason || '').toLowerCase(),
+        ].join('|')
+        if (seen.has(dedupeKey)) continue
+        seen.add(dedupeKey)
+        items.push({
+          ...match,
+          indicatorValue: normalizedHost || ind.value,
+          indicatorType: ind.type,
+        })
+      }
+    }
+    return items
+  }, [detail])
+
+  const hasDomainOrUrlIndicators = useMemo(
+    () =>
+      (detail?.indicators || []).some((ind) => {
+        const t = String(ind.type || '').toLowerCase()
+        return t === 'domain' || t === 'url'
+      }),
+    [detail],
+  )
 
   const hasFilters = Boolean(
     debouncedSearch || batchFilter || languageFilter || categoryFilter,
@@ -681,13 +880,52 @@ export default function IndicatorsView({
                 {/* Extracted Indicators Table */}
                 <div className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-5 py-3.5">
-                    <h4 className="text-base font-bold text-slate-950">
-                      Extracted Indicators ({detail.indicators?.length ?? 0})
-                    </h4>
-                    <span className="text-xs font-semibold text-slate-600">
-                      Normalized values ready for Phase 3 correlation
-                    </span>
+                    <div>
+                      <h4 className="text-base font-bold text-slate-950">
+                        Extracted Indicators ({detail.indicators?.length ?? 0})
+                      </h4>
+                      <span className="text-xs font-semibold text-slate-600">
+                        Correlated against local threat intel &amp; prior complaints
+                      </span>
+                    </div>
+
+                    {canRunCorrelation && (
+                      <button
+                        type="button"
+                        onClick={handleRerunCorrelation}
+                        disabled={correlating}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-indigo-300 bg-white px-3 py-1.5 text-xs font-bold text-indigo-900 transition hover:bg-indigo-50 disabled:opacity-60"
+                      >
+                        <RefreshCw
+                          className={`h-3.5 w-3.5 ${correlating ? 'animate-spin' : ''}`}
+                          aria-hidden="true"
+                        />
+                        <span>
+                          {correlating ? 'Re-running...' : 'Re-run Correlation'}
+                        </span>
+                      </button>
+                    )}
                   </div>
+
+                  {correlationMessage && (
+                    <div
+                      className="flex items-center gap-2 border-b border-emerald-200 bg-emerald-50 px-5 py-2.5 text-xs font-semibold text-emerald-950"
+                      role="status"
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden="true" />
+                      <span>{correlationMessage}</span>
+                    </div>
+                  )}
+
+                  {correlationError && (
+                    <div
+                      className="flex items-center gap-2 border-b border-red-200 bg-red-50 px-5 py-2.5 text-xs font-semibold text-red-900"
+                      role="alert"
+                    >
+                      <AlertTriangle className="h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
+                      <span>{correlationError}</span>
+                    </div>
+                  )}
 
                   {!detail.indicators || detail.indicators.length === 0 ? (
                     <div className="p-6 text-center text-sm text-slate-700">
@@ -705,6 +943,9 @@ export default function IndicatorsView({
                               Normalized Value
                             </th>
                             <th scope="col" className="px-4 py-3">
+                              Correlation &amp; History
+                            </th>
+                            <th scope="col" className="px-4 py-3">
                               Method
                             </th>
                             <th scope="col" className="px-4 py-3">
@@ -720,8 +961,29 @@ export default function IndicatorsView({
                             const isLlm =
                               (ind.extraction_method || '').toLowerCase() === 'llm'
                             const needsReview = Boolean(ind.needs_review)
+                            const statusMeta = getCorrelationStatusMeta(
+                              ind.correlation_status,
+                            )
+                            const StatusIcon = statusMeta?.icon
+                            const earlierCount =
+                              typeof ind.earlier_complaints_count === 'number'
+                                ? ind.earlier_complaints_count
+                                : 0
+                            const laterCount =
+                              typeof ind.later_complaints_count === 'number'
+                                ? ind.later_complaints_count
+                                : 0
+                            const repeatNote =
+                              ind.repeat_note ||
+                              ind.repeat_reason ||
+                              formatHistoryNote(earlierCount, laterCount)
+                            const hasRepeat = Boolean(repeatNote)
+                            const showSeparateRepeatText =
+                              hasRepeat &&
+                              repeatNote !== ind.correlation_reason
+
                             return (
-                              <tr key={ind.id} className="hover:bg-slate-50">
+                              <tr key={ind.id} className="align-top hover:bg-slate-50">
                                 <td className="px-4 py-3">
                                   <div className="flex flex-wrap items-center gap-1.5">
                                     <span
@@ -748,6 +1010,51 @@ export default function IndicatorsView({
                                 </td>
                                 <td className="break-all px-4 py-3 font-mono text-xs font-semibold text-slate-950">
                                   {ind.value}
+                                </td>
+                                <td className="px-4 py-3">
+                                  {statusMeta || hasRepeat || ind.correlation_reason ? (
+                                    <div className="space-y-1">
+                                      <div className="flex flex-wrap items-center gap-1.5">
+                                        {statusMeta && (
+                                          <span
+                                            title={
+                                              ind.correlation_rule
+                                                ? `Rule: ${ind.correlation_rule}`
+                                                : undefined
+                                            }
+                                            className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-xs font-bold ${statusMeta.badgeClass}`}
+                                          >
+                                            <StatusIcon
+                                              className="h-3.5 w-3.5 shrink-0"
+                                              aria-hidden="true"
+                                            />
+                                            <span>{statusMeta.label}</span>
+                                          </span>
+                                        )}
+                                        {showSeparateRepeatText && (
+                                          <span className="inline-flex items-center gap-1 rounded-md border border-sky-300 bg-sky-50 px-2 py-0.5 text-[11px] font-bold text-sky-950">
+                                            <Repeat
+                                              className="h-3 w-3 shrink-0"
+                                              aria-hidden="true"
+                                            />
+                                            <span>{repeatNote}</span>
+                                          </span>
+                                        )}
+                                      </div>
+                                      {ind.correlation_reason && (
+                                        <p className="text-xs font-medium text-slate-700">
+                                          {ind.correlation_reason}
+                                        </p>
+                                      )}
+                                      {ind.correlation_rule && (
+                                        <p className="font-mono text-[10px] text-slate-500">
+                                          Rule: {ind.correlation_rule}
+                                        </p>
+                                      )}
+                                    </div>
+                                  ) : (
+                                    <span className="text-xs text-slate-400">—</span>
+                                  )}
                                 </td>
                                 <td className="whitespace-nowrap px-4 py-3">
                                   <span
@@ -812,6 +1119,94 @@ export default function IndicatorsView({
                     </div>
                   )}
                 </div>
+
+                {/* Similar Domains & Related Infrastructure Panel */}
+                {(similarDomainMatches.length > 0 || hasDomainOrUrlIndicators) && (
+                  <section
+                    aria-label="Similar domains"
+                    className="overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-5 py-3.5">
+                      <div className="flex items-center gap-2">
+                        <Globe className="h-4 w-4 text-indigo-800" aria-hidden="true" />
+                        <h4 className="text-base font-bold text-slate-950">
+                          Similar domains ({similarDomainMatches.length})
+                        </h4>
+                      </div>
+                      <span className="text-xs font-semibold text-slate-600">
+                        Look-alike, TLD, typo &amp; related infrastructure checks
+                      </span>
+                    </div>
+
+                    {similarDomainMatches.length === 0 ? (
+                      <div className="px-5 py-4 text-sm text-slate-700">
+                        No look-alike, TLD variant, typographical variant, or
+                        related-infrastructure domain matches were detected
+                        against protected brands or local threat intelligence.
+                      </div>
+                    ) : (
+                      <ul className="divide-y divide-slate-200">
+                        {similarDomainMatches.map((match, idx) => {
+                          const matchMeta = getMatchTypeMeta(match.match_type)
+                          return (
+                            <li
+                              key={`${match.domain}-${match.match_type}-${idx}`}
+                              className="px-5 py-3.5 hover:bg-slate-50"
+                            >
+                              <div className="flex flex-wrap items-center justify-between gap-2">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <span className="font-mono text-sm font-bold text-slate-950">
+                                    {match.domain}
+                                  </span>
+                                  <span
+                                    className={`inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-bold ${matchMeta.badgeClass}`}
+                                  >
+                                    {matchMeta.label}
+                                  </span>
+                                  {match.indicatorValue &&
+                                    match.indicatorValue !== match.domain && (
+                                      <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-semibold text-slate-700">
+                                        Indicator: <code>{match.indicatorValue}</code>
+                                      </span>
+                                    )}
+                                  {match.target && (
+                                    <span className="rounded border border-slate-200 bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-800">
+                                      Target: <code>{match.target}</code>
+                                    </span>
+                                  )}
+                                  {match.source && (
+                                    <span className="rounded border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-[11px] font-semibold text-indigo-900">
+                                      Source: {match.source}
+                                    </span>
+                                  )}
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600">
+                                  {typeof match.similarity === 'number' && (
+                                    <span className="font-mono font-semibold text-slate-800">
+                                      Similarity: {Math.round(match.similarity)}%
+                                    </span>
+                                  )}
+                                  {match.fuzzer && (
+                                    <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-700">
+                                      {match.fuzzer}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+
+                              {match.reason && (
+                                <p className="mt-1.5 text-xs font-medium text-slate-800">
+                                  {match.reason}
+                                </p>
+                              )}
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    )}
+                  </section>
+                )}
               </>
             ) : null}
           </section>
