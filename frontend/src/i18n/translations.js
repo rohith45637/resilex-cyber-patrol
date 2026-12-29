@@ -86,6 +86,10 @@ const TRANSLATIONS = {
 
     // Settings page
     settingsTitle: 'System Settings',
+    networkSubtitle:
+      'Interactive infrastructure graph linking complaints, domains, IPs, nameservers, SSL certificates, UPI IDs, phones, and social handles from stored local records.',
+    monitoringSubtitle:
+      'Passive domain watchlist comparing snapshots over time to raise change-detection alerts and export formula-safe reports.',
     settingsSubtitle:
       'Configure scoring weights, risk thresholds, categories, blacklist sources, and user accounts. Every change validates, creates a YAML backup, and records an audit entry.',
     'settings.tab.rules': 'Weights & Thresholds',
@@ -170,6 +174,10 @@ const TRANSLATIONS = {
 
     // Settings page
     settingsTitle: 'கணினி அமைப்புகள்',
+    networkSubtitle:
+      'சேமிக்கப்பட்ட தரவிலிருந்து புகார்கள், டொமைன்கள், IP முகவரி, UPI ID, தொலைபேசி மற்றும் சமூக ஊடக இணைப்புகளைக் காட்டும் வரைபடம்.',
+    monitoringSubtitle:
+      'டொமைன் மாற்றங்களைக் கண்காணித்து எச்சரிக்கைகளை உருவாக்கி CSV/XLSX அறிக்கைகளாக ஏற்றுமதி செய்யும் கண்காணிப்புப் பகுதி.',
     settingsSubtitle:
       'மதிப்பீட்டு எடைகள், அபாய வரம்புகள், வகைகள், கருப்புப் பட்டியல் ஆதாரங்கள் மற்றும் பயனர்களை நிர்வகிக்கவும்.',
     'settings.tab.rules': 'எடைகள் & வரம்புகள்',

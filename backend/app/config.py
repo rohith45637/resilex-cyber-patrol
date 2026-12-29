@@ -75,6 +75,8 @@ class Settings(BaseSettings):
     RATE_LIMIT_ENABLED: bool = True
     RATE_LIMIT_LOGIN_PER_MIN: int = 30
     RATE_LIMIT_HEAVY_PER_MIN: int = 30
+    MONITORING_ENABLED: bool = False
+    MONITORING_DEFAULT_INTERVAL_MINUTES: int = 1440
     OLLAMA_BASE_URL: str = "http://127.0.0.1:11434"
     OLLAMA_MODEL: str = "qwen2.5:7b-instruct"
     USE_LLM: str | None = None

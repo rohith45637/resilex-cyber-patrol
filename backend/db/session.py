@@ -141,6 +141,10 @@ def init_db(target_engine: Engine | None = None) -> None:
             "payment_findings": [
                 ("details", "JSON"),
             ],
+            "monitors": [
+                ("last_checked_at", "DATETIME"),
+                ("notes", "VARCHAR(255)"),
+            ],
         },
     )
 

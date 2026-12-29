@@ -41,6 +41,8 @@ import {
 } from '../i18n/translations'
 import HealthCheckPage from './HealthCheckPage'
 import IntelPage from './IntelPage'
+import MonitoringPage from './MonitoringPage'
+import NetworkGraphPage from './NetworkGraphPage'
 import NoticesPage from './NoticesPage'
 import SettingsPage from './SettingsPage'
 import UploadPage from './UploadPage'
@@ -67,14 +69,7 @@ const NAV_ITEMS = [
   { id: 'health', label: 'Health Check', icon: Activity },
 ]
 
-const PHASE_NOTES = {
-  network:
-    'Network Graph connecting domains, IPs, and UPI IDs will be added in later phases.',
-  monitoring:
-    'Periodic domain monitoring and alerts will be added in later phases.',
-  settings:
-    'Admin settings for YAML rules, categories, and users will be added in later phases.',
-}
+const PHASE_NOTES = {}
 
 const ROLE_CONFIG = {
   admin: {
@@ -959,11 +954,36 @@ export default function DashboardPage({
             />
           )}
 
+          {activeNav === 'network' && (
+            <NetworkGraphPage
+              token={token}
+              lang={lang}
+              onSessionExpired={onSessionExpired}
+              onOpenComplaint={(complaintPk) => {
+                setIndicatorBatchFilter('')
+                setCaseComplaintPk(complaintPk)
+                setCaseScanId(null)
+                setActiveNav('indicators')
+              }}
+            />
+          )}
+
+          {activeNav === 'monitoring' && (
+            <MonitoringPage
+              token={token}
+              user={user}
+              lang={lang}
+              onSessionExpired={onSessionExpired}
+            />
+          )}
+
           {activeNav !== 'dashboard' &&
             activeNav !== 'upload' &&
             activeNav !== 'indicators' &&
             activeNav !== 'websites' &&
+            activeNav !== 'network' &&
             activeNav !== 'notices' &&
+            activeNav !== 'monitoring' &&
             activeNav !== 'intel' &&
             activeNav !== 'audit' &&
             activeNav !== 'settings' &&

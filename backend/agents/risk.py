@@ -246,6 +246,11 @@ def score_scan_risk(
         if active_dom_info is None and settings.DEMO_MODE:
             active_dom_info = lookup_domain_intelligence(db, site_domain, scan_id=scan.id if scan else None, demo_mode=True)
 
+    if monitoring_snapshots is None and site_domain:
+        from agents.monitoring import load_domain_monitoring_snapshots
+
+        monitoring_snapshots = load_domain_monitoring_snapshots(db, site_domain)
+
     current_complaint_id = scan.complaint_id if scan else None
     bl_res = blacklist_result or (
         check_domain_blacklist(db, site_domain, current_complaint_id=current_complaint_id)

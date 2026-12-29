@@ -4,7 +4,7 @@ from models.assessment import Assessment, ClassificationCorrection, Notice, RedF
 from models.auth import Role, User
 from models.inspection import DomainInfo, Evidence, PaymentFinding, Scan
 from models.intake import Complaint, Domain, Indicator, IntelEntry
-from models.monitoring import Alert, AuditLog, Monitor
+from models.monitoring import Alert, AuditLog, Monitor, MonitorSnapshot
 
 __all__ = [
     "Alert",
@@ -18,6 +18,7 @@ __all__ = [
     "Indicator",
     "IntelEntry",
     "Monitor",
+    "MonitorSnapshot",
     "Notice",
     "PaymentFinding",
     "RedFlag",
