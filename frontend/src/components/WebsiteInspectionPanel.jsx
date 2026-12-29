@@ -10,11 +10,15 @@ import {
   Hash,
   Loader2,
   Lock,
+  RefreshCw,
   ScanSearch,
+  ServerCrash,
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react'
 import { apiRequest } from '../api/client'
+
+const SCANNER_ERROR_STATUS = 'Scanner error'
 
 function formatUtcTimestamp(isoValue) {
   if (!isoValue) return '—'
@@ -129,12 +133,15 @@ export default function WebsiteInspectionPanel({
   const canInspect = roleKey === 'admin' || roleKey === 'officer'
 
   const [scans, setScans] = useState([])
+  const [websiteFailuresCount, setWebsiteFailuresCount] = useState(0)
   const [loading, setLoading] = useState(false)
   const [loadError, setLoadError] = useState('')
   const [scanningUrl, setScanningUrl] = useState('')
   const [scanError, setScanError] = useState('')
   const [verifyingScanId, setVerifyingScanId] = useState(null)
   const [verifyByScanId, setVerifyByScanId] = useState({})
+  const [preflight, setPreflight] = useState(null)
+  const [checkingDocker, setCheckingDocker] = useState(false)
 
   const scannableUrls = useMemo(() => {
     const items = []
@@ -193,6 +200,15 @@ export default function WebsiteInspectionPanel({
           },
         )
         setScans(Array.isArray(data?.items) ? data.items : [])
+        setWebsiteFailuresCount(
+          typeof data?.website_failures_count === 'number'
+            ? data.website_failures_count
+            : (Array.isArray(data?.items)
+                ? data.items.filter(
+                    (s) => s?.failure_reason && s.failure_reason !== SCANNER_ERROR_STATUS,
+                  ).length
+                : 0),
+        )
       } catch (err) {
         if (err?.name === 'AbortError' || err?.status === 401) return
         setLoadError(err?.message || 'Failed to load website inspection records.')
@@ -203,11 +219,46 @@ export default function WebsiteInspectionPanel({
     [complaintPk, token, onSessionExpired],
   )
 
+  const checkDockerPreflight = useCallback(
+    async (signal) => {
+      if (!token) return
+      setCheckingDocker(true)
+      try {
+        const info = await apiRequest('/api/scans/preflight', {
+          method: 'GET',
+          token,
+          onUnauthorized: onSessionExpired,
+          signal,
+        })
+        setPreflight(info)
+      } catch (err) {
+        if (err?.name === 'AbortError' || err?.status === 401) return
+        setPreflight({
+          ready: false,
+          status: 'error',
+          message:
+            err?.message ||
+            'Unable to verify Docker scanner status. Ensure Docker Desktop is running.',
+        })
+      } finally {
+        setCheckingDocker(false)
+      }
+    },
+    [token, onSessionExpired],
+  )
+
+  useEffect(() => {
+    const controller = new AbortController()
+    checkDockerPreflight(controller.signal)
+    return () => controller.abort()
+  }, [checkDockerPreflight])
+
   useEffect(() => {
     setScanError('')
     setVerifyByScanId({})
     if (!complaintPk) {
       setScans([])
+      setWebsiteFailuresCount(0)
       return
     }
     const controller = new AbortController()
@@ -237,8 +288,20 @@ export default function WebsiteInspectionPanel({
         body: { url: targetUrl, complaint_id: complaintPk },
         onUnauthorized: onSessionExpired,
       })
-      setScans((prev) => [created, ...prev.filter((s) => s.id !== created.id)])
-      onScanComplete?.()
+      setScans((prev) => {
+        const next = [created, ...prev.filter((s) => s.id !== created.id)]
+        setWebsiteFailuresCount(
+          next.filter(
+            (s) => s?.failure_reason && s.failure_reason !== SCANNER_ERROR_STATUS,
+          ).length,
+        )
+        return next
+      })
+      if (created?.failure_reason === SCANNER_ERROR_STATUS) {
+        checkDockerPreflight()
+      } else {
+        onScanComplete?.()
+      }
     } catch (err) {
       if (err?.status === 401) return
       setScanError(
@@ -285,11 +348,37 @@ export default function WebsiteInspectionPanel({
             Website inspection ({scannableUrls.length} URL
             {scannableUrls.length === 1 ? '' : 's'})
           </h4>
+          {websiteFailuresCount > 0 && (
+            <span className="rounded border border-rose-300 bg-rose-50 px-2 py-0.5 text-[11px] font-bold text-rose-950">
+              {websiteFailuresCount} website failure{websiteFailuresCount === 1 ? '' : 's'}
+            </span>
+          )}
         </div>
         <span className="text-xs font-semibold text-slate-600">
           Sandboxed Docker Playwright · Passive GET-only · Write-once SHA-256 vault
         </span>
       </div>
+
+      {preflight && !preflight.ready && (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-orange-300 bg-orange-50 px-5 py-3 text-xs font-semibold text-orange-950"
+        >
+          <div className="flex items-start gap-2">
+            <ServerCrash className="mt-0.5 h-4 w-4 shrink-0 text-orange-700" aria-hidden="true" />
+            <span>{preflight.message}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => checkDockerPreflight()}
+            disabled={checkingDocker}
+            className="inline-flex items-center gap-1 rounded-md border border-orange-400 bg-white px-2.5 py-1 text-[11px] font-bold text-orange-950 transition hover:bg-orange-100 disabled:opacity-60"
+          >
+            <RefreshCw className={`h-3 w-3 ${checkingDocker ? 'animate-spin' : ''}`} aria-hidden="true" />
+            <span>{checkingDocker ? 'Checking...' : 'Re-check Docker'}</span>
+          </button>
+        </div>
+      )}
 
       {!canInspect && (
         <div className="flex items-center gap-2 border-b border-amber-200 bg-amber-50 px-5 py-2.5 text-xs font-semibold text-amber-950">
@@ -351,7 +440,12 @@ export default function WebsiteInspectionPanel({
                         HTTP {latest.http_status ?? 'OK'}
                       </span>
                     )}
-                    {latest?.failure_reason && (
+                    {latest?.failure_reason === SCANNER_ERROR_STATUS && (
+                      <span className="rounded border border-orange-400 bg-orange-50 px-2 py-0.5 text-[11px] font-bold text-orange-950">
+                        Scanner error
+                      </span>
+                    )}
+                    {latest?.failure_reason && latest.failure_reason !== SCANNER_ERROR_STATUS && (
                       <span className="rounded border border-rose-300 bg-rose-50 px-2 py-0.5 text-[11px] font-bold text-rose-950">
                         {latest.failure_reason}
                       </span>
@@ -418,6 +512,11 @@ export default function WebsiteInspectionPanel({
               : []
             const verifyResult = verifyByScanId[scan.id]
             const isVerifying = verifyingScanId === scan.id
+            const isScannerError = scan.failure_reason === SCANNER_ERROR_STATUS
+            const scannerMessage =
+              scan.scanner_error_message ||
+              elements.scanner_message ||
+              'Scan could not run: Docker is not running. Start Docker Desktop and click Re-scan.'
 
             return (
               <article key={scan.id} className="space-y-4 p-5">
@@ -442,7 +541,12 @@ export default function WebsiteInspectionPanel({
                           DEMO MOCK
                         </span>
                       )}
-                      {scan.failure_reason ? (
+                      {isScannerError ? (
+                        <span className="inline-flex items-center gap-1 rounded border border-orange-400 bg-orange-50 px-2 py-0.5 text-xs font-bold text-orange-950">
+                          <ServerCrash className="h-3.5 w-3.5 text-orange-700" aria-hidden="true" />
+                          <span>Scanner error (excluded from scoring & failure stats)</span>
+                        </span>
+                      ) : scan.failure_reason ? (
                         <span className="inline-flex items-center gap-1 rounded border border-rose-300 bg-rose-50 px-2 py-0.5 text-xs font-bold text-rose-950">
                           <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Failure: {scan.failure_reason}</span>
@@ -507,6 +611,18 @@ export default function WebsiteInspectionPanel({
                   </div>
                 )}
 
+                {isScannerError ? (
+                  <div
+                    role="status"
+                    className="rounded-lg border border-orange-300 bg-orange-50 px-4 py-3 text-xs text-orange-950"
+                  >
+                    <p className="font-bold">{scannerMessage}</p>
+                    <p className="mt-1 text-[11px] text-orange-900">
+                      URL: <span className="font-mono">{scan.url}</span> · Recorded:{' '}
+                      <span className="font-mono">{formatUtcTimestamp(scan.accessed_at)}</span> · No HTML, text, or evidence hashes were written.
+                    </p>
+                  </div>
+                ) : (
                 <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                   {/* Metadata & Detected Elements */}
                   <div className="space-y-3 lg:col-span-7">
@@ -683,6 +799,7 @@ export default function WebsiteInspectionPanel({
                     )}
                   </div>
                 </div>
+                )}
               </article>
             )
           })}

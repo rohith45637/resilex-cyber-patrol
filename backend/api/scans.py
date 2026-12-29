@@ -10,13 +10,14 @@ from fastapi.responses import FileResponse
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from agents.web_inspect import SSRFBlockedError, inspect_url_and_save
+from agents.web_inspect import SCANNER_ERROR_STATUS, SSRFBlockedError, check_docker_status, inspect_url_and_save
 from app.config import settings
 from auth.dependencies import require_roles
 from db.session import get_db
 from models.auth import User
 from models.inspection import Evidence, Scan
 from schemas.scans import (
+    DockerPreflightResponse,
     EvidenceItemResponse,
     EvidenceVerifyResponse,
     ScanCreateRequest,
@@ -66,6 +67,13 @@ def _to_scan_response(scan: Scan) -> ScanResponse:
         )
         for ev in sorted(scan.evidence_items, key=lambda item: item.id)
     ]
+    elements = dict(scan.page_elements or {})
+    scanner_error_message = (
+        str(elements.get("scanner_message") or "")
+        if scan.failure_reason == SCANNER_ERROR_STATUS
+        else None
+    ) or None
+
     return ScanResponse(
         id=scan.id,
         domain_id=scan.domain_id,
@@ -79,9 +87,12 @@ def _to_scan_response(scan: Scan) -> ScanResponse:
         failure_reason=scan.failure_reason,
         page_title=scan.page_title,
         text_path=scan.text_path,
-        visible_text_preview=_read_visible_text_preview(scan.text_path),
-        page_elements=dict(scan.page_elements or {}),
+        visible_text_preview=None
+        if scan.failure_reason == SCANNER_ERROR_STATUS
+        else _read_visible_text_preview(scan.text_path),
+        page_elements=elements,
         is_demo_mock=bool(scan.is_demo_mock),
+        scanner_error_message=scanner_error_message,
         evidence_items=evidence_items,
     )
 
@@ -133,6 +144,14 @@ def create_scan(
     return _to_scan_response(scan)
 
 
+@router.get("/preflight", response_model=DockerPreflightResponse)
+def docker_preflight(
+    _current_user: User = Depends(require_roles("admin", "officer", "viewer")),
+) -> DockerPreflightResponse:
+    """Pre-check whether the Docker scanner daemon is running before an officer starts a scan."""
+    return DockerPreflightResponse(**check_docker_status())
+
+
 @router.get("", response_model=ScanListResponse)
 def list_scans(
     complaint_id: int | None = Query(default=None),
@@ -149,7 +168,18 @@ def list_scans(
         stmt = stmt.where(Scan.url == url.strip())
     rows = db.execute(stmt.limit(limit)).scalars().all()
     items = [_to_scan_response(row) for row in rows]
-    return ScanListResponse(total=len(items), items=items)
+    failure_counts: dict[str, int] = {}
+    for row in rows:
+        reason = (row.failure_reason or "").strip()
+        if not reason or reason == SCANNER_ERROR_STATUS:
+            continue
+        failure_counts[reason] = failure_counts.get(reason, 0) + 1
+    return ScanListResponse(
+        total=len(items),
+        website_failures_count=sum(failure_counts.values()),
+        failure_counts=failure_counts,
+        items=items,
+    )
 
 
 @router.get("/{scan_id}", response_model=ScanResponse)

@@ -6,11 +6,12 @@ from datetime import timezone
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from agents.correlation import normalize_domain
 from agents.risk import RECOMMENDATION_NOTICE, load_scoring_rules, score_scan_risk
+from agents.web_inspect import SCANNER_ERROR_STATUS
 from auth.dependencies import require_roles
 from db.session import get_db
 from models.assessment import Assessment, RedFlag
@@ -156,6 +157,11 @@ def score_or_rescore_scan(
     scan = db.get(Scan, scan_id)
     if scan is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Scan '{scan_id}' not found.")
+    if scan.failure_reason == SCANNER_ERROR_STATUS:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Scanner error scans are excluded from risk scoring. Start Docker Desktop and click Re-scan.",
+        )
 
     use_llm = (payload.use_llm if payload else "auto").strip().lower()
     if use_llm not in {"auto", "always", "never"}:
@@ -189,6 +195,11 @@ def get_scan_assessment(
     scan = db.get(Scan, scan_id)
     if scan is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=f"Scan '{scan_id}' not found.")
+    if scan.failure_reason == SCANNER_ERROR_STATUS:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Scanner error scans are excluded from risk scoring. Start Docker Desktop and click Re-scan.",
+        )
 
     existing = db.execute(
         select(Assessment).where(Assessment.scan_id == scan.id).order_by(Assessment.id.desc())
@@ -208,7 +219,12 @@ def get_latest_complaint_risk(
 ) -> dict[str, Any]:
     """Return the latest scan assessment for a complaint, or {assessment: null} if unscanned."""
     latest_scan = db.execute(
-        select(Scan).where(Scan.complaint_id == complaint_pk).order_by(Scan.id.desc())
+        select(Scan)
+        .where(
+            Scan.complaint_id == complaint_pk,
+            or_(Scan.failure_reason.is_(None), Scan.failure_reason != SCANNER_ERROR_STATUS),
+        )
+        .order_by(Scan.id.desc())
     ).scalars().first()
     if latest_scan is None:
         return {"assessment": None}

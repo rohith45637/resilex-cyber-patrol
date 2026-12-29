@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import socket
 import stat
+import subprocess
 from urllib.parse import urlparse
 
 from fastapi.testclient import TestClient
@@ -18,6 +19,7 @@ from sqlalchemy.orm import sessionmaker
 
 from agents.web_inspect import (
     FAILURE_CATEGORIES,
+    SCANNER_ERROR_STATUS,
     SSRFBlockedError,
     build_docker_run_command,
     inspect_url_and_save,
@@ -28,7 +30,8 @@ from app.config import PROJECT_ROOT, Settings, load_demo_hosts_config, settings
 from app.main import app
 from db.seed import seed_roles_and_users
 from db.session import build_engine, get_db, init_db
-from models.inspection import Evidence, Scan
+from models.assessment import Assessment, RedFlag
+from models.inspection import Evidence, PaymentFinding, Scan
 from models.intake import Complaint
 from models.monitoring import AuditLog
 from services.audit import ACTION_EVIDENCE_VERIFY, ACTION_EVIDENCE_VIEW, ACTION_SCAN_RUN, verify_chain
@@ -445,3 +448,192 @@ def test_real_docker_playwright_scan_against_local_mock_site(phase4_env, monkeyp
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_scanner_error_stopped_docker_and_missing_cli(
+    phase4_env,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Stopped Docker daemon or missing CLI produces Scanner error, no evidence files, and no risk scoring."""
+    client: TestClient = phase4_env["client"]
+    SessionLocal = phase4_env["session_factory"]
+    evidence_root: Path = phase4_env["evidence_dir"]
+    officer_tok = _login_token(client, *phase4_env["credentials"]["officer"])
+
+    monkeypatch.setattr(settings, "DEMO_MODE", True)
+
+    with SessionLocal() as db:
+        comp = Complaint(complaint_id="P4-ERR-001", raw_text="Visit https://fastprofit-india.example", suspect_fields={})
+        db.add(comp)
+        db.commit()
+        comp_pk = comp.id
+
+    def _stopped_docker_run(cmd, **kwargs):
+        if cmd[:2] == ["docker", "rm"]:
+            return subprocess.CompletedProcess(cmd, 1, stdout="", stderr="")
+        return subprocess.CompletedProcess(
+            cmd,
+            125,
+            stdout="",
+            stderr="docker: error during connect: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified.",
+        )
+
+    monkeypatch.setattr("agents.web_inspect.subprocess.run", _stopped_docker_run)
+
+    resp = client.post(
+        "/api/scans",
+        headers=_auth_headers(officer_tok),
+        json={"url": "https://fastprofit-india.example", "complaint_id": comp_pk},
+    )
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["failure_reason"] == SCANNER_ERROR_STATUS
+    assert body["failure_reason"] != "page unavailable"
+    assert "Docker is not running" in (body["scanner_error_message"] or "")
+    assert body["visible_text_preview"] is None
+    assert body["evidence_items"] == []
+    assert not (evidence_root / str(body["id"])).exists()
+
+    # Risk scoring and failure statistics must exclude Scanner error
+    score_resp = client.post(f"/api/scans/{body['id']}/score", headers=_auth_headers(officer_tok))
+    assert score_resp.status_code == 409
+    comp_risk = client.get(f"/api/complaints/{comp_pk}/risk", headers=_auth_headers(officer_tok))
+    assert comp_risk.status_code == 200
+    assert comp_risk.json()["assessment"] is None
+
+    scans_list = client.get(f"/api/scans?complaint_id={comp_pk}", headers=_auth_headers(officer_tok))
+    assert scans_list.status_code == 200
+    list_json = scans_list.json()
+    assert list_json["total"] == 1
+    assert list_json["website_failures_count"] == 0
+    assert list_json["failure_counts"] == {}
+
+    with SessionLocal() as db:
+        assert db.execute(select(Evidence)).scalars().all() == []
+        assert db.execute(select(Assessment)).scalars().all() == []
+        assert db.execute(select(RedFlag)).scalars().all() == []
+        assert db.execute(select(PaymentFinding)).scalars().all() == []
+
+    # Missing Docker CLI also records Scanner error rather than crashing or faking page unavailable
+    def _missing_docker_cli(cmd, **kwargs):
+        raise FileNotFoundError("docker not found")
+
+    monkeypatch.setattr("agents.web_inspect.subprocess.run", _missing_docker_cli)
+    resp_cli = client.post(
+        "/api/scans",
+        headers=_auth_headers(officer_tok),
+        json={"url": "https://fastprofit-india.example", "complaint_id": comp_pk},
+    )
+    assert resp_cli.status_code == 200
+    cli_body = resp_cli.json()
+    assert cli_body["failure_reason"] == SCANNER_ERROR_STATUS
+    assert "Docker CLI is not installed" in (cli_body["scanner_error_message"] or "")
+    assert cli_body["evidence_items"] == []
+
+
+def test_real_page_unavailable_distinct_from_scanner_error(
+    phase4_env,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """When Docker runs cleanly and the site returns HTTP 404, keep classifying it as 'page unavailable'."""
+    client: TestClient = phase4_env["client"]
+    SessionLocal = phase4_env["session_factory"]
+    officer_tok = _login_token(client, *phase4_env["credentials"]["officer"])
+
+    monkeypatch.setattr(settings, "DEMO_MODE", True)
+
+    with SessionLocal() as db:
+        comp = Complaint(complaint_id="P4-UNAVAIL-001", raw_text="Visit https://fastprofit-india.example", suspect_fields={})
+        db.add(comp)
+        db.commit()
+        comp_pk = comp.id
+
+    def _container_404_run(cmd, **kwargs):
+        if cmd[:2] == ["docker", "rm"]:
+            return subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+        payload = {
+            "final_url": "http://host.docker.internal:8001/mock-sites/fake_investment.html",
+            "scheme": "https",
+            "http_status": 404,
+            "redirects": [],
+            "page_title": "404 Not Found",
+            "visible_text": "HTTP 404 Page Not Found on server.",
+            "html": "<html><title>404 Not Found</title><body>Page Not Found</body></html>",
+            "page_elements": {
+                "registration_form": False,
+                "login_page": False,
+                "payment_page": False,
+                "contact_info": False,
+                "contact_samples": [],
+                "suspicious_claims": [],
+                "form_count": 0,
+            },
+            "failure_reason": "page unavailable",
+        }
+        return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(payload), stderr="")
+
+    monkeypatch.setattr("agents.web_inspect.subprocess.run", _container_404_run)
+
+    resp = client.post(
+        "/api/scans",
+        headers=_auth_headers(officer_tok),
+        json={"url": "https://fastprofit-india.example", "complaint_id": comp_pk},
+    )
+    assert resp.status_code == 200, resp.text
+    body = resp.json()
+    assert body["failure_reason"] == "page unavailable"
+    assert body["scanner_error_message"] is None
+    assert body["http_status"] == 404
+    assert len(body["evidence_items"]) >= 2
+
+    scans_list = client.get(f"/api/scans?complaint_id={comp_pk}", headers=_auth_headers(officer_tok))
+    list_json = scans_list.json()
+    assert list_json["website_failures_count"] == 1
+    assert list_json["failure_counts"] == {"page unavailable": 1}
+
+    comp_risk = client.get(f"/api/complaints/{comp_pk}/risk", headers=_auth_headers(officer_tok))
+    assert comp_risk.status_code == 200
+    assert comp_risk.json()["assessment"] is not None
+
+
+def test_docker_preflight_endpoint_states(
+    phase4_env,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Verify GET /api/scans/preflight reports running, stopped daemon, and missing CLI cleanly."""
+    client: TestClient = phase4_env["client"]
+    officer_tok = _login_token(client, *phase4_env["credentials"]["officer"])
+
+    monkeypatch.setattr(
+        "agents.web_inspect.subprocess.run",
+        lambda cmd, **kw: subprocess.CompletedProcess(cmd, 0, stdout="27.3.1\n", stderr=""),
+    )
+    ok = client.get("/api/scans/preflight", headers=_auth_headers(officer_tok))
+    assert ok.status_code == 200
+    assert ok.json()["ready"] is True
+    assert ok.json()["status"] == "running"
+    assert ok.json()["server_version"] == "27.3.1"
+
+    monkeypatch.setattr(
+        "agents.web_inspect.subprocess.run",
+        lambda cmd, **kw: subprocess.CompletedProcess(
+            cmd,
+            1,
+            stdout="",
+            stderr="Cannot connect to the Docker daemon at npipe:////./pipe/dockerDesktopLinuxEngine.",
+        ),
+    )
+    stopped = client.get("/api/scans/preflight", headers=_auth_headers(officer_tok))
+    assert stopped.status_code == 200
+    assert stopped.json()["ready"] is False
+    assert stopped.json()["status"] == "not_running"
+    assert "Docker is not running" in stopped.json()["message"]
+
+    def _no_cli(cmd, **kw):
+        raise FileNotFoundError("docker not found")
+
+    monkeypatch.setattr("agents.web_inspect.subprocess.run", _no_cli)
+    missing = client.get("/api/scans/preflight", headers=_auth_headers(officer_tok))
+    assert missing.status_code == 200
+    assert missing.json()["ready"] is False
+    assert missing.json()["status"] == "not_installed"

@@ -37,6 +37,11 @@ FAILURE_CATEGORIES: tuple[str, ...] = (
     "DNS resolution failure",
 )
 
+SCANNER_ERROR_STATUS = "Scanner error"
+_DOCKER_NOT_RUNNING_MSG = (
+    "Scan could not run: Docker is not running. Start Docker Desktop and click Re-scan."
+)
+
 _CGNAT_NETWORK = ipaddress.ip_network("100.64.0.0/10")
 _LOCAL_HOSTNAMES = {
     "localhost",
@@ -297,6 +302,130 @@ def build_docker_run_command(
     ]
 
 
+def _default_page_elements() -> dict[str, Any]:
+    return {
+        "registration_form": False,
+        "login_page": False,
+        "payment_page": False,
+        "contact_info": False,
+        "contact_samples": [],
+        "suspicious_claims": [],
+        "form_count": 0,
+    }
+
+
+def _build_scanner_error_outcome(
+    target: InspectionTarget,
+    message: str,
+    detail: str = "",
+) -> dict[str, Any]:
+    """Return a clean Scanner error outcome without stderr HTML/text or evidence files."""
+    elements = {
+        **_default_page_elements(),
+        "scanner_error": True,
+        "scanner_message": message,
+    }
+    if detail:
+        elements["scanner_detail"] = detail[:300]
+    return {
+        "final_url": target.original_url,
+        "scheme": target.scheme,
+        "http_status": None,
+        "redirects": [],
+        "page_title": None,
+        "visible_text": "",
+        "html": "",
+        "page_elements": elements,
+        "failure_reason": SCANNER_ERROR_STATUS,
+        "screenshot_bytes": None,
+        "scanner_error": True,
+        "scanner_message": message,
+    }
+
+
+def _classify_docker_failure_message(stderr_msg: str, returncode: int | None = None) -> str:
+    low = (stderr_msg or "").lower()
+    daemon_markers = (
+        "cannot connect to the docker daemon",
+        "is the docker daemon running",
+        "dockerdesktoplinuxengine",
+        "open //./pipe/docker_engine",
+        "error during connect",
+        "failed to connect to the docker api",
+        "the system cannot find the file specified",
+        "connection refused",
+    )
+    if any(marker in low for marker in daemon_markers):
+        return _DOCKER_NOT_RUNNING_MSG
+    if "unable to find image" in low or "no such image" in low or "pull access denied" in low:
+        return (
+            "Scan could not run: Scanner Docker image is not built locally. "
+            "Build the sandbox image and click Re-scan."
+        )
+    if returncode and returncode != 0:
+        return (
+            "Scan could not run: Docker container failed to start or exited unexpectedly. "
+            "Check Docker Desktop and click Re-scan."
+        )
+    return "Scan could not run: Scanner returned no output. Check Docker Desktop and click Re-scan."
+
+
+def check_docker_status(timeout_sec: int = 5) -> dict[str, Any]:
+    """Pre-check whether the Docker daemon is installed and reachable before starting a scan."""
+    try:
+        proc = subprocess.run(
+            ["docker", "info", "--format", "{{.ServerVersion}}"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            timeout=timeout_sec,
+            check=False,
+        )
+    except FileNotFoundError:
+        return {
+            "ready": False,
+            "status": "not_installed",
+            "server_version": None,
+            "message": "Scan could not run: Docker CLI is not installed or on PATH. Install and start Docker Desktop before scanning.",
+        }
+    except subprocess.TimeoutExpired:
+        return {
+            "ready": False,
+            "status": "timeout",
+            "server_version": None,
+            "message": "Scan could not run: Docker daemon is not responding. Start or restart Docker Desktop and try again.",
+        }
+    except OSError as exc:
+        return {
+            "ready": False,
+            "status": "error",
+            "server_version": None,
+            "message": f"Scan could not run: Docker check failed ({exc}). Start Docker Desktop and try again.",
+        }
+
+    if proc.returncode != 0:
+        stderr_msg = (proc.stderr or "").strip()
+        msg = _classify_docker_failure_message(stderr_msg, proc.returncode)
+        # If docker info exits non-zero cleanly (even with empty stderr), treat as Docker not running
+        if not stderr_msg or "failed to start" in msg:
+            msg = _DOCKER_NOT_RUNNING_MSG
+        return {
+            "ready": False,
+            "status": "not_running",
+            "server_version": None,
+            "message": msg,
+        }
+
+    version = (proc.stdout or "").strip() or None
+    return {
+        "ready": True,
+        "status": "running",
+        "server_version": version,
+        "message": "Docker scanner is running and ready.",
+    }
+
+
 def _cleanup_container(container_name: str) -> None:
     try:
         subprocess.run(
@@ -365,8 +494,18 @@ def run_container_inspection(
                 "failure_reason": "timeout",
                 "screenshot_bytes": None,
             }
-        except FileNotFoundError as exc:
-            raise RuntimeError("Docker CLI is not available on PATH.") from exc
+        except FileNotFoundError:
+            return _build_scanner_error_outcome(
+                target,
+                "Scan could not run: Docker CLI is not installed or on PATH. "
+                "Install and start Docker Desktop and click Re-scan.",
+            )
+        except OSError as exc:
+            return _build_scanner_error_outcome(
+                target,
+                _DOCKER_NOT_RUNNING_MSG,
+                str(exc),
+            )
 
         stdout_lines = [line.strip() for line in (proc.stdout or "").splitlines() if line.strip()]
         payload: dict[str, Any] = {}
@@ -378,27 +517,8 @@ def run_container_inspection(
 
         if not payload:
             stderr_msg = (proc.stderr or "").strip()
-            failure = "page unavailable" if proc.returncode != 0 else "page unavailable"
-            return {
-                "final_url": target.original_url,
-                "scheme": target.scheme,
-                "http_status": None,
-                "redirects": [],
-                "page_title": None,
-                "visible_text": stderr_msg[:500] if stderr_msg else "",
-                "html": "",
-                "page_elements": {
-                    "registration_form": False,
-                    "login_page": False,
-                    "payment_page": False,
-                    "contact_info": False,
-                    "contact_samples": [],
-                    "suspicious_claims": [],
-                    "form_count": 0,
-                },
-                "failure_reason": failure,
-                "screenshot_bytes": None,
-            }
+            msg = _classify_docker_failure_message(stderr_msg, proc.returncode)
+            return _build_scanner_error_outcome(target, msg, stderr_msg)
 
         screenshot_file = staging_dir / "screenshot.png"
         screenshot_bytes = screenshot_file.read_bytes() if screenshot_file.is_file() else None
@@ -489,7 +609,26 @@ def inspect_url_and_save(
         return scan
 
     runner = container_runner or run_container_inspection
-    outcome = runner(target)
+    try:
+        outcome = runner(target)
+    except Exception as exc:
+        outcome = _build_scanner_error_outcome(
+            target,
+            "Scan could not run: An internal scanner error occurred. Check Docker Desktop and click Re-scan.",
+            str(exc),
+        )
+
+    is_scanner_error = bool(
+        outcome.get("scanner_error") or outcome.get("failure_reason") == SCANNER_ERROR_STATUS
+    )
+    failure_reason = SCANNER_ERROR_STATUS if is_scanner_error else outcome.get("failure_reason")
+    page_elements = dict(outcome.get("page_elements") or {})
+    if is_scanner_error:
+        page_elements["scanner_error"] = True
+        page_elements.setdefault(
+            "scanner_message",
+            str(outcome.get("scanner_message") or _DOCKER_NOT_RUNNING_MSG),
+        )
 
     scan = Scan(
         domain_id=domain_row.id if domain_row else None,
@@ -497,17 +636,23 @@ def inspect_url_and_save(
         url=target.original_url,
         final_url=str(outcome.get("final_url") or target.original_url),
         scheme=str(outcome.get("scheme") or target.scheme),
-        http_status=outcome.get("http_status"),
-        redirects=list(outcome.get("redirects") or []),
+        http_status=None if is_scanner_error else outcome.get("http_status"),
+        redirects=[] if is_scanner_error else list(outcome.get("redirects") or []),
         accessed_at=_utc_now(),
-        failure_reason=outcome.get("failure_reason"),
-        page_title=outcome.get("page_title"),
+        failure_reason=failure_reason,
+        page_title=None if is_scanner_error else outcome.get("page_title"),
         text_path=None,
-        page_elements=dict(outcome.get("page_elements") or {}),
+        page_elements=page_elements,
         is_demo_mock=target.is_demo_mock,
     )
     db.add(scan)
     db.flush()
+
+    if is_scanner_error:
+        # Scanner errors must never write page.html/visible_text.txt/manifest.json or trigger risk scoring.
+        db.commit()
+        db.refresh(scan)
+        return scan
 
     save_scan_evidence(
         db,

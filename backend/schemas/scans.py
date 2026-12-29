@@ -45,6 +45,7 @@ class ScanResponse(BaseModel):
     visible_text_preview: str | None = None
     page_elements: dict[str, Any] = Field(default_factory=dict)
     is_demo_mock: bool = False
+    scanner_error_message: str | None = None
     evidence_items: list[EvidenceItemResponse] = Field(default_factory=list)
 
 
@@ -52,7 +53,18 @@ class ScanListResponse(BaseModel):
     """List of scans for a complaint, domain, or global Websites view."""
 
     total: int
+    website_failures_count: int = 0
+    failure_counts: dict[str, int] = Field(default_factory=dict)
     items: list[ScanResponse]
+
+
+class DockerPreflightResponse(BaseModel):
+    """Pre-check result indicating whether the Docker scanner daemon is ready."""
+
+    ready: bool
+    status: str
+    server_version: str | None = None
+    message: str
 
 
 class EvidenceFileVerifyStatus(BaseModel):

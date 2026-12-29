@@ -205,6 +205,9 @@ def score_scan_risk(
     persist: bool = True,
 ) -> dict[str, Any]:
     """Evaluate all Domain, Content, Payment, and Intelligence red flags and compute configurable Risk %."""
+    if scan is not None and scan.failure_reason == "Scanner error":
+        raise ValueError("Scanner error scans are excluded from risk scoring.")
+
     rules_cfg = load_scoring_rules(config_dir)
     flags_map = rules_cfg["flags"]
     levels = rules_cfg["levels"]
