@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, Field
 
 
 class LoginRequest(BaseModel):
@@ -57,14 +57,29 @@ class StatusMessageResponse(BaseModel):
 
 
 class DashboardSummaryResponse(BaseModel):
-    """Phase 1 dashboard summary counts."""
+    """Dashboard summary counts computed exclusively from stored database records."""
 
     complaints_count: int
     domains_count: int
+    websites_scanned_count: int = 0
     scans_count: int
     assessments_count: int
     pending_reviews_count: int
     audit_entries_count: int
+    critical_high_count: int = 0
+    risk_level_counts: dict[str, int] = Field(
+        default_factory=lambda: {"Critical": 0, "High": 0, "Medium": 0, "Low": 0}
+    )
+    website_type_counts: dict[str, int] = Field(default_factory=dict)
+    review_status_counts: dict[str, int] = Field(
+        default_factory=lambda: {
+            "Pending": 0,
+            "Confirmed": 0,
+            "Rejected": 0,
+            "Needs further examination": 0,
+            "Benign": 0,
+        }
+    )
     ai_agreement_agreed: int = 0
     ai_agreement_total: int = 0
     user_role: str

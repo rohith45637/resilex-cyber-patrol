@@ -18,6 +18,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import { apiRequest } from '../api/client'
+import { t, translateRiskLevel, translateStatus } from '../i18n/translations'
 import { downloadAuthenticatedFile } from '../utils/download'
 
 const RISK_BADGE = {
@@ -52,6 +53,7 @@ function formatInr(amount) {
 export default function WebsitesPage({
   token,
   user,
+  lang = 'en',
   onSessionExpired,
   onOpenCase,
 }) {
@@ -392,7 +394,7 @@ export default function WebsitesPage({
                         >
                           <RiskIcon className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>
-                            {row.risk_level} {Math.round(row.risk_percent)}%
+                            {translateRiskLevel(lang, row.risk_level)} {Math.round(row.risk_percent)}%
                           </span>
                         </span>
                       </td>
@@ -414,7 +416,7 @@ export default function WebsitesPage({
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap">
                         <span className="rounded border border-slate-300 bg-slate-50 px-2 py-0.5 font-semibold text-slate-900">
-                          {row.correlation_status}
+                          {translateStatus(lang, row.correlation_status)}
                         </span>
                       </td>
                       <td className="px-4 py-3 whitespace-nowrap font-mono text-slate-800">
@@ -434,7 +436,7 @@ export default function WebsitesPage({
                           className={`inline-flex items-center gap-1 rounded border px-2 py-0.5 font-bold whitespace-nowrap ${revMeta.cls}`}
                         >
                           <RevIcon className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>{row.review_status}</span>
+                          <span>{translateStatus(lang, row.review_status)}</span>
                         </span>
                         {row.prior_review_note && (
                           <p className="mt-1 max-w-[220px] rounded border border-indigo-200 bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-900">

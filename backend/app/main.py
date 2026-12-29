@@ -22,6 +22,7 @@ from api.notices import router as notices_router
 from api.reviews import router as reviews_router
 from api.risk import router as risk_router
 from api.scans import router as scans_router
+from api.settings import router as settings_router
 from app.config import settings
 from db.session import init_db
 
@@ -64,6 +65,7 @@ def create_app() -> FastAPI:
     application.include_router(risk_router)
     application.include_router(reviews_router)
     application.include_router(notices_router)
+    application.include_router(settings_router)
 
     @application.get("/mock-sites/{site_slug}/{file_path:path}", include_in_schema=False)
     def serve_demo_mock_site(site_slug: str, file_path: str = "index.html") -> FileResponse:

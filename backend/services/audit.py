@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 import hashlib
 import json
 import re
+import threading
 from typing import Any
 
 from sqlalchemy import select
@@ -14,6 +15,7 @@ from sqlalchemy.orm import Session
 from models.monitoring import AuditLog
 
 GENESIS_HASH = "0" * 64
+_AUDIT_WRITE_LOCK = threading.RLock()
 
 ACTION_LOGIN_SUCCESS = "LOGIN_SUCCESS"
 ACTION_LOGIN_FAILED = "LOGIN_FAILED"
@@ -157,36 +159,37 @@ def record_audit(
     )
     serialized_details = _serialize_details(details)
 
-    latest = db.execute(
-        select(AuditLog).order_by(AuditLog.id.desc()).limit(1)
-    ).scalar_one_or_none()
-    previous_hash = latest.entry_hash if latest is not None else GENESIS_HASH
+    with _AUDIT_WRITE_LOCK:
+        latest = db.execute(
+            select(AuditLog).order_by(AuditLog.id.desc()).limit(1)
+        ).scalar_one_or_none()
+        previous_hash = latest.entry_hash if latest is not None else GENESIS_HASH
 
-    entry_hash = compute_entry_hash(
-        time_iso=normalize_utc_iso(entry_time),
-        user=user,
-        action=action,
-        obj=obj,
-        details=serialized_details,
-        previous_hash=previous_hash,
-    )
+        entry_hash = compute_entry_hash(
+            time_iso=normalize_utc_iso(entry_time),
+            user=user,
+            action=action,
+            obj=obj,
+            details=serialized_details,
+            previous_hash=previous_hash,
+        )
 
-    entry = AuditLog(
-        time=entry_time,
-        user=user,
-        action=action,
-        object=obj,
-        details=serialized_details,
-        previous_hash=previous_hash,
-        entry_hash=entry_hash,
-    )
-    db.add(entry)
-    if commit:
-        db.commit()
-        db.refresh(entry)
-    else:
-        db.flush()
-    return entry
+        entry = AuditLog(
+            time=entry_time,
+            user=user,
+            action=action,
+            object=obj,
+            details=serialized_details,
+            previous_hash=previous_hash,
+            entry_hash=entry_hash,
+        )
+        db.add(entry)
+        if commit:
+            db.commit()
+            db.refresh(entry)
+        else:
+            db.flush()
+        return entry
 
 
 def verify_chain(db: Session) -> dict[str, Any]:

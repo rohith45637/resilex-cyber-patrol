@@ -15,6 +15,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import { apiRequest } from '../api/client'
+import { t, translateStatus } from '../i18n/translations'
 import { downloadAuthenticatedFile } from '../utils/download'
 
 function formatUtc(iso) {
@@ -36,6 +37,7 @@ export default function ReviewPanel({
   flagDecisions,
   token,
   user,
+  lang = 'en',
   onSessionExpired,
   onAssessmentUpdated,
 }) {
@@ -488,7 +490,7 @@ export default function ReviewPanel({
                 ) : (
                   <Lock className="h-3.5 w-3.5" />
                 )}
-                <span>{generatingNotice ? 'Generating...' : 'Generate notice'}</span>
+                <span>{generatingNotice ? 'Generating...' : t(lang, 'generateNotice')}</span>
               </button>
 
               {noticeEnabled && canReview && (

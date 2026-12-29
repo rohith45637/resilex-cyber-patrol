@@ -13,6 +13,7 @@ import {
   FileWarning,
   Globe,
   Inbox,
+  Languages,
   LayoutDashboard,
   Lock,
   LogOut,
@@ -30,9 +31,18 @@ import { apiRequest } from '../api/client'
 import AuditLogView from '../components/AuditLogView'
 import HealthBadge from '../components/HealthBadge'
 import IndicatorsView from '../components/IndicatorsView'
+import InfoTooltip, { RISK_TOOLTIPS } from '../components/InfoTooltip'
 import LegalFooter from '../components/LegalFooter'
+import {
+  SUPPORTED_LANGUAGES,
+  t,
+  translateRiskLevel,
+  translateStatus,
+} from '../i18n/translations'
+import HealthCheckPage from './HealthCheckPage'
 import IntelPage from './IntelPage'
 import NoticesPage from './NoticesPage'
+import SettingsPage from './SettingsPage'
 import UploadPage from './UploadPage'
 import WebsitesPage from './WebsitesPage'
 
@@ -100,12 +110,31 @@ export default function DashboardPage({
   health,
 }) {
   const [activeNav, setActiveNav] = useState('dashboard')
+  const [lang, setLang] = useState(() => {
+    try {
+      return localStorage.getItem('resilex_lang') || 'en'
+    } catch {
+      return 'en'
+    }
+  })
   const [indicatorBatchFilter, setIndicatorBatchFilter] = useState('')
   const [caseComplaintPk, setCaseComplaintPk] = useState(null)
   const [caseScanId, setCaseScanId] = useState(null)
   const [summary, setSummary] = useState(null)
   const [summaryLoading, setSummaryLoading] = useState(true)
   const [summaryError, setSummaryError] = useState('')
+  const [loadingSample, setLoadingSample] = useState(false)
+  const [sampleMsg, setSampleMsg] = useState('')
+  const [sampleError, setSampleError] = useState('')
+
+  const handleLanguageChange = useCallback((nextLang) => {
+    setLang(nextLang)
+    try {
+      localStorage.setItem('resilex_lang', nextLang)
+    } catch {
+      // Non-fatal
+    }
+  }, [])
 
   const roleKey = (user?.role || 'viewer').toLowerCase()
   const roleMeta = ROLE_CONFIG[roleKey] || ROLE_CONFIG.viewer
@@ -141,11 +170,11 @@ export default function DashboardPage({
   )
 
   useEffect(() => {
-    if (activeNav !== 'dashboard' && summary !== null) return
+    if (activeNav !== 'dashboard') return
     const controller = new AbortController()
     loadSummary(controller.signal)
     return () => controller.abort()
-  }, [activeNav, loadSummary, summary])
+  }, [activeNav, loadSummary])
 
   const complaintsCount = summary?.complaints_count ?? 0
   const hasComplaints = complaintsCount > 0
@@ -164,10 +193,35 @@ export default function DashboardPage({
     setActiveNav('indicators')
   }, [])
 
+  const handleLoadSampleData = async () => {
+    if (!isAdmin || loadingSample) return
+    setLoadingSample(true)
+    setSampleMsg('')
+    setSampleError('')
+    try {
+      const res = await apiRequest('/api/demo/load-sample', {
+        method: 'POST',
+        token,
+        onUnauthorized: onSessionExpired,
+      })
+      setSampleMsg(res?.message || 'Sample data loaded.')
+      await loadSummary()
+    } catch (err) {
+      if (err?.status === 401) return
+      setSampleError(err?.data?.detail || err?.message || 'Failed to load sample data.')
+    } finally {
+      setLoadingSample(false)
+    }
+  }
+
+  const criticalHighCount =
+    summary?.critical_high_count ??
+    ((summary?.risk_level_counts?.Critical ?? 0) + (summary?.risk_level_counts?.High ?? 0))
+
   const statCards = [
     {
       id: 'complaints',
-      label: "Today's Complaints",
+      label: t(lang, 'complaintsCard'),
       value: complaintsCount,
       icon: FileWarning,
       helper:
@@ -177,7 +231,7 @@ export default function DashboardPage({
     },
     {
       id: 'websites',
-      label: 'Websites Found',
+      label: t(lang, 'websitesCard'),
       value: summary?.domains_count ?? 0,
       icon: Globe,
       helper:
@@ -185,22 +239,24 @@ export default function DashboardPage({
           ? hasComplaints
             ? 'No domains extracted from complaints yet'
             : 'No URLs extracted or scanned yet'
-          : `${summary?.scans_count ?? 0} scans recorded · Correlated with local intel`,
+          : `${summary?.websites_scanned_count ?? 0} scanned websites (${summary?.scans_count ?? 0} total scans) · Correlated with intel`,
     },
     {
       id: 'risks',
-      label: 'Critical/High Risks',
-      value: summary?.assessments_count ?? 0,
+      label: t(lang, 'criticalHighCard'),
+      value: criticalHighCount,
+      tooltip: RISK_TOOLTIPS.riskPercent,
       icon: AlertOctagon,
       helper:
         (summary?.assessments_count ?? 0) === 0
           ? 'No risk assessments generated yet'
-          : 'Assessments generated',
+          : `Across ${summary?.websites_scanned_count ?? 0} scanned websites (${summary?.assessments_count ?? 0} historical assessments)`,
     },
     {
       id: 'reviews',
-      label: 'Pending Reviews',
+      label: t(lang, 'pendingReviewsCard'),
       value: summary?.pending_reviews_count ?? 0,
+      tooltip: RISK_TOOLTIPS.humanVerification,
       icon: ClipboardCheck,
       helper: `AI agrees with officer: ${summary?.ai_agreement_agreed ?? 0} of ${summary?.ai_agreement_total ?? 0}`,
     },
@@ -225,12 +281,36 @@ export default function DashboardPage({
             <div>
               <h1 className="text-xl font-bold text-slate-950">RESILEX</h1>
               <p className="text-sm font-medium text-slate-700">
-                Cyber Patrolling Console &middot; Phase 8 Notices &amp; Consolidated Exports
+                {t(lang, 'appSubtitle')}
               </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            {/* English / Tamil toggle */}
+            <div
+              role="group"
+              aria-label="Language switch"
+              className="inline-flex items-center rounded-lg border border-slate-300 bg-slate-50 p-0.5"
+            >
+              <Languages className="ml-2 mr-1 h-4 w-4 text-slate-600" aria-hidden="true" />
+              {SUPPORTED_LANGUAGES.map((opt) => (
+                <button
+                  key={opt.code}
+                  type="button"
+                  onClick={() => handleLanguageChange(opt.code)}
+                  aria-pressed={lang === opt.code}
+                  className={`rounded-md px-2.5 py-1 text-xs font-bold transition ${
+                    lang === opt.code
+                      ? 'bg-indigo-800 text-white shadow-sm'
+                      : 'text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
             <HealthBadge
               status={health.status}
               details={health.details}
@@ -239,7 +319,7 @@ export default function DashboardPage({
 
             <div className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-3.5 py-2 text-base font-medium text-slate-900">
               <span>
-                Signed in as <span className="font-bold">{user.username}</span>
+                {t(lang, 'signedInAs')} <span className="font-bold">{user.username}</span>
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-xs font-bold tracking-wide ${roleMeta.badgeClass}`}
@@ -256,7 +336,7 @@ export default function DashboardPage({
               className="inline-flex items-center gap-2 rounded-lg border border-slate-400 bg-white px-4 py-2 text-base font-semibold text-slate-900 transition hover:bg-slate-200"
             >
               <LogOut className="h-5 w-5" aria-hidden="true" />
-              <span>Sign Out</span>
+              <span>{t(lang, 'signOut')}</span>
             </button>
           </div>
         </div>
@@ -299,10 +379,10 @@ export default function DashboardPage({
                   </span>
                   <div className="min-w-0 text-left">
                     <p className="text-base font-bold leading-tight">
-                      {step.label}
+                      {t(lang, `step.${step.id}.label`, step.label)}
                     </p>
                     <p className="truncate text-sm text-slate-700">
-                      {step.description}
+                      {t(lang, `step.${step.id}.desc`, step.description)}
                     </p>
                   </div>
                 </>
@@ -370,7 +450,7 @@ export default function DashboardPage({
                   >
                     <span className="flex items-center gap-3">
                       <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                      <span>{item.label}</span>
+                      <span>{t(lang, `nav.${item.id}`, item.label)}</span>
                     </span>
                     {item.adminOnly && (
                       <span
@@ -417,27 +497,67 @@ export default function DashboardPage({
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-bold text-slate-950">
-                    Dashboard
+                    {t(lang, 'dashboardTitle')}
                   </h2>
                   <p className="mt-1 text-base text-slate-700">
-                    Overview of daily cyber patrolling complaints, discovered
-                    websites, and pending officer reviews.
+                    {t(lang, 'dashboardSubtitle')}
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => loadSummary()}
-                  disabled={summaryLoading}
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-400 bg-white px-4 py-2 text-base font-semibold text-slate-900 transition hover:bg-slate-100 disabled:opacity-60"
-                >
-                  <RefreshCw
-                    className={`h-4 w-4 ${summaryLoading ? 'animate-spin' : ''}`}
-                    aria-hidden="true"
-                  />
-                  <span>Refresh Summary</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {isAdmin && (
+                    <button
+                      type="button"
+                      onClick={handleLoadSampleData}
+                      disabled={loadingSample}
+                      className="inline-flex items-center gap-2 rounded-lg bg-indigo-800 px-4 py-2 text-sm font-bold text-white transition hover:bg-indigo-900 disabled:opacity-60"
+                    >
+                      <Database
+                        className={`h-4 w-4 ${loadingSample ? 'animate-pulse' : ''}`}
+                        aria-hidden="true"
+                      />
+                      <span>
+                        {loadingSample
+                          ? t(lang, 'loadingSampleData')
+                          : t(lang, 'loadSampleData')}
+                      </span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => loadSummary()}
+                    disabled={summaryLoading}
+                    className="inline-flex items-center gap-2 rounded-lg border border-slate-400 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-100 disabled:opacity-60"
+                  >
+                    <RefreshCw
+                      className={`h-4 w-4 ${summaryLoading ? 'animate-spin' : ''}`}
+                      aria-hidden="true"
+                    />
+                    <span>{t(lang, 'refreshSummary')}</span>
+                  </button>
+                </div>
               </div>
+
+              {sampleError && (
+                <div
+                  className="flex items-start gap-3 rounded-xl border border-rose-300 bg-rose-50 p-4 text-sm font-semibold text-rose-900"
+                  role="alert"
+                >
+                  <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
+                  <p>{sampleError}</p>
+                </div>
+              )}
+
+              {sampleMsg && (
+                <div
+                  className="flex items-start gap-3 rounded-xl border border-emerald-300 bg-emerald-50 p-4 text-sm font-semibold text-emerald-950"
+                  role="status"
+                >
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" aria-hidden="true" />
+                  <p>{sampleMsg}</p>
+                </div>
+              )}
 
               {summaryError && (
                 <div
@@ -465,8 +585,11 @@ export default function DashboardPage({
                       className="rounded-xl border border-slate-300 bg-white p-6 shadow-sm"
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <p className="text-base font-semibold text-slate-800">
-                          {card.label}
+                        <p className="flex items-center gap-1.5 text-base font-semibold text-slate-800">
+                          <span>{card.label}</span>
+                          {card.tooltip && (
+                            <InfoTooltip text={card.tooltip} label={card.label} />
+                          )}
                         </p>
                         <Icon
                           className="h-6 w-6 shrink-0 text-indigo-800"
@@ -482,6 +605,115 @@ export default function DashboardPage({
                     </div>
                   )
                 })}
+              </section>
+
+              {/* Phase 10 Real-Data Analytics Breakdowns */}
+              <section
+                aria-label="Risk, type, and review breakdowns"
+                className="grid grid-cols-1 gap-5 lg:grid-cols-3"
+              >
+                {/* Risk Level Breakdown */}
+                <div className="rounded-xl border border-slate-300 bg-white p-5 shadow-sm">
+                  <div className="flex items-center justify-between">
+                    <h3 className="flex items-center gap-1.5 text-base font-bold text-slate-950">
+                      <span>{t(lang, 'riskDistributionTitle')}</span>
+                      <InfoTooltip text={RISK_TOOLTIPS.riskPercent} label="Risk distribution" />
+                    </h3>
+                  </div>
+                  <div className="mt-4 space-y-3">
+                    {['Critical', 'High', 'Medium', 'Low'].map((lvl) => {
+                      const count = summary?.risk_level_counts?.[lvl] ?? 0
+                      const total = Object.values(summary?.risk_level_counts || {}).reduce(
+                        (a, b) => a + b,
+                        0,
+                      )
+                      const pct = total > 0 ? Math.round((count / total) * 100) : 0
+                      const barClass =
+                        lvl === 'Critical'
+                          ? 'bg-rose-600'
+                          : lvl === 'High'
+                            ? 'bg-orange-500'
+                            : lvl === 'Medium'
+                              ? 'bg-amber-400'
+                              : 'bg-emerald-600'
+                      return (
+                        <div key={lvl}>
+                          <div className="flex justify-between text-xs font-bold text-slate-800">
+                            <span>{translateRiskLevel(lang, lvl)}</span>
+                            <span className="font-mono">{count}</span>
+                          </div>
+                          <div className="mt-1 h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                            <div
+                              className={`h-full rounded-full ${barClass}`}
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
+
+                {/* Review Status & AI Agreement Breakdown */}
+                <div className="rounded-xl border border-slate-300 bg-white p-5 shadow-sm">
+                  <h3 className="flex items-center gap-1.5 text-base font-bold text-slate-950">
+                    <span>{t(lang, 'reviewStatusTitle')}</span>
+                    <InfoTooltip text={RISK_TOOLTIPS.humanVerification} label="Officer verification" />
+                  </h3>
+                  <dl className="mt-4 space-y-2 text-xs">
+                    {[
+                      'Pending',
+                      'Confirmed',
+                      'Rejected',
+                      'Needs further examination',
+                      'Benign',
+                    ].map((st) => (
+                      <div
+                        key={st}
+                        className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"
+                      >
+                        <dt className="font-semibold text-slate-800">
+                          {translateStatus(lang, st)}
+                        </dt>
+                        <dd className="font-mono font-bold text-slate-950">
+                          {summary?.review_status_counts?.[st] ?? 0}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="mt-3 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-950">
+                    {t(lang, 'aiAgreementTitle')}:{' '}
+                    <strong className="font-mono">
+                      {summary?.ai_agreement_agreed ?? 0} / {summary?.ai_agreement_total ?? 0}
+                    </strong>
+                  </div>
+                </div>
+
+                {/* Website Types Breakdown */}
+                <div className="rounded-xl border border-slate-300 bg-white p-5 shadow-sm">
+                  <h3 className="text-base font-bold text-slate-950">
+                    {t(lang, 'websiteTypesTitle')}
+                  </h3>
+                  {Object.keys(summary?.website_type_counts || {}).length === 0 ? (
+                    <p className="mt-4 text-sm text-slate-600">
+                      {t(lang, 'noDataRecorded')}
+                    </p>
+                  ) : (
+                    <ul className="mt-4 space-y-2 text-xs">
+                      {Object.entries(summary.website_type_counts).map(([wtype, cnt]) => (
+                        <li
+                          key={wtype}
+                          className="flex items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2"
+                        >
+                          <span className="truncate font-semibold text-slate-800">
+                            {wtype}
+                          </span>
+                          <span className="font-mono font-bold text-slate-950">{cnt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </section>
 
               {/* Phase 2 workspace & ingestion status */}
@@ -537,7 +769,7 @@ export default function DashboardPage({
                         className="inline-flex items-center gap-2 rounded-lg bg-indigo-800 px-5 py-2.5 text-base font-semibold text-white transition hover:bg-indigo-900"
                       >
                         <FileSearch className="h-5 w-5" aria-hidden="true" />
-                        <span>Review Indicators</span>
+                        <span>{t(lang, 'reviewIndicators')}</span>
                       </button>
                       {canUpload && (
                         <button
@@ -546,7 +778,7 @@ export default function DashboardPage({
                           className="inline-flex items-center gap-2 rounded-lg border border-slate-400 bg-white px-5 py-2.5 text-base font-semibold text-slate-900 transition hover:bg-slate-100"
                         >
                           <Upload className="h-5 w-5" aria-hidden="true" />
-                          <span>Upload Another File</span>
+                          <span>{t(lang, 'uploadAnotherFile')}</span>
                         </button>
                       )}
                     </>
@@ -559,7 +791,7 @@ export default function DashboardPage({
                           className="inline-flex items-center gap-2 rounded-lg bg-indigo-800 px-5 py-2.5 text-base font-semibold text-white transition hover:bg-indigo-900"
                         >
                           <Upload className="h-5 w-5" aria-hidden="true" />
-                          <span>Upload Complaint File</span>
+                          <span>{t(lang, 'uploadComplaintFile')}</span>
                         </button>
                       ) : (
                         <button
@@ -568,7 +800,7 @@ export default function DashboardPage({
                           className="inline-flex items-center gap-2 rounded-lg bg-indigo-800 px-5 py-2.5 text-base font-semibold text-white transition hover:bg-indigo-900"
                         >
                           <FileSearch className="h-5 w-5" aria-hidden="true" />
-                          <span>View Indicators</span>
+                          <span>{t(lang, 'viewIndicators')}</span>
                         </button>
                       )}
                       <button
@@ -577,7 +809,7 @@ export default function DashboardPage({
                         className="inline-flex items-center gap-2 rounded-lg border border-slate-400 bg-white px-5 py-2.5 text-base font-semibold text-slate-900 transition hover:bg-slate-100"
                       >
                         <ScrollText className="h-5 w-5" aria-hidden="true" />
-                        <span>Open Audit Log</span>
+                        <span>{t(lang, 'openAuditLog')}</span>
                       </button>
                     </>
                   )}
@@ -600,6 +832,7 @@ export default function DashboardPage({
             <IndicatorsView
               token={token}
               user={user}
+              lang={lang}
               onSessionExpired={onSessionExpired}
               initialBatch={indicatorBatchFilter}
               initialComplaintPk={caseComplaintPk}
@@ -613,6 +846,7 @@ export default function DashboardPage({
             <WebsitesPage
               token={token}
               user={user}
+              lang={lang}
               onSessionExpired={onSessionExpired}
               onOpenCase={handleOpenCaseFromWebsite}
             />
@@ -622,6 +856,7 @@ export default function DashboardPage({
             <NoticesPage
               token={token}
               user={user}
+              lang={lang}
               onSessionExpired={onSessionExpired}
             />
           )}
@@ -676,61 +911,52 @@ export default function DashboardPage({
             />
           )}
 
-          {activeNav === 'health' && (
-            <div className="mx-auto max-w-3xl space-y-6">
-              <div>
-                <h2 className="text-2xl font-bold text-slate-950">
-                  Health Check
-                </h2>
-                <p className="mt-1 text-base text-slate-700">
-                  Live status of the local backend API from <code>/health</code>.
-                </p>
-              </div>
-
-              <div className="space-y-4 rounded-xl border border-slate-300 bg-white p-6 shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <HealthBadge
-                    status={health.status}
-                    details={health.details}
-                    onRefresh={health.refresh}
-                  />
-                  {health.lastChecked && (
-                    <span className="text-sm text-slate-700">
-                      Last checked: {health.lastChecked.toLocaleTimeString()}
+          {activeNav === 'settings' &&
+            (canManageSettings ? (
+              <SettingsPage
+                token={token}
+                user={user}
+                lang={lang}
+                onSessionExpired={onSessionExpired}
+                onSettingsUpdated={() => loadSummary()}
+              />
+            ) : (
+              <div className="mx-auto max-w-3xl">
+                <div className="rounded-xl border border-slate-300 bg-white p-8 shadow-sm">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h2 className="text-2xl font-bold text-slate-950">
+                      {t(lang, 'nav.settings', 'Settings')}
+                    </h2>
+                    <span className="inline-flex items-center gap-1.5 rounded-md border border-indigo-300 bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-950">
+                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>{t(lang, 'adminOnly')}</span>
                     </span>
-                  )}
-                </div>
-
-                {health.status === 'ok' && health.details && (
-                  <dl className="grid grid-cols-1 gap-3 border-t border-slate-200 pt-4 sm:grid-cols-2">
-                    {Object.entries(health.details).map(([key, val]) => (
-                      <div
-                        key={key}
-                        className="rounded-lg border border-slate-200 bg-slate-50 px-4 py-3"
-                      >
-                        <dt className="text-sm font-semibold text-slate-700">
-                          {key}
-                        </dt>
-                        <dd className="mt-0.5 flex items-center gap-1.5 text-base font-bold text-slate-950">
-                          <CheckCircle2
-                            className="h-4 w-4 text-emerald-700"
-                            aria-hidden="true"
-                          />
-                          <span>{String(val)}</span>
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                )}
-
-                {health.status === 'offline' && (
-                  <p className="rounded-lg border border-red-300 bg-red-50 p-4 text-base text-red-900">
-                    The local backend API did not respond. Start the FastAPI
-                    server and click refresh.
+                  </div>
+                  <p
+                    className="mt-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-950"
+                    role="note"
+                  >
+                    Access Notice: Your current role ({roleMeta.label}) does
+                    not have Admin permissions to modify system settings.
                   </p>
-                )}
+                  <button
+                    type="button"
+                    onClick={() => setActiveNav('dashboard')}
+                    className="mt-6 rounded-lg bg-indigo-800 px-5 py-2.5 text-base font-semibold text-white transition hover:bg-indigo-900"
+                  >
+                    {t(lang, 'backToDashboard')}
+                  </button>
+                </div>
               </div>
-            </div>
+            ))}
+
+          {activeNav === 'health' && (
+            <HealthCheckPage
+              token={token}
+              lang={lang}
+              onSessionExpired={onSessionExpired}
+              onRefreshBasicHealth={health.refresh}
+            />
           )}
 
           {activeNav !== 'dashboard' &&
@@ -740,6 +966,7 @@ export default function DashboardPage({
             activeNav !== 'notices' &&
             activeNav !== 'intel' &&
             activeNav !== 'audit' &&
+            activeNav !== 'settings' &&
             activeNav !== 'health' && (
               <div className="mx-auto max-w-3xl">
                 <div className="rounded-xl border border-slate-300 bg-white p-8 shadow-sm">

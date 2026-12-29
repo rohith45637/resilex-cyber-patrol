@@ -11,7 +11,9 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import { apiRequest } from '../api/client'
+import InfoTooltip, { FLAG_RULE_TOOLTIPS, RISK_TOOLTIPS } from './InfoTooltip'
 import ReviewPanel from './ReviewPanel'
+import { t, translateRiskLevel, translateStatus } from '../i18n/translations'
 
 const RISK_LEVEL_META = {
   Critical: {
@@ -58,6 +60,7 @@ export default function RiskAndPaymentPanel({
   refreshSignal,
   token,
   user,
+  lang = 'en',
   onSessionExpired,
   onReviewSaved,
 }) {
@@ -207,7 +210,7 @@ export default function RiskAndPaymentPanel({
             >
               <RiskIcon className="h-5 w-5 shrink-0" aria-hidden="true" />
               <span>
-                {assessment.level} {Math.round(assessment.risk_percent)}%
+                {translateRiskLevel(lang, assessment.level)} {Math.round(assessment.risk_percent)}%
               </span>
             </span>
             <div>
@@ -233,7 +236,7 @@ export default function RiskAndPaymentPanel({
               ) : (
                 <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
               )}
-              <span>{rescoring ? 'Re-scoring...' : 'Re-score'}</span>
+              <span>{rescoring ? t(lang, 'rescoring') : t(lang, 'rescore')}</span>
             </button>
           )}
         </div>
@@ -256,31 +259,46 @@ export default function RiskAndPaymentPanel({
             </p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <p className="text-[11px] font-bold uppercase text-slate-500">Applicable Criteria</p>
+            <p className="flex items-center gap-1 text-[11px] font-bold uppercase text-slate-500">
+              <span>Applicable Criteria</span>
+              <InfoTooltip text={RISK_TOOLTIPS.applicableCriteria} label="About applicable criteria" />
+            </p>
             <p className="mt-0.5 font-mono text-lg font-extrabold text-slate-950">
               {assessment.applicable_count}
             </p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <p className="text-[11px] font-bold uppercase text-slate-500">Weighted Score</p>
+            <p className="flex items-center gap-1 text-[11px] font-bold uppercase text-slate-500">
+              <span>Weighted Score</span>
+              <InfoTooltip text={RISK_TOOLTIPS.weightedScore} label="About weighted score" />
+            </p>
             <p className="mt-0.5 font-mono text-lg font-extrabold text-slate-950">
               {assessment.weighted_score} / {assessment.applicable_weight_sum}
             </p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <p className="text-[11px] font-bold uppercase text-slate-500">Red-Flag %</p>
+            <p className="flex items-center gap-1 text-[11px] font-bold uppercase text-slate-500">
+              <span>Red-Flag %</span>
+              <InfoTooltip text={RISK_TOOLTIPS.riskPercent} label="About red-flag percentage" />
+            </p>
             <p className="mt-0.5 font-mono text-lg font-extrabold text-slate-950">
               {assessment.risk_percent}%
             </p>
           </div>
           <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <p className="text-[11px] font-bold uppercase text-slate-500">AI Confidence</p>
+            <p className="flex items-center gap-1 text-[11px] font-bold uppercase text-slate-500">
+              <span>AI Confidence</span>
+              <InfoTooltip text={RISK_TOOLTIPS.aiConfidence} label="About AI confidence" />
+            </p>
             <p className="mt-0.5 text-base font-extrabold text-slate-950">
               {assessment.confidence}
             </p>
           </div>
           <div className="rounded-lg border border-indigo-200 bg-indigo-50 p-3">
-            <p className="text-[11px] font-bold uppercase text-indigo-700">Action Recommended</p>
+            <p className="flex items-center gap-1 text-[11px] font-bold uppercase text-indigo-700">
+              <span>Action Recommended</span>
+              <InfoTooltip text={RISK_TOOLTIPS.actionRecommended} label="About recommended action" />
+            </p>
             <p className="mt-0.5 text-base font-extrabold text-indigo-950">
               {assessment.action_recommended}
             </p>
@@ -296,9 +314,12 @@ export default function RiskAndPaymentPanel({
             <span>
               <strong>Suggested Fraud Type:</strong> {assessment.fraud_type || '—'}
             </span>
-            <span>
+            <span className="inline-flex items-center gap-1">
               <strong>Human Verification:</strong>{' '}
-              <span className="font-bold text-amber-900">{assessment.human_verification}</span>
+              <span className="font-bold text-amber-900">
+                {translateStatus(lang, assessment.human_verification)}
+              </span>
+              <InfoTooltip text={RISK_TOOLTIPS.humanVerification} label="About human verification" />
             </span>
           </div>
           {assessment.data_completeness_note && (
@@ -336,6 +357,12 @@ export default function RiskAndPaymentPanel({
                         <span className="font-mono font-bold text-slate-950">
                           {flag.rule_id}
                         </span>
+                        {FLAG_RULE_TOOLTIPS[flag.rule_id] && (
+                          <InfoTooltip
+                            text={FLAG_RULE_TOOLTIPS[flag.rule_id]}
+                            label={`About ${flag.rule_id}`}
+                          />
+                        )}
                         <span className="rounded bg-slate-100 px-2 py-0.5 font-mono font-bold text-slate-900">
                           Weight: +{flag.weight}
                         </span>
@@ -616,6 +643,7 @@ export default function RiskAndPaymentPanel({
         flagDecisions={flagDecisions}
         token={token}
         user={user}
+        lang={lang}
         onSessionExpired={onSessionExpired}
         onAssessmentUpdated={(updated) => {
           setAssessment(updated)

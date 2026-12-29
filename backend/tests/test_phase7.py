@@ -497,11 +497,12 @@ def test_review_actions_rbac_flag_confirmations_agreement_counter_and_notice_loc
     assert r_acc.json()["notice_enabled"] is True
     assert r_acc.json()["review_status"] == "Confirmed"
 
-    # Dashboard AI agreement counter: Reject(False) + Benign(False) + Modify(False) + Accept(True) = 1 of 4
+    # Dashboard AI agreement counter counts only the latest decision per complaint + URL:
+    # scan1 latest=Modify(False), scan2 latest=Accept(True) -> 1 of 2
     dash = client.get("/api/dashboard/summary", headers=_auth_headers(officer_tok))
     assert dash.status_code == 200
     assert dash.json()["ai_agreement_agreed"] == 1
-    assert dash.json()["ai_agreement_total"] == 4
+    assert dash.json()["ai_agreement_total"] == 2
     assert dash.json()["pending_reviews_count"] == 0
 
     with SessionLocal() as db:

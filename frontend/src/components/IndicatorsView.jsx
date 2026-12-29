@@ -23,6 +23,7 @@ import {
   Upload,
 } from 'lucide-react'
 import { apiRequest } from '../api/client'
+import { translateStatus } from '../i18n/translations'
 import DomainIntelBlacklistPanel from './DomainIntelBlacklistPanel'
 import RiskAndPaymentPanel from './RiskAndPaymentPanel'
 import WebsiteInspectionPanel from './WebsiteInspectionPanel'
@@ -186,6 +187,7 @@ function HighlightedText({ text, indicators }) {
 export default function IndicatorsView({
   token,
   user,
+  lang = 'en',
   onSessionExpired,
   initialBatch = '',
   initialComplaintPk = null,
@@ -1046,7 +1048,7 @@ function formatHistoryNote(earlierCount, laterCount) {
                                               className="h-3.5 w-3.5 shrink-0"
                                               aria-hidden="true"
                                             />
-                                            <span>{statusMeta.label}</span>
+                                            <span>{translateStatus(lang, statusMeta.label)}</span>
                                           </span>
                                         )}
                                         {showSeparateRepeatText && (
@@ -1252,6 +1254,7 @@ function formatHistoryNote(earlierCount, laterCount) {
                   refreshSignal={riskRefreshCounter}
                   token={token}
                   user={user}
+                  lang={lang}
                   onSessionExpired={onSessionExpired}
                   onReviewSaved={onReviewSaved}
                 />

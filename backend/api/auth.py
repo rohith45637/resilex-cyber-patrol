@@ -9,6 +9,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.config import CONFIG_FILES, is_config_loaded, settings
+from agents.web_inspect import SCANNER_ERROR_STATUS
 from auth.dependencies import get_current_user, require_roles
 from auth.security import create_session_token, verify_password
 from db.session import get_db
@@ -206,27 +207,104 @@ def dashboard_summary(
     current_user: User = Depends(require_roles("admin", "officer", "viewer")),
     db: Session = Depends(get_db),
 ) -> DashboardSummaryResponse:
-    """Return Phase 1 summary metrics and record a VIEW audit entry."""
+    """Return dashboard summary metrics and record a VIEW audit entry."""
     complaints_count = db.execute(select(func.count(Complaint.id))).scalar_one()
     domains_count = db.execute(select(func.count(Domain.id))).scalar_one()
     scans_count = db.execute(select(func.count(Scan.id))).scalar_one()
     assessments_count = db.execute(select(func.count(Assessment.id))).scalar_one()
-    pending_reviews_count = db.execute(
-        select(func.count(Assessment.id)).where(
-            Assessment.review_status.in_(["Pending", "Needs further examination"])
+
+    # Aggregate real risk level, website type, pending reviews, and review status counts
+    # over the latest non-Scanner-error scan per (complaint_id, url), matching Websites list.
+    all_scans = (
+        db.execute(select(Scan).order_by(Scan.id.desc())).scalars().all()
+    )
+    scans_by_id = {s.id: s for s in all_scans}
+    latest_valid_scan_ids: set[int] = set()
+    seen_groups: set[tuple[int | None, str]] = set()
+    for scan in all_scans:
+        if (scan.failure_reason or "").strip() == SCANNER_ERROR_STATUS:
+            continue
+        group_key = (scan.complaint_id, (scan.url or "").strip().lower())
+        if group_key not in seen_groups:
+            seen_groups.add(group_key)
+            latest_valid_scan_ids.add(scan.id)
+
+    risk_level_counts = {"Critical": 0, "High": 0, "Medium": 0, "Low": 0}
+    website_type_counts: dict[str, int] = {}
+    review_status_counts = {
+        "Pending": 0,
+        "Confirmed": 0,
+        "Rejected": 0,
+        "Needs further examination": 0,
+        "Benign": 0,
+    }
+
+    seen_assess_scans: set[int] = set()
+    for assess in (
+        db.execute(select(Assessment).order_by(Assessment.id.desc())).scalars().all()
+    ):
+        linked_scan = scans_by_id.get(assess.scan_id)
+        if linked_scan is not None:
+            if assess.scan_id not in latest_valid_scan_ids:
+                continue
+            if assess.scan_id in seen_assess_scans:
+                continue
+            seen_assess_scans.add(assess.scan_id)
+
+        lvl = (assess.level or "").strip()
+        if lvl in risk_level_counts:
+            risk_level_counts[lvl] += 1
+
+        wtype = (assess.final_category or assess.website_type or "Unclassified").strip() or "Unclassified"
+        website_type_counts[wtype] = website_type_counts.get(wtype, 0) + 1
+
+        rstat = (assess.review_status or "Pending").strip() or "Pending"
+        if rstat.lower() == "needs further examination":
+            rstat = "Needs further examination"
+        review_status_counts[rstat] = review_status_counts.get(rstat, 0) + 1
+
+    pending_reviews_count = (
+        review_status_counts.get("Pending", 0)
+        + review_status_counts.get("Needs further examination", 0)
+    )
+
+    # AI vs Officer agreement: pick the latest decision per (complaint_id, url)
+    # over valid (non-Scanner-error) scans FIRST, then check counts_for_agreement.
+    ai_agreement_total = 0
+    ai_agreement_agreed = 0
+    seen_agreement_groups: set[tuple[Any, ...]] = set()
+    for corr in (
+        db.execute(
+            select(ClassificationCorrection).order_by(ClassificationCorrection.id.desc())
         )
-    ).scalar_one()
-    ai_agreement_total = db.execute(
-        select(func.count(ClassificationCorrection.id)).where(
-            ClassificationCorrection.counts_for_agreement.is_(True)
-        )
-    ).scalar_one()
-    ai_agreement_agreed = db.execute(
-        select(func.count(ClassificationCorrection.id)).where(
-            ClassificationCorrection.counts_for_agreement.is_(True),
-            ClassificationCorrection.agreed_with_ai.is_(True),
-        )
-    ).scalar_one()
+        .scalars()
+        .all()
+    ):
+        linked_scan = scans_by_id.get(corr.scan_id)
+        if linked_scan is not None:
+            if (linked_scan.failure_reason or "").strip() == SCANNER_ERROR_STATUS:
+                continue
+            agreement_key: tuple[Any, ...] = (
+                "case_url",
+                linked_scan.complaint_id,
+                (linked_scan.url or "").strip().lower(),
+            )
+        else:
+            agreement_key = ("assessment", corr.assessment_id)
+
+        if agreement_key in seen_agreement_groups:
+            continue
+        seen_agreement_groups.add(agreement_key)
+        if not corr.counts_for_agreement:
+            continue
+        ai_agreement_total += 1
+        if corr.agreed_with_ai:
+            ai_agreement_agreed += 1
+
+    sorted_type_counts = dict(
+        sorted(website_type_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    )
+    critical_high_count = risk_level_counts["Critical"] + risk_level_counts["High"]
 
     record_audit(
         db,
@@ -240,10 +318,15 @@ def dashboard_summary(
     return DashboardSummaryResponse(
         complaints_count=complaints_count,
         domains_count=domains_count,
+        websites_scanned_count=len(latest_valid_scan_ids),
         scans_count=scans_count,
         assessments_count=assessments_count,
         pending_reviews_count=pending_reviews_count,
         audit_entries_count=audit_entries_count,
+        critical_high_count=critical_high_count,
+        risk_level_counts=risk_level_counts,
+        website_type_counts=sorted_type_counts,
+        review_status_counts=review_status_counts,
         ai_agreement_agreed=ai_agreement_agreed,
         ai_agreement_total=ai_agreement_total,
         user_role=current_user.role,

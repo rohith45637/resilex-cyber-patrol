@@ -10,6 +10,7 @@ import {
   RefreshCw,
 } from 'lucide-react'
 import { apiRequest } from '../api/client'
+import { t } from '../i18n/translations'
 import { downloadAuthenticatedFile } from '../utils/download'
 
 function formatUtc(iso) {
@@ -28,6 +29,7 @@ function formatUtc(iso) {
 export default function NoticesPage({
   token,
   user,
+  lang = 'en',
   onSessionExpired,
 }) {
   const roleKey = (user?.role || 'viewer').toLowerCase()
@@ -165,7 +167,7 @@ export default function NoticesPage({
                 className="inline-flex items-center gap-1.5 rounded-lg border border-slate-400 bg-white px-4 py-2 text-xs font-bold text-slate-900 hover:bg-slate-100 disabled:opacity-50"
               >
                 {busyAction === 'csv' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Download className="h-4 w-4" />}
-                <span>Export CSV</span>
+                <span>{t(lang, 'exportCsv')}</span>
               </button>
               <button
                 type="button"
@@ -180,7 +182,7 @@ export default function NoticesPage({
                 className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 disabled:opacity-50"
               >
                 {busyAction === 'xlsx' ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileSpreadsheet className="h-4 w-4" />}
-                <span>Export XLSX</span>
+                <span>{t(lang, 'exportXlsx')}</span>
               </button>
             </div>
           </section>
