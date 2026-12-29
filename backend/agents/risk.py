@@ -14,6 +14,7 @@ from sqlalchemy import delete, or_, select
 from sqlalchemy.orm import Session
 
 from agents.blacklist import BL_CONFIRMED, BL_REPORTED, check_domain_blacklist
+from agents.classification import classify_website
 from agents.correlation import (
     STATUS_BLACKLISTED,
     STATUS_PREVIOUSLY_ACTIONED,
@@ -590,8 +591,16 @@ def score_scan_risk(
             else "No suspicious or mismatched support contact patterns detected.",
         )
 
+        has_explicit_login_cues = bool(
+            not elements.get("registration_form")
+            or re.search(
+                r"\b(sign\s*in|log\s*in|netbanking|customer\s*login|login\s*password|sms\s*otp|verify\s*kyc)\b",
+                content_blob,
+            )
+        )
         fake_login = bool(
             elements.get("login_page")
+            and has_explicit_login_cues
             and (brand_impersonation or (age_days is not None and age_days < 30) or is_blacklisted or bool(lookalike_matches))
         )
         _add_flag(
@@ -784,41 +793,42 @@ def score_scan_risk(
     risk_percent = round((weighted_score / applicable_weight_sum) * 100.0, 1) if applicable_weight_sum > 0 else 0.0
     level, action_recommended = compute_risk_level_and_action(risk_percent, levels, actions)
 
-    # Confidence: High when rules & LLM agree (or deterministic rules had complete data),
-    # Medium when LLM differed or minor metadata missing, Low when site unreachable.
+    # Rule/LLM Classification across the 21 categories (Appendix D.1 & D.2)
+    complaint_row = db.get(Complaint, scan.complaint_id) if (scan and scan.complaint_id) else None
+    cls_res = classify_website(
+        db,
+        scan=scan,
+        complaint=complaint_row,
+        domain=site_domain,
+        visible_text=vis_text,
+        html_text=raw_html,
+        page_elements=elements,
+        payment_summary=payment_summary,
+        domain_info=active_dom_info,
+        corr_res=corr_res,
+        bl_res=bl_res,
+        claimed_brands=claimed_brands,
+        triggered_flags=triggered_flags,
+        risk_percent=risk_percent,
+        use_llm=use_llm,
+        ollama_fn=ollama_fn,
+        config_dir=config_dir,
+    )
+    suggested_website_type = cls_res["website_type"]
+    suggested_fraud_type = cls_res["fraud_type"]
+    classification_reasons = list(cls_res["reasons"])
+    classification_inputs = dict(cls_res["inputs_summary"])
+    classification_inputs["original_ai_type"] = suggested_website_type
+    classification_inputs["contradiction_detected"] = bool(cls_res["contradiction_detected"])
+
+    # Confidence: Low when unreachable, lowered when contradiction or LLM disagreement, else High/Medium
+    conf_rank = {"Low": 0, "Medium": 1, "High": 2}
     if not site_reachable:
         confidence = "Low"
-    elif llm_used and llm_agreed is False:
-        confidence = "Medium"
-    elif active_dom_info is None:
-        confidence = "Medium"
     else:
-        confidence = "High"
-
-    # Rule-based fallback classification suggestion if Ollama wasn't invoked
-    if not suggested_website_type:
-        if any(f["rule_id"] == "CNT_FAKE_LOGIN" for f in triggered_flags):
-            suggested_website_type = "Fake bank/login page"
-        elif any(f["rule_id"] == "PAY_CRYPTO_ONLY" for f in triggered_flags):
-            suggested_website_type = "Fake crypto/trading platform"
-        elif any(f["rule_id"] == "CNT_UNREAL_RETURNS" for f in triggered_flags):
-            suggested_website_type = "Fake investment platform"
-        elif payment_summary.get("payment_red_flags_count", 0) > 0:
-            suggested_website_type = "Scam/fraud landing page"
-        else:
-            suggested_website_type = "Unverified website"
-
-    if not suggested_fraud_type:
-        if any(f["rule_id"] == "CNT_FAKE_LOGIN" for f in triggered_flags):
-            suggested_fraud_type = "Credential phishing / KYC impersonation"
-        elif any(f["rule_id"] == "PAY_CRYPTO_ONLY" for f in triggered_flags):
-            suggested_fraud_type = "Crypto-only investment / arbitrage fraud"
-        elif any(f["rule_id"] == "CNT_UNREAL_RETURNS" for f in triggered_flags):
-            suggested_fraud_type = "Fake high-return investment fraud"
-        elif payment_summary.get("payment_red_flags_count", 0) > 0:
-            suggested_fraud_type = "Advance-fee / suspicious payment fraud"
-        else:
-            suggested_fraud_type = "Pending officer assessment"
+        risk_conf = "Medium" if ((llm_used and llm_agreed is False) or active_dom_info is None) else "High"
+        cls_conf = str(cls_res.get("confidence") or "Medium")
+        confidence = risk_conf if conf_rank.get(risk_conf, 1) <= conf_rank.get(cls_conf, 1) else cls_conf
 
     evaluated_at = _utc_now()
     assessment_id: int | None = None
@@ -834,6 +844,7 @@ def score_scan_risk(
                     weight=tf["weight"],
                     reason=tf["reason"],
                     confirmed_by_officer=False,
+                    officer_status="Pending",
                 )
             )
 
@@ -852,6 +863,10 @@ def score_scan_risk(
         existing_assessment.confidence = confidence
         existing_assessment.action_recommended = action_recommended
         existing_assessment.human_verification = "Pending"
+        existing_assessment.review_status = "Pending"
+        existing_assessment.final_category = None
+        existing_assessment.classification_reasons = classification_reasons
+        existing_assessment.classification_inputs = classification_inputs
         existing_assessment.rules_version = rules_cfg["version"]
         existing_assessment.triggered_count = len(triggered_flags)
         existing_assessment.applicable_count = len(applicable_flags)
@@ -876,8 +891,14 @@ def score_scan_risk(
         "action_recommended": action_recommended,
         "confidence": confidence,
         "website_type": suggested_website_type,
+        "ai_website_type": suggested_website_type,
         "fraud_type": suggested_fraud_type,
         "human_verification": "Pending",
+        "review_status": "Pending",
+        "final_category": None,
+        "notice_enabled": False,
+        "classification_reasons": classification_reasons,
+        "classification_inputs": classification_inputs,
         "rules_version": rules_cfg["version"],
         "triggered_count": len(triggered_flags),
         "applicable_count": len(applicable_flags),

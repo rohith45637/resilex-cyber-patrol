@@ -14,10 +14,16 @@ from agents.risk import RECOMMENDATION_NOTICE, load_scoring_rules, score_scan_ri
 from agents.web_inspect import SCANNER_ERROR_STATUS
 from auth.dependencies import require_roles
 from db.session import get_db
-from models.assessment import Assessment, RedFlag
+from models.assessment import Assessment, RedFlag, Review
 from models.auth import User
 from models.inspection import PaymentFinding, Scan
-from schemas.risk import PaymentTableResponse, RedFlagItemResponse, RiskAssessmentResponse, ScoreRequest
+from schemas.risk import (
+    PaymentTableResponse,
+    RedFlagItemResponse,
+    ReviewItemResponse,
+    RiskAssessmentResponse,
+    ScoreRequest,
+)
 from services.audit import ACTION_RISK_SCORE, record_audit
 
 router = APIRouter(tags=["risk-scoring"])
@@ -50,6 +56,9 @@ def _serialize_stored_assessment(
             weight=f.weight,
             status="triggered",
             reason=f.reason,
+            officer_status=getattr(f, "officer_status", None)
+            or ("Confirmed" if f.confirmed_by_officer else "Pending"),
+            confirmed_by_officer=bool(f.confirmed_by_officer),
         )
         for f in flags
     ]
@@ -92,6 +101,36 @@ def _serialize_stored_assessment(
             "qr_payloads": [],
         }
 
+    reviews_rows = (
+        db.execute(
+            select(Review)
+            .where(Review.assessment_id == assessment.id)
+            .order_by(Review.reviewed_at.desc(), Review.id.desc())
+        )
+        .scalars()
+        .all()
+    )
+    review_items = [
+        ReviewItemResponse(
+            id=rv.id,
+            assessment_id=rv.assessment_id,
+            officer=rv.officer,
+            decision=rv.decision,
+            final_category=rv.final_category,
+            remarks=rv.remarks,
+            supporting_evidence=rv.supporting_evidence,
+            supporting_evidence_ids=list(rv.supporting_evidence_ids or []),
+            red_flag_decisions=dict(rv.red_flag_decisions or {}),
+            reviewed_at=_as_utc(rv.reviewed_at),
+        )
+        for rv in reviews_rows
+    ]
+    cls_inputs = dict(assessment.classification_inputs or {})
+    ai_website_type = str(cls_inputs.get("original_ai_type") or assessment.website_type or "") or None
+    review_status = assessment.review_status or assessment.human_verification or "Pending"
+    human_verification = assessment.human_verification or "Pending"
+    notice_enabled = (review_status == "Confirmed" and human_verification == "Confirmed")
+
     rules_cfg = load_scoring_rules()
     return RiskAssessmentResponse(
         assessment_id=assessment.id,
@@ -103,8 +142,14 @@ def _serialize_stored_assessment(
         action_recommended=assessment.action_recommended or "Monitor",
         confidence=assessment.confidence or "Medium",
         website_type=assessment.website_type,
+        ai_website_type=ai_website_type,
         fraud_type=assessment.fraud_type,
-        human_verification=assessment.human_verification or "Pending",
+        human_verification=human_verification,
+        review_status=review_status,
+        final_category=assessment.final_category,
+        notice_enabled=notice_enabled,
+        classification_reasons=list(assessment.classification_reasons or []),
+        classification_inputs=cls_inputs,
         rules_version=assessment.rules_version or rules_cfg["version"],
         triggered_count=assessment.triggered_count,
         applicable_count=assessment.applicable_count,
@@ -115,6 +160,7 @@ def _serialize_stored_assessment(
         evaluated_at=_as_utc(assessment.evaluated_at),
         triggered_flags=triggered_items,
         not_applicable_flags=na_items,
+        reviews=review_items,
         payment_table=PaymentTableResponse(**payment_payload),
     )
 
@@ -130,8 +176,14 @@ def _to_assessment_response(result: dict[str, Any]) -> RiskAssessmentResponse:
         action_recommended=result["action_recommended"],
         confidence=result["confidence"],
         website_type=result["website_type"],
+        ai_website_type=result.get("ai_website_type") or result["website_type"],
         fraud_type=result["fraud_type"],
         human_verification=result["human_verification"],
+        review_status=result.get("review_status") or result["human_verification"],
+        final_category=result.get("final_category"),
+        notice_enabled=bool(result.get("notice_enabled", False)),
+        classification_reasons=list(result.get("classification_reasons") or []),
+        classification_inputs=dict(result.get("classification_inputs") or {}),
         rules_version=result["rules_version"],
         triggered_count=result["triggered_count"],
         applicable_count=result["applicable_count"],
@@ -142,6 +194,7 @@ def _to_assessment_response(result: dict[str, Any]) -> RiskAssessmentResponse:
         evaluated_at=_as_utc(result["evaluated_at"]),
         triggered_flags=[RedFlagItemResponse(**f) for f in result["triggered_flags"]],
         not_applicable_flags=[RedFlagItemResponse(**f) for f in result["not_applicable_flags"]],
+        reviews=[],
         payment_table=PaymentTableResponse(**result["payment_table"]),
     )
 
@@ -214,18 +267,18 @@ def get_scan_assessment(
 @router.get("/api/complaints/{complaint_pk}/risk")
 def get_latest_complaint_risk(
     complaint_pk: int,
+    scan_id: int | None = None,
     _current_user: User = Depends(require_roles("admin", "officer", "viewer")),
     db: Session = Depends(get_db),
 ) -> dict[str, Any]:
-    """Return the latest scan assessment for a complaint, or {assessment: null} if unscanned."""
-    latest_scan = db.execute(
-        select(Scan)
-        .where(
-            Scan.complaint_id == complaint_pk,
-            or_(Scan.failure_reason.is_(None), Scan.failure_reason != SCANNER_ERROR_STATUS),
-        )
-        .order_by(Scan.id.desc())
-    ).scalars().first()
+    """Return the latest (or specified) scan assessment for a complaint, or {assessment: null} if unscanned."""
+    stmt = select(Scan).where(
+        Scan.complaint_id == complaint_pk,
+        or_(Scan.failure_reason.is_(None), Scan.failure_reason != SCANNER_ERROR_STATUS),
+    )
+    if scan_id is not None:
+        stmt = stmt.where(Scan.id == scan_id)
+    latest_scan = db.execute(stmt.order_by(Scan.id.desc())).scalars().first()
     if latest_scan is None:
         return {"assessment": None}
 

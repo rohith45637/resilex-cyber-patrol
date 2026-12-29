@@ -33,6 +33,7 @@ import IndicatorsView from '../components/IndicatorsView'
 import LegalFooter from '../components/LegalFooter'
 import IntelPage from './IntelPage'
 import UploadPage from './UploadPage'
+import WebsitesPage from './WebsitesPage'
 
 const GUIDED_STEPS = [
   { id: 'upload', label: 'Upload', description: 'Daily complaint file' },
@@ -56,7 +57,6 @@ const NAV_ITEMS = [
 ]
 
 const PHASE_NOTES = {
-  websites: 'Websites list and Case View will be added in Phases 3–7.',
   network:
     'Network Graph connecting domains, IPs, and UPI IDs will be added in later phases.',
   notices:
@@ -102,6 +102,8 @@ export default function DashboardPage({
 }) {
   const [activeNav, setActiveNav] = useState('dashboard')
   const [indicatorBatchFilter, setIndicatorBatchFilter] = useState('')
+  const [caseComplaintPk, setCaseComplaintPk] = useState(null)
+  const [caseScanId, setCaseScanId] = useState(null)
   const [summary, setSummary] = useState(null)
   const [summaryLoading, setSummaryLoading] = useState(true)
   const [summaryError, setSummaryError] = useState('')
@@ -151,6 +153,15 @@ export default function DashboardPage({
 
   const handleOpenIndicators = useCallback((batch = '') => {
     setIndicatorBatchFilter(batch || '')
+    setCaseComplaintPk(null)
+    setCaseScanId(null)
+    setActiveNav('indicators')
+  }, [])
+
+  const handleOpenCaseFromWebsite = useCallback((row) => {
+    setIndicatorBatchFilter('')
+    setCaseComplaintPk(row?.complaint_pk || null)
+    setCaseScanId(row?.scan_id || null)
     setActiveNav('indicators')
   }, [])
 
@@ -192,10 +203,7 @@ export default function DashboardPage({
       label: 'Pending Reviews',
       value: summary?.pending_reviews_count ?? 0,
       icon: ClipboardCheck,
-      helper:
-        (summary?.pending_reviews_count ?? 0) === 0
-          ? 'No cases waiting for officer review'
-          : 'Waiting for officer decision',
+      helper: `AI agrees with officer: ${summary?.ai_agreement_agreed ?? 0} of ${summary?.ai_agreement_total ?? 0}`,
     },
   ]
 
@@ -218,7 +226,7 @@ export default function DashboardPage({
             <div>
               <h1 className="text-xl font-bold text-slate-950">RESILEX</h1>
               <p className="text-sm font-medium text-slate-700">
-                Cyber Patrolling Console &middot; Phase 3 Threat Intel &amp; Correlation
+                Cyber Patrolling Console &middot; Phase 7 Classification &amp; Officer Verification
               </p>
             </div>
           </div>
@@ -591,7 +599,18 @@ export default function DashboardPage({
               user={user}
               onSessionExpired={onSessionExpired}
               initialBatch={indicatorBatchFilter}
+              initialComplaintPk={caseComplaintPk}
+              initialScanId={caseScanId}
               onGoToUpload={() => setActiveNav('upload')}
+              onReviewSaved={() => loadSummary()}
+            />
+          )}
+
+          {activeNav === 'websites' && (
+            <WebsitesPage
+              token={token}
+              onSessionExpired={onSessionExpired}
+              onOpenCase={handleOpenCaseFromWebsite}
             />
           )}
 
@@ -705,6 +724,7 @@ export default function DashboardPage({
           {activeNav !== 'dashboard' &&
             activeNav !== 'upload' &&
             activeNav !== 'indicators' &&
+            activeNav !== 'websites' &&
             activeNav !== 'intel' &&
             activeNav !== 'audit' &&
             activeNav !== 'health' && (

@@ -117,7 +117,14 @@ def init_db(target_engine: Engine | None = None) -> None:
                 ("lookup_status", "VARCHAR(64) NOT NULL DEFAULT 'ok'"),
                 ("lookup_error", "TEXT"),
             ],
+            "red_flags": [
+                ("officer_status", "VARCHAR(32) NOT NULL DEFAULT 'Pending'"),
+            ],
             "assessments": [
+                ("review_status", "VARCHAR(64) NOT NULL DEFAULT 'Pending'"),
+                ("final_category", "VARCHAR(128)"),
+                ("classification_reasons", "JSON"),
+                ("classification_inputs", "JSON"),
                 ("triggered_count", "INTEGER NOT NULL DEFAULT 0"),
                 ("applicable_count", "INTEGER NOT NULL DEFAULT 0"),
                 ("weighted_score", "FLOAT NOT NULL DEFAULT 0.0"),
@@ -126,6 +133,10 @@ def init_db(target_engine: Engine | None = None) -> None:
                 ("not_applicable_flags", "JSON"),
                 ("recommendation_notice", "TEXT"),
                 ("evaluated_at", "DATETIME"),
+            ],
+            "reviews": [
+                ("supporting_evidence_ids", "JSON"),
+                ("red_flag_decisions", "JSON"),
             ],
             "payment_findings": [
                 ("details", "JSON"),

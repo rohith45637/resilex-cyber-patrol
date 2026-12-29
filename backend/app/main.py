@@ -18,6 +18,7 @@ from api.domain_intel import router as domain_intel_router
 from api.health import router as health_router
 from api.ingestion import router as ingestion_router
 from api.intel import router as intel_router
+from api.reviews import router as reviews_router
 from api.risk import router as risk_router
 from api.scans import router as scans_router
 from app.config import settings
@@ -60,6 +61,7 @@ def create_app() -> FastAPI:
     application.include_router(scans_router)
     application.include_router(domain_intel_router)
     application.include_router(risk_router)
+    application.include_router(reviews_router)
 
     @application.get("/mock-sites/{site_slug}/{file_path:path}", include_in_schema=False)
     def serve_demo_mock_site(site_slug: str, file_path: str = "index.html") -> FileResponse:

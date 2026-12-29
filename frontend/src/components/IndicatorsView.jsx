@@ -188,7 +188,10 @@ export default function IndicatorsView({
   user,
   onSessionExpired,
   initialBatch = '',
+  initialComplaintPk = null,
+  initialScanId = null,
   onGoToUpload,
+  onReviewSaved,
 }) {
   const roleKey = (user?.role || 'viewer').toLowerCase()
   const canUpload = roleKey === 'admin' || roleKey === 'officer'
@@ -211,7 +214,8 @@ export default function IndicatorsView({
   const [listLoading, setListLoading] = useState(true)
   const [listError, setListError] = useState('')
 
-  const [selectedId, setSelectedId] = useState(null)
+  const [selectedId, setSelectedId] = useState(initialComplaintPk || null)
+  const [preferredScanId, setPreferredScanId] = useState(initialScanId || null)
   const [detail, setDetail] = useState(null)
   const [detailLoading, setDetailLoading] = useState(false)
   const [detailError, setDetailError] = useState('')
@@ -219,6 +223,13 @@ export default function IndicatorsView({
   const [correlationMessage, setCorrelationMessage] = useState('')
   const [correlationError, setCorrelationError] = useState('')
   const [riskRefreshCounter, setRiskRefreshCounter] = useState(0)
+
+  useEffect(() => {
+    if (initialComplaintPk) {
+      setSelectedId(initialComplaintPk)
+    }
+    setPreferredScanId(initialScanId || null)
+  }, [initialComplaintPk, initialScanId])
 
   useEffect(() => {
     if (initialBatch) {
@@ -266,6 +277,9 @@ export default function IndicatorsView({
         })
 
         setSelectedId((prev) => {
+          if (initialComplaintPk && (!prev || prev === initialComplaintPk)) {
+            return initialComplaintPk
+          }
           if (items.length === 0) return null
           if (prev && items.some((item) => item.id === prev)) return prev
           return items[0].id
@@ -1231,13 +1245,15 @@ function formatHistoryNote(earlierCount, laterCount) {
                   onSessionExpired={onSessionExpired}
                 />
 
-                {/* Phase 6 Risk Score, Why This Score? & Payment Analysis Card */}
+                {/* Phase 6 Risk Score, Why This Score?, Payment Card & Phase 7 Officer Review */}
                 <RiskAndPaymentPanel
                   complaintPk={detail.id}
+                  selectedScanId={detail.id === initialComplaintPk ? preferredScanId : null}
                   refreshSignal={riskRefreshCounter}
                   token={token}
                   user={user}
                   onSessionExpired={onSessionExpired}
+                  onReviewSaved={onReviewSaved}
                 />
               </>
             ) : null}

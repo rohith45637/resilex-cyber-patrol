@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import { apiRequest } from '../api/client'
+import ReviewPanel from './ReviewPanel'
 
 const RISK_LEVEL_META = {
   Critical: {
@@ -53,10 +54,12 @@ function getRiskMeta(level) {
  */
 export default function RiskAndPaymentPanel({
   complaintPk,
+  selectedScanId = null,
   refreshSignal,
   token,
   user,
   onSessionExpired,
+  onReviewSaved,
 }) {
   const roleKey = (user?.role || 'viewer').toLowerCase()
   const canRescore = roleKey === 'admin' || roleKey === 'officer'
@@ -66,6 +69,15 @@ export default function RiskAndPaymentPanel({
   const [rescoring, setRescoring] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
   const [showNotApplicable, setShowNotApplicable] = useState(false)
+  const [flagDecisions, setFlagDecisions] = useState({})
+
+  const syncFlagDecisions = (assessObj) => {
+    const next = {}
+    for (const f of assessObj?.triggered_flags || []) {
+      next[f.rule_id] = f.officer_status || (f.confirmed_by_officer ? 'Confirmed' : 'Pending')
+    }
+    setFlagDecisions(next)
+  }
 
   const loadRiskAssessment = useCallback(
     async (signal) => {
@@ -76,13 +88,16 @@ export default function RiskAndPaymentPanel({
       setLoading(true)
       setErrorMsg('')
       try {
-        const data = await apiRequest(`/api/complaints/${complaintPk}/risk`, {
+        const qs = selectedScanId ? `?scan_id=${encodeURIComponent(selectedScanId)}` : ''
+        const data = await apiRequest(`/api/complaints/${complaintPk}/risk${qs}`, {
           method: 'GET',
           token,
           onUnauthorized: onSessionExpired,
           signal,
         })
-        setAssessment(data?.assessment || null)
+        const loaded = data?.assessment || null
+        setAssessment(loaded)
+        syncFlagDecisions(loaded)
       } catch (err) {
         if (err?.name === 'AbortError' || err?.status === 401) return
         setErrorMsg(err?.data?.detail || err?.message || 'Failed to load risk assessment.')
@@ -90,7 +105,7 @@ export default function RiskAndPaymentPanel({
         setLoading(false)
       }
     },
-    [complaintPk, token, onSessionExpired],
+    [complaintPk, selectedScanId, token, onSessionExpired],
   )
 
   useEffect(() => {
@@ -111,6 +126,7 @@ export default function RiskAndPaymentPanel({
         onUnauthorized: onSessionExpired,
       })
       setAssessment(updated)
+      syncFlagDecisions(updated)
     } catch (err) {
       if (err?.status === 401) return
       setErrorMsg(err?.data?.detail || err?.message || 'Failed to re-score scan.')
@@ -295,7 +311,7 @@ export default function RiskAndPaymentPanel({
         {/* Triggered Flags List */}
         <div className="p-5">
           <h5 className="text-xs font-bold uppercase tracking-wider text-slate-600">
-            Triggered Red Flags ({triggered.length})
+            Triggered Red Flags ({triggered.length}) — Confirm or Reject each flag below
           </h5>
           {triggered.length === 0 ? (
             <p className="mt-2 text-sm text-slate-600">
@@ -307,6 +323,7 @@ export default function RiskAndPaymentPanel({
                 const catClass =
                   FLAG_CATEGORY_COLORS[(flag.category || '').toLowerCase()] ||
                   'border-slate-300 bg-slate-100 text-slate-900'
+                const flagStatus = flagDecisions[flag.rule_id] || flag.officer_status || 'Pending'
                 return (
                   <li key={`${flag.rule_id}-${idx}`} className="px-4 py-2.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -319,10 +336,42 @@ export default function RiskAndPaymentPanel({
                         <span className="font-mono font-bold text-slate-950">
                           {flag.rule_id}
                         </span>
+                        <span className="rounded bg-slate-100 px-2 py-0.5 font-mono font-bold text-slate-900">
+                          Weight: +{flag.weight}
+                        </span>
                       </div>
-                      <span className="rounded bg-slate-100 px-2 py-0.5 font-mono font-bold text-slate-900">
-                        Weight: +{flag.weight}
-                      </span>
+                      <div className="flex items-center gap-3">
+                        <label className="inline-flex cursor-pointer items-center gap-1 font-semibold text-emerald-900">
+                          <input
+                            type="checkbox"
+                            disabled={!canRescore}
+                            checked={flagStatus === 'Confirmed'}
+                            onChange={(e) =>
+                              setFlagDecisions((prev) => ({
+                                ...prev,
+                                [flag.rule_id]: e.target.checked ? 'Confirmed' : 'Pending',
+                              }))
+                            }
+                            className="h-3.5 w-3.5 rounded border-slate-400 text-emerald-700"
+                          />
+                          <span>Confirm</span>
+                        </label>
+                        <label className="inline-flex cursor-pointer items-center gap-1 font-semibold text-rose-900">
+                          <input
+                            type="checkbox"
+                            disabled={!canRescore}
+                            checked={flagStatus === 'Rejected'}
+                            onChange={(e) =>
+                              setFlagDecisions((prev) => ({
+                                ...prev,
+                                [flag.rule_id]: e.target.checked ? 'Rejected' : 'Pending',
+                              }))
+                            }
+                            className="h-3.5 w-3.5 rounded border-slate-400 text-rose-700"
+                          />
+                          <span>Reject</span>
+                        </label>
+                      </div>
                     </div>
                     <p className="mt-1 text-slate-800">{flag.reason}</p>
                   </li>
@@ -560,6 +609,20 @@ export default function RiskAndPaymentPanel({
           </div>
         </div>
       </section>
+
+      {/* Phase 7 Officer Classification & Human Verification Panel */}
+      <ReviewPanel
+        assessment={assessment}
+        flagDecisions={flagDecisions}
+        token={token}
+        user={user}
+        onSessionExpired={onSessionExpired}
+        onAssessmentUpdated={(updated) => {
+          setAssessment(updated)
+          syncFlagDecisions(updated)
+          onReviewSaved?.()
+        }}
+      />
     </div>
   )
 }

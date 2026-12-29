@@ -65,6 +65,8 @@ class DashboardSummaryResponse(BaseModel):
     assessments_count: int
     pending_reviews_count: int
     audit_entries_count: int
+    ai_agreement_agreed: int = 0
+    ai_agreement_total: int = 0
     user_role: str
 
 

@@ -27,6 +27,7 @@ class RedFlag(Base):
     weight: Mapped[float] = mapped_column(Float, nullable=False)
     reason: Mapped[str] = mapped_column(Text, nullable=False)
     confirmed_by_officer: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    officer_status: Mapped[str] = mapped_column(String(32), nullable=False, default="Pending")
 
 
 class Assessment(Base):
@@ -44,6 +45,10 @@ class Assessment(Base):
     confidence: Mapped[str | None] = mapped_column(String(32), nullable=True)
     action_recommended: Mapped[str | None] = mapped_column(String(64), nullable=True)
     human_verification: Mapped[str] = mapped_column(String(32), nullable=False, default="Pending")
+    review_status: Mapped[str] = mapped_column(String(64), nullable=False, default="Pending")
+    final_category: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    classification_reasons: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)
+    classification_inputs: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
     rules_version: Mapped[str | None] = mapped_column(String(64), nullable=True)
     triggered_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
     applicable_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
@@ -71,6 +76,8 @@ class Review(Base):
     final_category: Mapped[str | None] = mapped_column(String(128), nullable=True)
     remarks: Mapped[str | None] = mapped_column(Text, nullable=True)
     supporting_evidence: Mapped[str | None] = mapped_column(Text, nullable=True)
+    supporting_evidence_ids: Mapped[list[int] | None] = mapped_column(JSON, nullable=True)
+    red_flag_decisions: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
     reviewed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now)
 
     assessment: Mapped[Assessment] = relationship(back_populates="reviews")
@@ -92,3 +99,23 @@ class Notice(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now)
 
     review: Mapped[Review] = relationship(back_populates="notices")
+
+
+class ClassificationCorrection(Base):
+    """Officer classification decisions/corrections stored for agreement metrics and future training examples."""
+
+    __tablename__ = "classification_corrections"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    assessment_id: Mapped[int] = mapped_column(ForeignKey("assessments.id"), nullable=False, index=True)
+    scan_id: Mapped[int] = mapped_column(ForeignKey("scans.id"), nullable=False, index=True)
+    review_id: Mapped[int] = mapped_column(ForeignKey("reviews.id"), nullable=False, index=True)
+    domain: Mapped[str | None] = mapped_column(String(255), nullable=True, index=True)
+    original_ai_type: Mapped[str] = mapped_column(String(128), nullable=False)
+    final_type: Mapped[str] = mapped_column(String(128), nullable=False)
+    decision: Mapped[str] = mapped_column(String(64), nullable=False)
+    agreed_with_ai: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    counts_for_agreement: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    officer: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now)

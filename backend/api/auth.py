@@ -12,7 +12,7 @@ from app.config import CONFIG_FILES, is_config_loaded, settings
 from auth.dependencies import get_current_user, require_roles
 from auth.security import create_session_token, verify_password
 from db.session import get_db
-from models.assessment import Assessment, Review
+from models.assessment import Assessment, ClassificationCorrection, Review
 from models.auth import User
 from models.inspection import Scan
 from models.intake import Complaint, Domain
@@ -211,10 +211,22 @@ def dashboard_summary(
     domains_count = db.execute(select(func.count(Domain.id))).scalar_one()
     scans_count = db.execute(select(func.count(Scan.id))).scalar_one()
     assessments_count = db.execute(select(func.count(Assessment.id))).scalar_one()
-    reviewed_count = db.execute(
-        select(func.count(func.distinct(Review.assessment_id)))
+    pending_reviews_count = db.execute(
+        select(func.count(Assessment.id)).where(
+            Assessment.review_status.in_(["Pending", "Needs further examination"])
+        )
     ).scalar_one()
-    pending_reviews_count = max(assessments_count - reviewed_count, 0)
+    ai_agreement_total = db.execute(
+        select(func.count(ClassificationCorrection.id)).where(
+            ClassificationCorrection.counts_for_agreement.is_(True)
+        )
+    ).scalar_one()
+    ai_agreement_agreed = db.execute(
+        select(func.count(ClassificationCorrection.id)).where(
+            ClassificationCorrection.counts_for_agreement.is_(True),
+            ClassificationCorrection.agreed_with_ai.is_(True),
+        )
+    ).scalar_one()
 
     record_audit(
         db,
@@ -232,6 +244,8 @@ def dashboard_summary(
         assessments_count=assessments_count,
         pending_reviews_count=pending_reviews_count,
         audit_entries_count=audit_entries_count,
+        ai_agreement_agreed=ai_agreement_agreed,
+        ai_agreement_total=ai_agreement_total,
         user_role=current_user.role,
     )
 
