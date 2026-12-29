@@ -5,7 +5,9 @@ import {
   ArrowUpDown,
   CheckCircle2,
   Clock,
+  Download,
   ExternalLink,
+  FileSpreadsheet,
   Filter,
   Globe,
   Loader2,
@@ -16,6 +18,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import { apiRequest } from '../api/client'
+import { downloadAuthenticatedFile } from '../utils/download'
 
 const RISK_BADGE = {
   Critical: { cls: 'border-rose-500 bg-rose-600 text-white', icon: AlertOctagon },
@@ -48,12 +51,16 @@ function formatInr(amount) {
  */
 export default function WebsitesPage({
   token,
+  user,
   onSessionExpired,
   onOpenCase,
 }) {
+  const roleKey = (user?.role || 'viewer').toLowerCase()
+  const canExport = roleKey === 'admin' || roleKey === 'officer'
   const [rows, setRows] = useState([])
   const [categories, setCategories] = useState([])
   const [loading, setLoading] = useState(true)
+  const [exportingFmt, setExportingFmt] = useState('')
   const [errorMsg, setErrorMsg] = useState('')
 
   const [searchInput, setSearchInput] = useState('')
@@ -138,6 +145,24 @@ export default function WebsitesPage({
     return () => controller.abort()
   }, [loadWebsites])
 
+  const handleExport = async (fmt) => {
+    if (!canExport || exportingFmt) return
+    setExportingFmt(fmt)
+    setErrorMsg('')
+    try {
+      await downloadAuthenticatedFile(
+        `/api/exports/consolidated?format=${fmt}`,
+        `resilex_consolidated_24_fields.${fmt}`,
+        token,
+        onSessionExpired,
+      )
+    } catch (err) {
+      setErrorMsg(err?.message || `Failed to export ${fmt.toUpperCase()}.`)
+    } finally {
+      setExportingFmt('')
+    }
+  }
+
   return (
     <div className="mx-auto max-w-7xl space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -152,15 +177,39 @@ export default function WebsitesPage({
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={() => loadWebsites()}
-          disabled={loading}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-400 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-100 disabled:opacity-60"
-        >
-          <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
-          <span>Refresh</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {canExport && (
+            <>
+              <button
+                type="button"
+                onClick={() => handleExport('csv')}
+                disabled={Boolean(exportingFmt)}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-slate-400 bg-white px-3.5 py-2 text-xs font-bold text-slate-900 transition hover:bg-slate-100 disabled:opacity-60"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>{exportingFmt === 'csv' ? 'Exporting...' : 'Export CSV (24 fields)'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleExport('xlsx')}
+                disabled={Boolean(exportingFmt)}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-700 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-emerald-800 disabled:opacity-60"
+              >
+                <FileSpreadsheet className="h-4 w-4" aria-hidden="true" />
+                <span>{exportingFmt === 'xlsx' ? 'Exporting...' : 'Export XLSX'}</span>
+              </button>
+            </>
+          )}
+          <button
+            type="button"
+            onClick={() => loadWebsites()}
+            disabled={loading}
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-400 bg-white px-4 py-2 text-sm font-semibold text-slate-900 transition hover:bg-slate-100 disabled:opacity-60"
+          >
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
+            <span>Refresh</span>
+          </button>
+        </div>
       </div>
 
       {/* Search & Filters Bar */}

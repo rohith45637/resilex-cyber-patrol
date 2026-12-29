@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import {
   AlertTriangle,
+  Archive,
   CheckCircle2,
   ClipboardCheck,
   Clock,
+  Download,
   FileText,
   HelpCircle,
   Loader2,
@@ -13,6 +15,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import { apiRequest } from '../api/client'
+import { downloadAuthenticatedFile } from '../utils/download'
 
 function formatUtc(iso) {
   if (!iso) return '—'
@@ -45,9 +48,12 @@ export default function ReviewPanel({
   const [remarks, setRemarks] = useState('')
   const [selectedEvidenceIds, setSelectedEvidenceIds] = useState([])
   const [submitting, setSubmitting] = useState(false)
+  const [generatingNotice, setGeneratingNotice] = useState(false)
+  const [confirmZeroFlagsOpen, setConfirmZeroFlagsOpen] = useState(false)
+  const [downloadingKey, setDownloadingKey] = useState('')
+  const [generatedNotice, setGeneratedNotice] = useState(null)
   const [errorMsg, setErrorMsg] = useState('')
   const [statusMsg, setStatusMsg] = useState('')
-  const [noticeHint, setNoticeHint] = useState('')
 
   const scanId = assessment?.scan_id
 
@@ -55,10 +61,34 @@ export default function ReviewPanel({
     setSelectedCategory(
       assessment?.final_category || assessment?.website_type || '',
     )
+    setConfirmZeroFlagsOpen(false)
     setStatusMsg('')
     setErrorMsg('')
-    setNoticeHint('')
   }, [assessment?.scan_id, assessment?.final_category, assessment?.website_type])
+
+  useEffect(() => {
+    let active = true
+    setGeneratedNotice(null)
+    if (!scanId || !canReview) return undefined
+    async function loadExistingNotices() {
+      try {
+        const res = await apiRequest(`/api/notices?scan_id=${scanId}`, {
+          method: 'GET',
+          token,
+          onUnauthorized: onSessionExpired,
+        })
+        if (active && Array.isArray(res?.items) && res.items.length > 0) {
+          setGeneratedNotice(res.items[0])
+        }
+      } catch {
+        // Non-fatal
+      }
+    }
+    loadExistingNotices()
+    return () => {
+      active = false
+    }
+  }, [scanId, canReview, token, onSessionExpired])
 
   useEffect(() => {
     let active = true
@@ -121,7 +151,6 @@ export default function ReviewPanel({
     setSubmitting(true)
     setErrorMsg('')
     setStatusMsg('')
-    setNoticeHint('')
 
     try {
       const updated = await apiRequest(`/api/scans/${scanId}/review`, {
@@ -150,6 +179,52 @@ export default function ReviewPanel({
       setErrorMsg(err?.data?.detail || err?.message || 'Failed to save review.')
     } finally {
       setSubmitting(false)
+    }
+  }
+
+  const persistedConfirmedFlagsCount = (assessment.triggered_flags || []).filter(
+    (f) => f.officer_status === 'Confirmed' || (f.confirmed_by_officer && f.officer_status !== 'Rejected'),
+  ).length
+
+  const handleGenerateNotice = async (forceZeroFlags = false) => {
+    if (!canReview || !noticeEnabled || generatingNotice) return
+    if (persistedConfirmedFlagsCount === 0 && !forceZeroFlags) {
+      setConfirmZeroFlagsOpen(true)
+      return
+    }
+    setConfirmZeroFlagsOpen(false)
+    setGeneratingNotice(true)
+    setErrorMsg('')
+    try {
+      const res = await apiRequest(`/api/scans/${scanId}/notice`, {
+        method: 'POST',
+        token,
+        onUnauthorized: onSessionExpired,
+      })
+      setGeneratedNotice(res)
+      setStatusMsg(
+        `Draft Section 79(3)(b) notice #${res.id} generated (${res.template}).`,
+      )
+    } catch (err) {
+      if (err?.status === 401) return
+      setErrorMsg(
+        err?.data?.detail || err?.message || 'Failed to generate draft notice.',
+      )
+    } finally {
+      setGeneratingNotice(false)
+    }
+  }
+
+  const handleDownloadArtifact = async (key, url, fallbackName) => {
+    if (!canReview || downloadingKey) return
+    setDownloadingKey(key)
+    setErrorMsg('')
+    try {
+      await downloadAuthenticatedFile(url, fallbackName, token, onSessionExpired)
+    } catch (err) {
+      setErrorMsg(err?.message || 'Download failed.')
+    } finally {
+      setDownloadingKey('')
     }
   }
 
@@ -390,38 +465,158 @@ export default function ReviewPanel({
           </div>
 
           <div className="flex flex-col items-end gap-1">
-            <button
-              type="button"
-              disabled={!noticeEnabled || !canReview}
-              onClick={() =>
-                setNoticeHint(
-                  'Case is Confirmed and ready for Section 79(3)(b) notice generation (Phase 8).',
-                )
-              }
-              title={
-                noticeEnabled
-                  ? 'Generate Section 79(3)(b) draft notice (Phase 8)'
-                  : 'Locked until an Officer or Admin saves a Confirmed review'
-              }
-              className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition ${
-                noticeEnabled && canReview
-                  ? 'bg-slate-900 text-white hover:bg-slate-800'
-                  : 'cursor-not-allowed border border-slate-300 bg-slate-100 text-slate-500'
-              }`}
-            >
-              {noticeEnabled ? <FileText className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
-              <span>Generate notice</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                disabled={!noticeEnabled || !canReview || generatingNotice}
+                onClick={() => handleGenerateNotice(false)}
+                title={
+                  noticeEnabled
+                    ? 'Generate Section 79(3)(b) draft notice (DOCX & PDF)'
+                    : 'Locked until an Officer or Admin saves a Confirmed review'
+                }
+                className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold transition ${
+                  noticeEnabled && canReview
+                    ? 'bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-60'
+                    : 'cursor-not-allowed border border-slate-300 bg-slate-100 text-slate-500'
+                }`}
+              >
+                {generatingNotice ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : noticeEnabled ? (
+                  <FileText className="h-3.5 w-3.5" />
+                ) : (
+                  <Lock className="h-3.5 w-3.5" />
+                )}
+                <span>{generatingNotice ? 'Generating...' : 'Generate notice'}</span>
+              </button>
+
+              {noticeEnabled && canReview && (
+                <button
+                  type="button"
+                  disabled={Boolean(downloadingKey)}
+                  onClick={() =>
+                    handleDownloadArtifact(
+                      'zip',
+                      `/api/scans/${scanId}/case-zip`,
+                      `resilex_case_scan_${scanId}.zip`,
+                    )
+                  }
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-slate-400 bg-white px-3.5 py-2 text-xs font-bold text-slate-900 transition hover:bg-slate-100 disabled:opacity-50"
+                >
+                  {downloadingKey === 'zip' ? (
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                  ) : (
+                    <Archive className="h-3.5 w-3.5" />
+                  )}
+                  <span>Case ZIP</span>
+                </button>
+              )}
+            </div>
             <span className="text-[11px] text-slate-600">
               {noticeEnabled
-                ? 'Unlocked (Confirmed review saved — Phase 8 notice generator).'
+                ? 'Unlocked (Confirmed review saved — placeholder Section 79(3)(b) DOCX/PDF & Case ZIP ready).'
                 : 'Locked until review is Confirmed.'}
             </span>
-            {noticeHint && (
-              <span className="text-[11px] font-semibold text-indigo-800">{noticeHint}</span>
-            )}
           </div>
         </div>
+
+        {confirmZeroFlagsOpen && noticeEnabled && canReview && (
+          <div
+            role="alertdialog"
+            aria-label="Confirm generating notice with zero confirmed red flags"
+            className="space-y-3 rounded-lg border border-amber-400 bg-amber-50 p-4 text-xs text-amber-950"
+          >
+            <div className="flex items-start gap-2">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
+              <div className="space-y-1">
+                <p className="font-bold">
+                  Warning: 0 red flags are confirmed for this scan.
+                </p>
+                <p>
+                  No individual red flags are marked Confirmed on the saved review, so the draft notice will list 0 confirmed red flags. Tick <strong>Confirm</strong> on red flags above and re-save your review, or confirm below to proceed anyway.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={generatingNotice}
+                onClick={() => handleGenerateNotice(true)}
+                className="rounded-lg bg-amber-800 px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-amber-900 disabled:opacity-60"
+              >
+                {generatingNotice ? 'Generating...' : 'Confirm & generate with 0 flags'}
+              </button>
+              <button
+                type="button"
+                disabled={generatingNotice}
+                onClick={() => setConfirmZeroFlagsOpen(false)}
+                className="rounded-lg border border-amber-400 bg-white px-3.5 py-1.5 text-xs font-bold text-amber-950 transition hover:bg-amber-100"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        )}
+
+        {generatedNotice && canReview && (
+          <div className="space-y-2 rounded-lg border border-indigo-200 bg-indigo-50/60 p-4 text-xs">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded border border-rose-300 bg-rose-50 px-2 py-0.5 font-bold text-rose-900">
+                  {generatedNotice.draft_banner}
+                </span>
+                <span className="font-bold text-slate-950">
+                  Notice #{generatedNotice.id} · Template: <code>{generatedNotice.template}</code>
+                </span>
+                <span className="text-slate-700">
+                  Confirmed flags included: <strong>{generatedNotice.confirmed_flags_count}</strong>
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={Boolean(downloadingKey)}
+                  onClick={() =>
+                    handleDownloadArtifact(
+                      'docx',
+                      `/api/notices/${generatedNotice.id}/download?format=docx`,
+                      generatedNotice.docx_filename,
+                    )
+                  }
+                  className="inline-flex items-center gap-1 rounded border border-slate-400 bg-white px-2.5 py-1 font-bold text-slate-900 hover:bg-slate-100"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download DOCX</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={Boolean(downloadingKey)}
+                  onClick={() =>
+                    handleDownloadArtifact(
+                      'pdf',
+                      `/api/notices/${generatedNotice.id}/download?format=pdf`,
+                      generatedNotice.pdf_filename,
+                    )
+                  }
+                  className="inline-flex items-center gap-1 rounded bg-indigo-800 px-2.5 py-1 font-bold text-white hover:bg-indigo-900"
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download PDF</span>
+                </button>
+              </div>
+            </div>
+            {generatedNotice.font_warning && (
+              <p className="font-semibold text-amber-900">{generatedNotice.font_warning}</p>
+            )}
+            {generatedNotice.rendered_preview && (
+              <pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded border border-slate-300 bg-white p-3 font-mono text-[11px] text-slate-900">
+                {generatedNotice.rendered_preview}
+              </pre>
+            )}
+          </div>
+        )}
 
         {/* Saved Review Audit History */}
         {reviews.length > 0 && (

@@ -1,32 +1,58 @@
 [PLACEHOLDER - REPLACE WITH APPROVED LEGAL WORDING]
 ================================================================================
+DRAFT - for officer verification
 DRAFT NOTICE UNDER SECTION 79(3)(b) OF THE INFORMATION TECHNOLOGY ACT, 2000
 (TEMPLATE FOR OFFICER REVIEW ONLY — DO NOT ISSUE WITHOUT LEGAL APPROVAL)
 ================================================================================
 
-Date: {{ date }}
-Issuing / Reviewing Officer: {{ officer_name }}
+Reference Number: {{ reference_number or "____________________" }}
+Date (UTC): {{ date or "____________________" }}
+Issuing Authority / Office: {{ issuing_authority or "____________________" }}
+Authorised / Reviewing Officer Name: {{ officer_name or "____________________" }}
+Officer Designation / Badge ID: {{ officer_designation or "____________________" }}
+Addressee / Intermediary Details: {{ intermediary_details or "____________________" }}
 
-[PLACEHOLDER - REPLACE WITH APPROVED LEGAL WORDING: Add official header,
+[PLACEHOLDER - REPLACE WITH APPROVED LEGAL WORDING: Insert exact header,
 reference number, issuing authority details, and addressee/intermediary block
 approved by the Cyber Crime Wing / legal advisor.]
 
-1. Subject Resource / URL:
-   {{ url }}
+1. Subject Digital Resource / URL / Domain:
+   URL: {{ url or "____________________" }}
+   Final URL: {{ final_url or "____________________" }}
+   Domain: {{ domain or "____________________" }}
+   Complaint ID: {{ complaint_id or "____________________" }}
 
-2. Verified Website / Fraud Category:
-   {{ category }}
+2. Officer-Verified Classification Category:
+   Verified Category: {{ category or "____________________" }}
+   AI-Recommended Type (advisory only): {{ ai_website_type or "____________________" }}
+   Fraud Type Summary: {{ fraud_type or "____________________" }}
+   Verification Status: {{ human_verification }} (Reviewed at: {{ reviewed_at or "____________________" }})
 
-3. Reason / Category-Based Justification:
-   {{ justification }}
+3. Category-Based Justification (Placeholder Summary):
+   {{ justification or "____________________" }}
+{% if complaint_excerpt %}
+   Complaint Context Excerpt: {{ complaint_excerpt }}
+{% endif %}
+{% if officer_remarks %}
+   Officer Verification Remarks: {{ officer_remarks }}
+{% endif %}
 
-4. Preserved Evidence Reference(s):
+4. Officer-Confirmed Red Flags ({{ confirmed_flags|length }}):
+{% if confirmed_flags %}
+{% for flag in confirmed_flags %}
+   - [{{ flag.category|upper }}] {{ flag.rule_id }} (Weight +{{ flag.weight }}): {{ flag.reason }}
+{% endfor %}
+{% else %}
+   - [No individual red flags explicitly confirmed by officer]
+{% endif %}
+
+5. Preserved Evidence Reference(s) & SHA-256 Hashes:
 {% if evidence_list %}
 {% for item in evidence_list %}
    - {{ item }}
 {% endfor %}
 {% else %}
-   - [No evidence entries supplied]
+   - ____________________
 {% endif %}
 
 [PLACEHOLDER - REPLACE WITH APPROVED LEGAL WORDING: Insert exact statutory
@@ -35,7 +61,10 @@ wording conforms to applicable law and avoids directions reserved for
 Section 69A orders, per PLAN.md Section 13.2.]
 
 Authorised Officer Signature Block:
-Name: {{ officer_name }}
-Date: {{ date }}
+Signature: ____________________
+Name: {{ officer_name or "____________________" }}
+Designation: {{ officer_designation or "____________________" }}
+Date: {{ date or "____________________" }}
 ================================================================================
+DRAFT - for officer verification
 [PLACEHOLDER - REPLACE WITH APPROVED LEGAL WORDING]

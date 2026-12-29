@@ -1,0 +1,33 @@
+# Configurable Section 79(3)(b) Placeholder Template Mapping (Phase 8)
+# Selects template & placeholder category-justification summary based on the officer's final confirmed category.
+# Notice legal text remains a placeholder until replaced with wording approved by Cyber Crime Wing / legal advisor.
+
+version: "1.0"
+default_template: "section_79_3_b_placeholder.j2"
+
+categories:
+  fake_investment_trading_website:
+    template: "fake_investment_trading_website.j2"
+    justification: "Placeholder justification for verified fake investment / trading website: resource exhibits unauthorised investment, IPO, or guaranteed-return solicitation indicators requiring intermediary review under approved Section 79(3)(b) procedure."
+
+  fake_banking_financial_website:
+    template: "fake_banking_financial_website.j2"
+    justification: "Placeholder justification for verified fake banking / financial impersonation website: resource mimics a regulated financial institution or netbanking/KYC workflow without domain authorisation."
+
+  fake_loan_website:
+    template: "fake_loan_website.j2"
+    justification: "Placeholder justification for verified fake loan website: resource solicits advance processing/NOC fees or sensitive banking details under deceptive instant-loan claims."
+
+  crypto_virtual_asset_scam_website:
+    template: "crypto_virtual_asset_scam_website.j2"
+    justification: "Placeholder justification for verified cryptocurrency / virtual-asset scam website: resource directs funds to unverified or untraceable virtual-asset wallet addresses."
+
+  phishing_website:
+    template: "phishing_website.j2"
+    justification: "Placeholder justification for verified phishing website: resource attempts deceptive collection of user credentials, OTPs, or sensitive personal/financial data."
+
+  fake_government_website:
+    template: "fake_government_website.j2"
+    justification: "Placeholder justification for verified fake government website: resource falsely purports to represent a government portal or statutory scheme."
+
+default_justification: "Placeholder justification: resource was reviewed and confirmed by an authorised officer under the verified category above; insert approved Cyber Crime Wing legal wording before issuance."

@@ -32,6 +32,7 @@ import HealthBadge from '../components/HealthBadge'
 import IndicatorsView from '../components/IndicatorsView'
 import LegalFooter from '../components/LegalFooter'
 import IntelPage from './IntelPage'
+import NoticesPage from './NoticesPage'
 import UploadPage from './UploadPage'
 import WebsitesPage from './WebsitesPage'
 
@@ -59,8 +60,6 @@ const NAV_ITEMS = [
 const PHASE_NOTES = {
   network:
     'Network Graph connecting domains, IPs, and UPI IDs will be added in later phases.',
-  notices:
-    'Section 79(3)(b) Notice drafts (DOCX/PDF) will be added after human review is built.',
   monitoring:
     'Periodic domain monitoring and alerts will be added in later phases.',
   settings:
@@ -226,7 +225,7 @@ export default function DashboardPage({
             <div>
               <h1 className="text-xl font-bold text-slate-950">RESILEX</h1>
               <p className="text-sm font-medium text-slate-700">
-                Cyber Patrolling Console &middot; Phase 7 Classification &amp; Officer Verification
+                Cyber Patrolling Console &middot; Phase 8 Notices &amp; Consolidated Exports
               </p>
             </div>
           </div>
@@ -276,7 +275,11 @@ export default function DashboardPage({
                   ? 'upload'
                   : step.id === 'review'
                     ? 'indicators'
-                    : null
+                    : step.id === 'verify'
+                      ? 'websites'
+                      : step.id === 'notice'
+                        ? 'notices'
+                        : null
               const content = (
                 <>
                   <span
@@ -609,8 +612,17 @@ export default function DashboardPage({
           {activeNav === 'websites' && (
             <WebsitesPage
               token={token}
+              user={user}
               onSessionExpired={onSessionExpired}
               onOpenCase={handleOpenCaseFromWebsite}
+            />
+          )}
+
+          {activeNav === 'notices' && (
+            <NoticesPage
+              token={token}
+              user={user}
+              onSessionExpired={onSessionExpired}
             />
           )}
 
@@ -725,6 +737,7 @@ export default function DashboardPage({
             activeNav !== 'upload' &&
             activeNav !== 'indicators' &&
             activeNav !== 'websites' &&
+            activeNav !== 'notices' &&
             activeNav !== 'intel' &&
             activeNav !== 'audit' &&
             activeNav !== 'health' && (
