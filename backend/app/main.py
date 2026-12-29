@@ -7,9 +7,9 @@ from contextlib import asynccontextmanager
 
 import mimetypes
 
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 
 from api.audit import router as audit_router
 from api.auth import router as auth_router
@@ -25,6 +25,7 @@ from api.scans import router as scans_router
 from api.settings import router as settings_router
 from app.config import settings
 from db.session import init_db
+from services.log_masking import install_log_masking
 
 
 @asynccontextmanager
@@ -36,12 +37,23 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
 def create_app() -> FastAPI:
     """Build and configure the FastAPI application instance."""
+    install_log_masking()
     application = FastAPI(
         title="RESILEX Cyber Patrolling API",
         version="0.1.0",
         description="Local-first cyber patrolling and digital intelligence backend.",
         lifespan=lifespan,
     )
+
+    @application.middleware("http")
+    async def security_headers_middleware(request: Request, call_next) -> Response:
+        response = await call_next(request)
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        if request.url.path.startswith("/api/"):
+            response.headers.setdefault("Cache-Control", "no-store")
+        return response
 
     application.add_middleware(
         CORSMiddleware,

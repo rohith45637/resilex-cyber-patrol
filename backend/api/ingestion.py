@@ -41,6 +41,7 @@ from schemas.ingestion import (
     WatchScanResponse,
 )
 from services.audit import ACTION_VIEW, record_audit
+from services.rate_limit import rate_limit_heavy
 
 router = APIRouter(prefix="/api", tags=["ingestion", "complaints"])
 
@@ -80,7 +81,7 @@ async def preview_ingestion_file(
     )
 
 
-@router.post("/ingestion/upload", response_model=IngestionUploadResponse)
+@router.post("/ingestion/upload", response_model=IngestionUploadResponse, dependencies=[Depends(rate_limit_heavy)])
 async def upload_complaints_file(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),

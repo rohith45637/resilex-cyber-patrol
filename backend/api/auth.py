@@ -44,6 +44,7 @@ from services.audit import (
     ACTION_VIEW,
     record_audit,
 )
+from services.rate_limit import rate_limit_login
 
 router = APIRouter(prefix="/api", tags=["auth", "rbac"])
 
@@ -74,7 +75,7 @@ def _to_user_public(user: User) -> UserPublic:
     )
 
 
-@router.post("/auth/login", response_model=LoginResponse)
+@router.post("/auth/login", response_model=LoginResponse, dependencies=[Depends(rate_limit_login)])
 def login(payload: LoginRequest, db: Session = Depends(get_db)) -> LoginResponse:
     """Authenticate a user with Argon2, enforce account lockout, and issue a signed session token."""
     username = payload.username.strip()

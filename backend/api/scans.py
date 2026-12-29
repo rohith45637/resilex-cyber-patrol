@@ -30,7 +30,8 @@ from services.audit import (
     ACTION_SCAN_RUN,
     record_audit,
 )
-from services.evidence import verify_scan_evidence
+from services.evidence import verify_scan_evidence, verify_single_evidence_file
+from services.rate_limit import rate_limit_heavy
 
 router = APIRouter(prefix="/api/scans", tags=["scans"])
 
@@ -97,7 +98,7 @@ def _to_scan_response(scan: Scan) -> ScanResponse:
     )
 
 
-@router.post("", response_model=ScanResponse)
+@router.post("", response_model=ScanResponse, dependencies=[Depends(rate_limit_heavy)])
 def create_scan(
     payload: ScanCreateRequest,
     current_user: User = Depends(require_roles("admin", "officer")),
@@ -241,6 +242,24 @@ def download_evidence_file(
     evidence_root = settings.resolved_evidence_dir.resolve()
     if not file_path.is_file() or not file_path.is_relative_to(evidence_root):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Evidence file missing on disk.")
+
+    integrity = verify_single_evidence_file(evidence, evidence_root=evidence_root)
+    if not integrity["valid"]:
+        record_audit(
+            db,
+            user=current_user.username,
+            action=ACTION_EVIDENCE_VERIFY,
+            obj=f"evidence:{evidence.id}",
+            details={
+                "scan_id": scan_id,
+                "valid": False,
+                "reason": integrity["reason"],
+            },
+        )
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=integrity["reason"],
+        )
 
     media_types = {
         "screenshot": "image/png",

@@ -68,7 +68,13 @@ class Settings(BaseSettings):
     SANDBOX_PAGE_TIMEOUT_MS: int = 15000
     SANDBOX_CONTAINER_TIMEOUT_SEC: int = 45
     MAX_UPLOAD_MB: int = 20
+    MAX_UPLOAD_ROWS: int = 10000
+    MAX_XLSX_UNCOMPRESSED_MB: int = 50
+    BACKUP_DIR: str = "./data/backups"
     WATCH_FOLDER_PATH: str = "./data/feeds/watch"
+    RATE_LIMIT_ENABLED: bool = True
+    RATE_LIMIT_LOGIN_PER_MIN: int = 30
+    RATE_LIMIT_HEAVY_PER_MIN: int = 30
     OLLAMA_BASE_URL: str = "http://127.0.0.1:11434"
     OLLAMA_MODEL: str = "qwen2.5:7b-instruct"
     USE_LLM: str | None = None
@@ -156,6 +162,16 @@ class Settings(BaseSettings):
     def resolved_demo_domain_intel_path(self) -> Path:
         """Return the resolved path to config/demo_domain_intel.yaml."""
         return resolve_project_path(self.DEMO_DOMAIN_INTEL_PATH)
+
+    @property
+    def resolved_backup_dir(self) -> Path:
+        """Return the resolved path to local backup archives."""
+        return resolve_project_path(self.BACKUP_DIR)
+
+
+def is_localhost_host(host: str | None) -> bool:
+    """Return True only for loopback hosts permitted for local-only network binding."""
+    return str(host or "").strip().lower() in {"127.0.0.1", "localhost", "::1"}
 
 
 settings = Settings()

@@ -112,3 +112,25 @@ Scoring rules, categories, and intelligence feeds live in YAML files under `conf
 4. **Config-driven rules** — Scoring weights, fraud categories, blacklist sources, and payment rules reside in `/config`.
 5. **Explainable red flags** — Every triggered flag records a human-readable reason.
 6. **Legal wording safety** — Section 79(3)(b) notice templates use placeholders until approved legal text is supplied.
+
+---
+
+## Security Controls, Backup/Restore, and Fresh Demo Database (Phase 11)
+
+- **Localhost binding:** `APP_HOST=127.0.0.1` (`run.bat`, `run.sh`, `vite.config.js`, and `docker-compose.yml` port mappings bind to `127.0.0.1` only).
+- **Rate limits & input validation:** Configurable sliding-window rate limits (`RATE_LIMIT_LOGIN_PER_MIN`, `RATE_LIMIT_HEAVY_PER_MIN` in `.env`) protect `/api/auth/login` and heavy endpoints (`/api/ingestion/upload`, `/api/scans`, `/api/scans/{id}/score`, `/api/scans/{id}/notice`, `/api/exports/consolidated`, `/api/demo/load-sample`). Upload validation blocks macro-enabled/ZIP-bomb `.xlsx` files, binary CSV payloads, invalid headers, and oversized row counts (`MAX_UPLOAD_ROWS`).
+- **Log privacy & security headers:** `SensitiveLogFilter` masks phone numbers, emails, bank account numbers, and bearer/password tokens across Python/Uvicorn loggers, and API responses set `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, and `Cache-Control: no-store`.
+- **Evidence re-verification:** Opening or downloading an evidence artifact (`GET /api/scans/{scan_id}/evidence/{evidence_id}/file`) re-computes its SHA-256 against the DB and `manifest.json`, refusing tampered artifacts with `409 Conflict`.
+- **Backup & safe restore:**
+  ```powershell
+  # Create a SHA-256 verified snapshot of database, config/, evidence/, and notices/
+  backend\.venv\Scripts\python.exe scripts/backup_resilex.py --zip
+
+  # Verify integrity and restore (refuses to overwrite existing data unless --force is passed)
+  backend\.venv\Scripts\python.exe scripts/restore_resilex.py data\backups\resilex_backup_<timestamp> --force
+  ```
+- **Fresh demo database:** Creates a new seeded SQLite database while **backing up and archiving** any existing database without deleting it:
+  ```powershell
+  backend\.venv\Scripts\python.exe scripts/fresh_demo_db.py
+  ```
+- **Audit-chain transparency:** Historical entries in the original development database prior to the `record_audit` serialization fix show a `previous_hash` break at `id=45` due to an earlier concurrent Dashboard polling loop; existing rows are never rewritten or deleted. New databases and new concurrent audit writes maintain an unbroken SHA-256 chain.

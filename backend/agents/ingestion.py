@@ -346,15 +346,29 @@ def validate_upload_file(filename: str, content: bytes, max_upload_mb: int | Non
             )
         try:
             with zipfile.ZipFile(io.BytesIO(content), "r") as zf:
-                names = zf.namelist()
+                infos = zf.infolist()
+                names = [info.filename for info in infos]
+                total_uncompressed = sum(max(info.file_size, 0) for info in infos)
         except zipfile.BadZipFile as exc:
             raise IngestionValidationError(
                 "Invalid .xlsx file: corrupt ZIP container.",
                 status_code=400,
             ) from exc
 
+        max_uncompressed = max(settings.MAX_XLSX_UNCOMPRESSED_MB, 1) * 1024 * 1024
+        if total_uncompressed > max_uncompressed:
+            raise IngestionValidationError(
+                f"Rejected .xlsx file: uncompressed contents exceed {settings.MAX_XLSX_UNCOMPRESSED_MB} MB safety limit.",
+                status_code=413,
+            )
+
         lowered_names = [name.lower() for name in names]
-        if any("vbaproject.bin" in name or ("vba" in name and name.endswith(".bin")) for name in lowered_names):
+        if any(
+            "vbaproject.bin" in name
+            or ("vba" in name and name.endswith(".bin"))
+            or name.startswith("xl/macrosheets/")
+            for name in lowered_names
+        ):
             raise IngestionValidationError(
                 "Rejected .xlsx file: embedded VBA macros (vbaProject.bin) are not permitted.",
                 status_code=400,
@@ -429,6 +443,11 @@ def parse_tabular_bytes(
             label = str(cell).strip() if cell is not None else ""
             if not label:
                 continue
+            if len(label) > 200 or any(ord(ch) < 32 for ch in label):
+                raise IngestionValidationError(
+                    "Rejected workbook: column header contains invalid control characters or exceeds 200 characters.",
+                    status_code=400,
+                )
             if label in seen_headers:
                 label = f"{label}_{col_idx + 1}"
             seen_headers.add(label)
@@ -465,6 +484,11 @@ def parse_tabular_bytes(
             label = cell.strip()
             if not label:
                 continue
+            if len(label) > 200 or any(ord(ch) < 32 for ch in label):
+                raise IngestionValidationError(
+                    "Rejected CSV: column header contains invalid control characters or exceeds 200 characters.",
+                    status_code=400,
+                )
             if label in seen_headers:
                 label = f"{label}_{col_idx + 1}"
             seen_headers.add(label)
@@ -491,6 +515,11 @@ def parse_tabular_bytes(
         raise IngestionValidationError(
             "File contains headers but no non-empty complaint rows.",
             status_code=400,
+        )
+    if len(rows) > max(settings.MAX_UPLOAD_ROWS, 1):
+        raise IngestionValidationError(
+            f"Uploaded file has {len(rows)} rows, exceeding MAX_UPLOAD_ROWS ({settings.MAX_UPLOAD_ROWS}).",
+            status_code=413,
         )
 
     return ParsedTable(

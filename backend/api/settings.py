@@ -35,6 +35,7 @@ from schemas.settings import (
     SourcesConfigUpdateRequest,
 )
 from services.audit import ACTION_SETTING_CHANGE, record_audit
+from services.rate_limit import rate_limit_heavy
 from services.sample_loader import load_sample_data
 
 router = APIRouter(tags=["settings"])
@@ -497,7 +498,7 @@ def update_settings_user(
     return _serialize_user(target)
 
 
-@router.post("/api/demo/load-sample", response_model=SampleLoadResponse)
+@router.post("/api/demo/load-sample", response_model=SampleLoadResponse, dependencies=[Depends(rate_limit_heavy)])
 def load_sample_demo_data(
     current_user: User = Depends(require_roles("admin")),
     db: Session = Depends(get_db),

@@ -25,6 +25,7 @@ from schemas.risk import (
     ScoreRequest,
 )
 from services.audit import ACTION_RISK_SCORE, record_audit
+from services.rate_limit import rate_limit_heavy
 
 router = APIRouter(tags=["risk-scoring"])
 
@@ -199,7 +200,7 @@ def _to_assessment_response(result: dict[str, Any]) -> RiskAssessmentResponse:
     )
 
 
-@router.post("/api/scans/{scan_id}/score", response_model=RiskAssessmentResponse)
+@router.post("/api/scans/{scan_id}/score", response_model=RiskAssessmentResponse, dependencies=[Depends(rate_limit_heavy)])
 def score_or_rescore_scan(
     scan_id: int,
     payload: ScoreRequest | None = None,

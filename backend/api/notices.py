@@ -26,6 +26,7 @@ from models.auth import User
 from models.inspection import Scan
 from schemas.notices import NoticeGenerateResponse, NoticeListResponse
 from services.audit import ACTION_EXPORT, ACTION_NOTICE_GENERATE, record_audit
+from services.rate_limit import rate_limit_heavy
 
 router = APIRouter(tags=["phase8-notices-exports"])
 
@@ -66,7 +67,7 @@ def _notice_to_response(
     )
 
 
-@router.post("/api/scans/{scan_id}/notice", response_model=NoticeGenerateResponse)
+@router.post("/api/scans/{scan_id}/notice", response_model=NoticeGenerateResponse, dependencies=[Depends(rate_limit_heavy)])
 def create_draft_notice(
     scan_id: int,
     current_user: User = Depends(require_roles("admin", "officer")),
@@ -200,7 +201,7 @@ def download_notice_file(
     )
 
 
-@router.get("/api/exports/consolidated")
+@router.get("/api/exports/consolidated", dependencies=[Depends(rate_limit_heavy)])
 def export_consolidated_records(
     file_format: str = Query(default="csv", alias="format"),
     scan_id: int | None = Query(default=None),

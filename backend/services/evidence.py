@@ -273,3 +273,62 @@ def verify_scan_evidence(
         "missing_files": missing_files,
         "message": message,
     }
+
+
+def verify_single_evidence_file(
+    evidence: Evidence,
+    *,
+    evidence_root: Path | None = None,
+) -> dict[str, Any]:
+    """Re-verify SHA-256 of a single evidence artifact against DB and manifest.json before serving."""
+    root = (Path(evidence_root) if evidence_root is not None else settings.resolved_evidence_dir).resolve()
+    resolved = Path(evidence.file_path).resolve()
+    if not resolved.is_relative_to(root) or not resolved.is_file():
+        return {
+            "valid": False,
+            "reason": "Evidence file missing or outside evidence vault.",
+            "expected_sha256": evidence.sha256,
+            "actual_sha256": None,
+        }
+
+    actual_hash = compute_sha256_file(resolved)
+    if actual_hash != evidence.sha256:
+        return {
+            "valid": False,
+            "reason": "Evidence integrity check failed: file SHA-256 does not match stored hash.",
+            "expected_sha256": evidence.sha256,
+            "actual_sha256": actual_hash,
+        }
+
+    scan_dir = get_scan_evidence_dir(evidence.scan_id, evidence_root=root)
+    manifest_path = (scan_dir / "manifest.json").resolve()
+    if manifest_path.is_file():
+        try:
+            manifest_data = json.loads(manifest_path.read_text(encoding="utf-8"))
+            by_path = {
+                str(Path(item["file_path"]).resolve()): item.get("sha256")
+                for item in manifest_data.get("artifacts", [])
+                if isinstance(item, dict) and item.get("file_path")
+            }
+            manifest_hash = by_path.get(str(resolved))
+            if manifest_hash != evidence.sha256:
+                return {
+                    "valid": False,
+                    "reason": "Evidence integrity check failed: manifest.json hash mismatch.",
+                    "expected_sha256": evidence.sha256,
+                    "actual_sha256": actual_hash,
+                }
+        except Exception as exc:
+            return {
+                "valid": False,
+                "reason": f"Evidence integrity check failed: corrupted manifest.json ({exc}).",
+                "expected_sha256": evidence.sha256,
+                "actual_sha256": actual_hash,
+            }
+
+    return {
+        "valid": True,
+        "reason": "ok",
+        "expected_sha256": evidence.sha256,
+        "actual_sha256": actual_hash,
+    }
