@@ -600,3 +600,123 @@ def test_zero_confirmed_flags_in_page_warning_ui_and_confirmed_gate_preserved(ph
     assert "confirmZeroFlagsOpen" in rp_src
     assert "Warning: 0 red flags are confirmed for this scan." in rp_src
     assert "Confirm & generate with 0 flags" in rp_src
+
+
+def test_export_confirmed_review_excludes_rejected_flags_and_marks_pending_unverified(phase8_env) -> None:
+    """Confirmed rows export only officer-confirmed flags matching the draft notice; Pending rows mark all flags unverified."""
+    client: TestClient = phase8_env["client"]
+    SessionLocal = phase8_env["session_factory"]
+    officer_tok = _login_token(client, *phase8_env["credentials"]["officer"])
+
+    with SessionLocal() as db:
+        comp_conf = Complaint(complaint_id="NCRP-2026-TN-0001", raw_text="https://fastprofit-india.example")
+        db.add(comp_conf)
+        db.flush()
+        dom_info = DomainInfo(
+            domain_name="fastprofit-india.example",
+            domain_age_days=11,
+            registration_details={"privacy_protected": True},
+            ip="198.51.100.42",
+            is_demo_data=True,
+            lookup_status="demo",
+        )
+        scan_conf = Scan(
+            complaint_id=comp_conf.id,
+            url="https://fastprofit-india.example",
+            final_url="http://127.0.0.1:8001/mock-sites/fake_investment/index.html",
+            scheme="https",
+            http_status=200,
+            page_title="FastProfit India VIP Desk",
+            is_demo_mock=True,
+            page_elements={"registration_form": True, "payment_page": True},
+        )
+        db.add_all([dom_info, scan_conf])
+        db.commit()
+        score_scan_risk(
+            db,
+            scan=scan_conf,
+            domain="fastprofit-india.example",
+            visible_text="Guaranteed returns 400% monthly! Pay Now to personal UPI rahul.sharma@ybl via checkout.",
+            html_text="<html><body>Pay Now rahul.sharma@ybl</body></html>",
+            domain_info=dom_info,
+            use_llm="never",
+            tesseract_cmd="",
+            persist=True,
+        )
+        scan_conf_id = scan_conf.id
+
+        _, scan_pend_id, _ = _create_scored_scan(
+            db,
+            complaint_id_str="NCRP-2026-TN-0002",
+            url="https://tn-wealthclub.example",
+            evidence_dir=phase8_env["evidence_dir"],
+        )
+        conf_flags = db.execute(select(RedFlag).where(RedFlag.scan_id == scan_conf_id)).scalars().all()
+        conf_risk_before = db.execute(select(Assessment.risk_percent).where(Assessment.scan_id == scan_conf_id)).scalar_one()
+        web_rules = [f.rule_id for f in conf_flags if f.category != "payment"]
+        pay_rules = [f.rule_id for f in conf_flags if f.category == "payment"]
+        assert "DOM_NO_WHOIS" in web_rules
+        assert len(web_rules) >= 2
+        assert len(pay_rules) >= 2
+
+    # Confirm 1 web flag + 1 payment flag; explicitly reject DOM_NO_WHOIS and a payment flag
+    kept_web_rule = next(r for r in web_rules if r != "DOM_NO_WHOIS")
+    kept_pay_rule = pay_rules[0]
+    rejected_pay_rule = pay_rules[1]
+    r_rev = client.post(
+        f"/api/scans/{scan_conf_id}/review",
+        headers=_auth_headers(officer_tok),
+        json={
+            "action": "accept",
+            "flag_decisions": {
+                "DOM_NO_WHOIS": "Rejected",
+                rejected_pay_rule: "Rejected",
+                kept_web_rule: "Confirmed",
+                kept_pay_rule: "Confirmed",
+            },
+        },
+    )
+    assert r_rev.status_code == 200
+
+    # Generate notice and confirm matching flag coverage
+    r_notice = client.post(f"/api/scans/{scan_conf_id}/notice", headers=_auth_headers(officer_tok))
+    assert r_notice.status_code == 200
+    notice_data = r_notice.json()
+    assert notice_data["confirmed_flags_count"] == 2
+    assert "DOM_NO_WHOIS" not in notice_data["rendered_preview"]
+    assert rejected_pay_rule not in notice_data["rendered_preview"]
+    assert kept_web_rule in notice_data["rendered_preview"]
+    assert kept_pay_rule in notice_data["rendered_preview"]
+
+    # Check CSV export for both Confirmed and Pending rows
+    csv_rows = list(
+        csv.reader(
+            io.StringIO(
+                client.get("/api/exports/consolidated?format=csv", headers=_auth_headers(officer_tok)).content.decode("utf-8-sig")
+            )
+        )
+    )
+    csv_by_cid = {r[0]: r for r in csv_rows[1:]}
+    conf_row = csv_by_cid["NCRP-2026-TN-0001"]
+    pend_row = csv_by_cid["NCRP-2026-TN-0002"]
+
+    # Column 14 = Payment Red Flags, Column 15 = Website Red Flags, Column 16 = Red-Flag Percentage
+    assert conf_row[14] == f"1: {kept_pay_rule}"
+    assert conf_row[15] == f"1: {kept_web_rule}"
+    assert "DOM_NO_WHOIS" not in conf_row[15]
+    assert float(conf_row[16]) == conf_risk_before
+
+    assert "(unverified)" in pend_row[14]
+    assert "(unverified):" in pend_row[15]
+    assert "DOM_NO_WHOIS" in pend_row[15]
+
+    # Check XLSX export matches CSV exactly
+    wb = load_workbook(
+        io.BytesIO(client.get("/api/exports/consolidated?format=xlsx", headers=_auth_headers(officer_tok)).content)
+    )
+    ws = wb.active
+    xlsx_by_cid = {ws.cell(r, 1).value: (ws.cell(r, 15).value, ws.cell(r, 16).value, ws.cell(r, 17).value) for r in range(2, ws.max_row + 1)}
+    assert xlsx_by_cid["NCRP-2026-TN-0001"] == (f"1: {kept_pay_rule}", f"1: {kept_web_rule}", conf_risk_before)
+    assert "(unverified)" in xlsx_by_cid["NCRP-2026-TN-0002"][0]
+    assert "(unverified):" in xlsx_by_cid["NCRP-2026-TN-0002"][1]
+    assert "DOM_NO_WHOIS" in xlsx_by_cid["NCRP-2026-TN-0002"][1]

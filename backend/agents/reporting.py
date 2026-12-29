@@ -118,6 +118,28 @@ def _format_report_final_url(scan: Scan) -> str:
     return scan.final_url or scan.url
 
 
+def _is_confirmed_red_flag(rf: RedFlag) -> bool:
+    return rf.officer_status == "Confirmed" or (
+        bool(rf.confirmed_by_officer) and rf.officer_status != "Rejected"
+    )
+
+
+def _format_export_flag_list(
+    category_flags: list[RedFlag],
+    *,
+    is_confirmed_review: bool,
+) -> str:
+    if is_confirmed_review:
+        confirmed = [f for f in category_flags if _is_confirmed_red_flag(f)]
+        if not confirmed:
+            return "0"
+        return f"{len(confirmed)}: {', '.join(f.rule_id for f in confirmed)}"
+
+    if not category_flags:
+        return "0 (unverified)"
+    return f"{len(category_flags)} (unverified): {', '.join(f.rule_id for f in category_flags)}"
+
+
 def find_tamil_font_path(explicit_font_path: Path | None = None) -> Path | None:
     """Locate a local Unicode font supporting Tamil script."""
     if explicit_font_path is not None:
@@ -383,7 +405,7 @@ def generate_draft_notice(
             "reason": rf.reason,
         }
         for rf in all_flags
-        if (rf.officer_status == "Confirmed" or (rf.confirmed_by_officer and rf.officer_status != "Rejected"))
+        if _is_confirmed_red_flag(rf)
     ]
 
     # Collect preserved evidence entries (respecting supporting_evidence_ids if officer selected specific ones)
@@ -560,8 +582,11 @@ def build_consolidated_records(
             else {"status": "Unknown", "source": ""}
         )
 
-        pay_flags = [f for f in flags if f.category == "payment"]
-        web_flags = [f for f in flags if f.category != "payment"]
+        all_pay_flags = [f for f in flags if f.category == "payment"]
+        all_web_flags = [f for f in flags if f.category != "payment"]
+        is_confirmed_review = bool(
+            assess and assess.review_status == "Confirmed" and assess.human_verification == "Confirmed"
+        )
 
         age_str = (
             f"{dom_info.domain_age_days} days"
@@ -578,18 +603,10 @@ def build_consolidated_records(
         hosting_str = " | ".join(host_parts) if host_parts else "Unavailable"
 
         pay_details = dict(pf.details or {}) if pf and isinstance(pf.details, dict) else {}
-        susp_pay = bool(pay_details.get("suspicious_payment")) or len(pay_flags) > 0
+        susp_pay = bool(pay_details.get("suspicious_payment")) or len(all_pay_flags) > 0
 
-        pay_flag_text = (
-            f"{len(pay_flags)}: {', '.join(f.rule_id for f in pay_flags)}"
-            if pay_flags
-            else "0"
-        )
-        web_flag_text = (
-            f"{len(web_flags)}: {', '.join(f.rule_id for f in web_flags)}"
-            if web_flags
-            else "0"
-        )
+        pay_flag_text = _format_export_flag_list(all_pay_flags, is_confirmed_review=is_confirmed_review)
+        web_flag_text = _format_export_flag_list(all_web_flags, is_confirmed_review=is_confirmed_review)
 
         row: dict[str, Any] = {
             "Complaint ID": complaint.complaint_id if complaint else "",
