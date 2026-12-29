@@ -55,6 +55,8 @@ class Settings(BaseSettings):
     DEMO_MODE: bool = False
     GEOLITE2_ASN_PATH: str = "./data/feeds/GeoLite2-ASN.mmdb"
     CONFIG_DIR: str = "./config"
+    TEMPLATES_DIR: str = "./config/templates"
+    NOTICES_DIR: str = "./data/notices"
     EVIDENCE_DIR: str = "./data/evidence"
     MOCK_SITES_DIR: str = "./data/mock_sites"
     DEMO_HOSTS_PATH: str = "./config/demo_hosts.yaml"
@@ -129,6 +131,16 @@ class Settings(BaseSettings):
     def resolved_evidence_dir(self) -> Path:
         """Return the resolved path to the write-once evidence vault root."""
         return resolve_project_path(self.EVIDENCE_DIR)
+
+    @property
+    def resolved_templates_dir(self) -> Path:
+        """Return the resolved path to notice Jinja2 templates."""
+        return resolve_project_path(self.TEMPLATES_DIR)
+
+    @property
+    def resolved_notices_dir(self) -> Path:
+        """Return the resolved path to generated draft notice files."""
+        return resolve_project_path(self.NOTICES_DIR)
 
     @property
     def resolved_mock_sites_dir(self) -> Path:
