@@ -21,7 +21,7 @@ from agents.correlation import (
     normalize_domain,
 )
 from agents.domain_intel import lookup_domain_intelligence
-from agents.payment import _load_brands, analyze_scan_payments
+from agents.payment import _load_brands, analyze_scan_payments, detect_claimed_brands_with_evidence
 from app.config import CONFIG_FILES, load_yaml_file, settings
 from models.assessment import Assessment, RedFlag
 from models.inspection import DomainInfo, Scan
@@ -261,9 +261,16 @@ def score_scan_risk(
     applicable_flags: list[dict[str, Any]] = []
     not_applicable_flags: list[dict[str, Any]] = []
 
-    def _add_flag(rule_id: str, category: str, status: str, reason: str) -> None:
+    def _add_flag(
+        rule_id: str,
+        category: str,
+        status: str,
+        reason: str,
+        *,
+        weight_override: float | None = None,
+    ) -> None:
         meta = flags_map.get(rule_id, {})
-        weight = float(meta.get("weight", 10))
+        weight = float(weight_override if weight_override is not None else meta.get("weight", 10))
         rec = {
             "rule_id": rule_id,
             "category": str(meta.get("category") or category),
@@ -391,21 +398,29 @@ def score_scan_risk(
     )
 
     brands_catalog = _load_brands(config_dir)
-    text_for_brands = f"{scan.page_title if scan else ''}\n{vis_text}\n{raw_html}".lower()
-    claimed_brands = [
-        b for b in brands_catalog
-        if any(re.search(rf"\b{re.escape(str(kw).lower())}\b", text_for_brands) for kw in (b.get("keywords") or []) if len(str(kw)) >= 3)
-    ]
+    claimed_brands = detect_claimed_brands_with_evidence(
+        page_title=scan.page_title if scan else "",
+        visible_text=vis_text,
+        html_text=raw_html,
+        site_domain=site_domain,
+        brands=brands_catalog,
+        config_dir=config_dir,
+    )
 
     if active_dom_info and (active_dom_info.ssl_issuer is not None or active_dom_info.ssl_valid_now is not None):
         issuer_low = (active_dom_info.ssl_issuer or "").lower()
         free_ssl_on_impersonated = bool(claimed_brands and ("let's encrypt" in issuer_low or "zerossl" in issuer_low))
         ssl_susp = active_dom_info.ssl_valid_now is False or free_ssl_on_impersonated
+        ssl_brand_note = (
+            f" ({claimed_brands[0].get('name')}: {claimed_brands[0].get('match_summary')})"
+            if free_ssl_on_impersonated and claimed_brands and claimed_brands[0].get("match_summary")
+            else ""
+        )
         _add_flag(
             "DOM_SSL_SUSP",
             "domain",
             "triggered" if ssl_susp else "clear",
-            "SSL certificate is invalid/expired or uses free DV SSL while impersonating an institutional brand."
+            f"SSL certificate is invalid/expired or uses free DV SSL while impersonating an institutional brand{ssl_brand_note}."
             if ssl_susp
             else f"SSL certificate issued by {active_dom_info.ssl_issuer} is valid.",
         )
@@ -484,7 +499,13 @@ def score_scan_risk(
             persist=persist,
         )
         for pflag in payment_summary["payment_flags"]:
-            _add_flag(pflag["rule_id"], "payment", pflag["status"], pflag["reason"])
+            _add_flag(
+                pflag["rule_id"],
+                "payment",
+                pflag["status"],
+                pflag["reason"],
+                weight_override=pflag.get("weight"),
+            )
         for pna in payment_summary["not_applicable_flags"]:
             _add_flag(pna["rule_id"], "payment", "not_applicable", pna["reason"])
 
@@ -505,16 +526,20 @@ def score_scan_risk(
         # Impersonates brand not matching site_domain
         brand_impersonation = False
         impersonated_names: list[str] = []
+        impersonated_evidence: list[str] = []
         for br in claimed_brands:
             officials = [normalize_domain(d) for d in (br.get("official_domains") or [])]
             if site_domain and site_domain not in officials:
                 brand_impersonation = True
                 impersonated_names.append(str(br.get("name")))
+                if br.get("match_summary"):
+                    impersonated_evidence.append(f"{br.get('name')}: {br['match_summary']}")
+        evidence_suffix = f" ({'; '.join(impersonated_evidence)})" if impersonated_evidence else ""
         _add_flag(
             "CNT_FAKE_IDENTITY",
             "content",
             "triggered" if brand_impersonation else "clear",
-            f"Impersonates {', '.join(impersonated_names)} on non-official domain '{site_domain}'."
+            f"Impersonates {', '.join(impersonated_names)} on non-official domain '{site_domain}'{evidence_suffix}."
             if brand_impersonation
             else "No government, bank, or institutional brand impersonation detected.",
         )
@@ -553,7 +578,7 @@ def score_scan_risk(
         contacts = list(elements.get("contact_samples") or [])
         fake_contact = bool(
             (brand_impersonation and contacts)
-            or any(c.startswith("@") for c in contacts) and ("bank" in content_blob or "loan" in content_blob or "investment" in content_blob)
+            or any(c.startswith("@") for c in contacts) and ("bank" in content_blob or "loan" in content_blob or "invest" in content_blob)
             or ("gmail.com" in content_blob and brand_impersonation)
         )
         _add_flag(
@@ -582,7 +607,7 @@ def score_scan_risk(
             "CNT_BRAND_MISMATCH",
             "content",
             "triggered" if brand_impersonation else "clear",
-            f"Branding references {', '.join(impersonated_names)} while domain is '{site_domain}'."
+            f"Branding references {', '.join(impersonated_names)} while domain is '{site_domain}'{evidence_suffix}."
             if brand_impersonation
             else "Page branding does not contradict domain identity.",
         )
@@ -689,13 +714,17 @@ def score_scan_risk(
     )
 
     assoc_bl = bool(bl_res.get("related_blacklisted_domains"))
+    assoc_items = bl_res.get("related_blacklisted_labeled") or [
+        f"{item} ({'upi_id' if '@' in str(item) and not str(item).startswith('@') else ('social_handle' if str(item).startswith('@') else 'domain')})"
+        for item in (bl_res.get("related_blacklisted_domains") or [])
+    ]
     _add_flag(
         "INT_ASSOC_BLACKLIST",
         "intel",
         "triggered" if assoc_bl else "clear",
-        f"Associated with blacklisted domain(s): {', '.join(bl_res['related_blacklisted_domains'])}."
+        f"Associated with blacklisted indicator(s): {', '.join(assoc_items)}."
         if assoc_bl
-        else "No direct association with blacklisted domains.",
+        else "No direct association with blacklisted indicators.",
     )
 
     assoc_mal = bool(bad_hosting_hit or any(m.get("match_type") == "related_infra" for m in (corr_res.get("similar_domains") or [])))

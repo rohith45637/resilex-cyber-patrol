@@ -129,15 +129,23 @@ def check_domain_blacklist(
     related_infra_entries = intel_ctx["related_infra_links"].get(norm, [])
 
     related_blacklisted: list[str] = []
+    related_blacklisted_labeled: list[str] = []
+
+    def _append_related(indicator_val: str, ind_type: str) -> None:
+        if indicator_val not in related_blacklisted:
+            related_blacklisted.append(indicator_val)
+            related_blacklisted_labeled.append(f"{indicator_val} ({ind_type})")
+
     for ent in local_entries:
         for rel in parse_related_domains(ent.related_domains):
-            if rel in blacklisted_doms and rel not in related_blacklisted:
-                related_blacklisted.append(rel)
+            if rel in blacklisted_doms:
+                _append_related(rel, "domain")
     for ent in related_infra_entries:
         if ent.list_type in {"blacklisted", "actioned"}:
-            parent_dom = normalize_domain(ent.indicator)
-            if parent_dom and parent_dom not in related_blacklisted:
-                related_blacklisted.append(parent_dom)
+            ind_type = (ent.indicator_type or "indicator").strip().lower()
+            parent_val = normalize_domain(ent.indicator) if ind_type in {"domain", "url", "email"} else str(ent.indicator).strip()
+            if parent_val:
+                _append_related(parent_val, ind_type)
 
     sources_checked: list[dict[str, Any]] = []
     local_enabled = True
@@ -199,7 +207,7 @@ def check_domain_blacklist(
         if best_status is None and related_blacklisted:
             best_status = BL_SUSPECTED
             best_source = "Local Internal Intelligence (Related Infrastructure)"
-            best_reason = f"Linked via related_domains to blacklisted domain(s): {', '.join(related_blacklisted)}"
+            best_reason = f"Linked via related_domains to blacklisted indicator(s): {', '.join(related_blacklisted_labeled)}"
             best_reliability = "Medium"
 
         if best_status is None:
@@ -354,6 +362,7 @@ def check_domain_blacklist(
         "later_internal_complaints": later_complaints,
         "previous_action": best_action,
         "related_blacklisted_domains": related_blacklisted,
+        "related_blacklisted_labeled": related_blacklisted_labeled,
         "sources_checked": sources_checked,
         "indicator_disclaimer": INDICATOR_DISCLAIMER,
     }

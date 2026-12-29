@@ -73,7 +73,7 @@ brands:
     official_domains:
       - "npci.org.in"
       - "bhimupi.org.in"
-    keywords: ["npci", "bhim", "upi", "rupay"]
+    keywords: ["npci", "bhim", "bhim upi", "npci bhim"]
 
   - id: epfo
     name: "Employees' Provident Fund Organisation (EPFO)"
@@ -89,4 +89,4 @@ brands:
     official_domains:
       - "cybercrime.gov.in"
       - "i4c.mha.gov.in"
-    keywords: ["cybercrime", "ncrp", "i4c", "1930"]
+    keywords: ["cybercrime.gov.in", "cybercrime portal", "national cyber crime", "ncrp", "i4c", "helpline 1930"]

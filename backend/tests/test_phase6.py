@@ -592,3 +592,265 @@ def test_demo_mock_scan_uses_original_domain_triggers_blacklist_and_matches_coun
         f"({api_data['applicable_count']} applicable criteria; {len(api_data['not_applicable_flags'])} not applicable)"
         in api_data["data_completeness_note"]
     )
+
+
+def test_kuber_mock_page_no_government_identity_flag_and_generic_cybercrime_ignored(
+    phase6_env,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Kuber mock page (including DEMO MOCK cybercrime footer and UPI QR alt text) must not trigger government/brand flags."""
+    SessionLocal = phase6_env["session_factory"]
+    monkeypatch.setattr(settings, "DEMO_MODE", True)
+    html_body = DEMO_LOAN_HTML_PATH.read_text(encoding="utf-8")
+    visible_with_footer = (
+        "Kuber Cash Instant Personal Loan Portal\n"
+        "Zero CIBIL check! Instant INR 50,000 disbursement within 5 minutes.\n"
+        "Pay a refundable INR 1,499 processing fee & NOC fee to unlock your sanctioned loan immediately.\n"
+        "Report cybercrime awareness note.\n"
+        "DEMO MOCK — Fictional cybercrime simulation site for local RESILEX training only."
+    )
+
+    with SessionLocal() as db:
+        scan = Scan(
+            url="https://kuber-cash-loan.example",
+            final_url="http://127.0.0.1:8001/mock-sites/fake_loan_app/index.html",
+            scheme="https",
+            http_status=200,
+            page_title="Kuber Cash Instant Loan App - 5 Minute Approval",
+            is_demo_mock=True,
+            page_elements={"registration_form": True, "payment_page": True, "login_page": False},
+        )
+        db.add(scan)
+        db.commit()
+
+        res = score_scan_risk(
+            db,
+            scan=scan,
+            domain="kuber-cash-loan.example",
+            visible_text=visible_with_footer,
+            html_text=html_body,
+            screenshot_bytes=DEMO_QR_PATH.read_bytes(),
+            use_llm="never",
+            tesseract_cmd="",
+            persist=True,
+        )
+
+    triggered = {f["rule_id"]: f for f in res["triggered_flags"]}
+    assert "CNT_FAKE_IDENTITY" not in triggered
+    assert "CNT_BRAND_MISMATCH" not in triggered
+    if "PAY_METHOD_ODD" in triggered:
+        assert "National Cyber Crime Reporting Portal" not in triggered["PAY_METHOD_ODD"]["reason"]
+
+
+def test_real_government_claiming_fixture_triggers_with_snippet_and_ignores_footer(phase6_env) -> None:
+    """Real government-claiming page triggers CNT_FAKE_IDENTITY, CNT_BRAND_MISMATCH, PAY_METHOD_ODD with matched snippet and location."""
+    SessionLocal = phase6_env["session_factory"]
+
+    with SessionLocal() as db:
+        # 1. Real government identity claim in title/heading
+        scan_gov = Scan(
+            url="https://refund-cyberhelp-india.example",
+            final_url="https://refund-cyberhelp-india.example",
+            scheme="https",
+            http_status=200,
+            page_title="National Cyber Crime Reporting Portal - Victim Fee Refund",
+            is_demo_mock=False,
+            page_elements={"registration_form": True, "payment_page": True, "login_page": False},
+        )
+        db.add(scan_gov)
+        db.commit()
+
+        gov_html = (
+            "<html><head><title>National Cyber Crime Reporting Portal - Victim Fee Refund</title></head>"
+            "<body><h1>Official cybercrime.gov.in I4C Verification Desk</h1>"
+            "<p>Deposit security fee via UPI to desk.verify@ybl</p></body></html>"
+        )
+        res_gov = score_scan_risk(
+            db,
+            scan=scan_gov,
+            domain="refund-cyberhelp-india.example",
+            visible_text="Official cybercrime.gov.in I4C Verification Desk. Deposit security fee via UPI to desk.verify@ybl.",
+            html_text=gov_html,
+            use_llm="never",
+            tesseract_cmd="",
+            persist=False,
+        )
+        trig_gov = {f["rule_id"]: f for f in res_gov["triggered_flags"]}
+        assert "CNT_FAKE_IDENTITY" in trig_gov
+        assert "CNT_BRAND_MISMATCH" in trig_gov
+        assert "PAY_METHOD_ODD" in trig_gov
+        assert "page title" in trig_gov["CNT_FAKE_IDENTITY"]["reason"]
+        assert "National Cyber Crime Reporting Portal" in trig_gov["CNT_FAKE_IDENTITY"]["reason"]
+        assert "page title" in trig_gov["CNT_BRAND_MISMATCH"]["reason"]
+        assert "page title" in trig_gov["PAY_METHOD_ODD"]["reason"]
+
+        # 2. Same domain reference ONLY inside <footer> or DEMO MOCK disclaimer must be ignored
+        scan_footer = Scan(
+            url="https://benign-portal.example",
+            final_url="https://benign-portal.example",
+            scheme="https",
+            http_status=200,
+            page_title="Acme Merchant Portal",
+            is_demo_mock=True,
+            page_elements={"payment_page": True},
+        )
+        db.add(scan_footer)
+        db.commit()
+
+        footer_html = (
+            "<html><body><h1>Acme Online Payments</h1><p>Pay order #42 via acme.payments@ybl</p>"
+            "<footer>DEMO MOCK — For reporting real cybercrime visit cybercrime.gov.in or RBI portal.</footer>"
+            "</body></html>"
+        )
+        res_footer = score_scan_risk(
+            db,
+            scan=scan_footer,
+            domain="benign-portal.example",
+            visible_text="Acme Online Payments. Pay order #42 via acme.payments@ybl.",
+            html_text=footer_html,
+            use_llm="never",
+            tesseract_cmd="",
+            persist=False,
+        )
+        trig_footer = {f["rule_id"] for f in res_footer["triggered_flags"]}
+        assert "CNT_FAKE_IDENTITY" not in trig_footer
+        assert "CNT_BRAND_MISMATCH" not in trig_footer
+
+
+def test_business_vpa_not_personal_and_weak_vs_strong_pay_personal_acc(phase6_env) -> None:
+    """Business VPAs must not trigger PAY_PERSONAL_ACC; strong personal signals fire at full weight with signal names, weak ones reduce weight & require verification."""
+    SessionLocal = phase6_env["session_factory"]
+
+    with SessionLocal() as db:
+        # 1. Business-looking VPA -> clear
+        res_biz = analyze_scan_payments(
+            db,
+            domain="acme-shop.example",
+            visible_text="Acme Cloud Store checkout. Pay order invoice via UPI acme.payments@ybl or support.billing@okicici.",
+            html_text="<html><body>Pay via UPI acme.payments@ybl</body></html>",
+            tesseract_cmd="",
+            persist=False,
+        )
+        biz_flags = {f["rule_id"]: f for f in res_biz["payment_flags"]}
+        assert biz_flags["PAY_PERSONAL_ACC"]["status"] == "clear"
+
+        # 2. Strong signal: business claim directed to personal-looking VPA
+        res_strong = analyze_scan_payments(
+            db,
+            domain="alpha-invest.example",
+            visible_text="Alpha Capital Enterprises Pvt Ltd official desk. Pay deposit to rahul.sharma@ybl.",
+            html_text="<html><body>Pay deposit to rahul.sharma@ybl</body></html>",
+            tesseract_cmd="",
+            persist=False,
+        )
+        strong_flags = {f["rule_id"]: f for f in res_strong["payment_flags"]}
+        assert strong_flags["PAY_PERSONAL_ACC"]["status"] == "triggered"
+        assert strong_flags["PAY_PERSONAL_ACC"]["weight"] == 15.0
+        assert "VPA name looks like a person's name" in strong_flags["PAY_PERSONAL_ACC"]["reason"]
+        assert "business/brand claim directed to personal-looking VPA" in strong_flags["PAY_PERSONAL_ACC"]["reason"]
+
+        # 3. Weak signal: single ambiguous VPA local-part with digits and no personal wording -> lower weight + Requires Verification
+        res_weak = analyze_scan_payments(
+            db,
+            domain="quickpay-desk.example",
+            visible_text="QuickPay Portal order checkout. Pay via UPI vikram99@ybl.",
+            html_text="<html><body>Pay via UPI vikram99@ybl</body></html>",
+            tesseract_cmd="",
+            persist=False,
+        )
+        weak_flags = {f["rule_id"]: f for f in res_weak["payment_flags"]}
+        assert weak_flags["PAY_PERSONAL_ACC"]["status"] == "triggered"
+        assert weak_flags["PAY_PERSONAL_ACC"]["weight"] == 5.0
+        assert weak_flags["PAY_PERSONAL_ACC"].get("verification_status") == "Requires Verification"
+        assert "Requires Verification" in weak_flags["PAY_PERSONAL_ACC"]["reason"]
+
+
+def test_int_assoc_blacklist_labels_non_domain_indicators(phase6_env) -> None:
+    """INT_ASSOC_BLACKLIST must say 'blacklisted indicator(s)' and label UPI IDs and handles by type."""
+    SessionLocal = phase6_env["session_factory"]
+
+    with SessionLocal() as db:
+        db.add(
+            IntelEntry(
+                indicator="fastprofit.desk@ybl",
+                indicator_type="upi_id",
+                list_type="blacklisted",
+                source="NPCI Mule Watchlist",
+                related_domains="fastprofit-india.example",
+            )
+        )
+        db.add(
+            IntelEntry(
+                indicator="@vip_fastprofit_demo",
+                indicator_type="telegram",
+                list_type="blacklisted",
+                source="Social Patrol Feed",
+                related_domains="fastprofit-india.example",
+            )
+        )
+        scan = Scan(
+            url="https://fastprofit-india.example",
+            final_url="https://fastprofit-india.example",
+            scheme="https",
+            http_status=200,
+            page_title="FastProfit Desk",
+        )
+        db.add(scan)
+        db.commit()
+
+        res = score_scan_risk(
+            db,
+            scan=scan,
+            domain="fastprofit-india.example",
+            visible_text="FastProfit trading portal",
+            html_text="<html><body>FastProfit</body></html>",
+            use_llm="never",
+            tesseract_cmd="",
+            persist=False,
+        )
+
+    assoc_flag = next(f for f in res["triggered_flags"] if f["rule_id"] == "INT_ASSOC_BLACKLIST")
+    assert assoc_flag["weight"] == 10.0
+    assert "blacklisted indicator(s):" in assoc_flag["reason"]
+    assert "blacklisted domain(s)" not in assoc_flag["reason"]
+    assert "fastprofit.desk@ybl (upi_id)" in assoc_flag["reason"]
+    assert "@vip_fastprofit_demo (telegram)" in assoc_flag["reason"]
+
+
+def test_cnt_fake_contact_triggers_for_invest_and_handle_without_brand(phase6_env) -> None:
+    """A page saying 'Invest' with an @handle must trigger CNT_FAKE_CONTACT even when no brand is claimed."""
+    SessionLocal = phase6_env["session_factory"]
+
+    with SessionLocal() as db:
+        scan = Scan(
+            url="https://fastprofit-invest.example",
+            final_url="https://fastprofit-invest.example",
+            scheme="https",
+            http_status=200,
+            page_title="Daily Equity VIP Desk",
+            page_elements={
+                "registration_form": False,
+                "login_page": False,
+                "payment_page": False,
+                "contact_info": True,
+                "contact_samples": ["@vip_fastprofit_demo"],
+            },
+        )
+        db.add(scan)
+        db.commit()
+
+        res = score_scan_risk(
+            db,
+            scan=scan,
+            domain="fastprofit-invest.example",
+            visible_text="Invest INR 10,000 today and join our support Telegram @vip_fastprofit_demo.",
+            html_text="<html><body><h1>Daily Equity VIP Desk</h1><p>Invest INR 10,000 today. Telegram: @vip_fastprofit_demo</p></body></html>",
+            use_llm="never",
+            tesseract_cmd="",
+            persist=False,
+        )
+
+    trig_ids = {f["rule_id"]: f for f in res["triggered_flags"]}
+    assert "CNT_FAKE_IDENTITY" not in trig_ids
+    assert "CNT_FAKE_CONTACT" in trig_ids
+    assert "@vip_fastprofit_demo" in trig_ids["CNT_FAKE_CONTACT"]["reason"]

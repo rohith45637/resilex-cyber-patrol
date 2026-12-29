@@ -78,7 +78,34 @@ _IFRAME_SRC_RE = re.compile(r"<iframe[^>]+src\s*=\s*[\"']([^\"']+)[\"']", re.IGN
 _URL_IN_TEXT_RE = re.compile(r"https?://[^\s\"'<>]+", re.IGNORECASE)
 
 _PERSONAL_NAME_HINT_RE = re.compile(r"^[a-z]+(?:[._][a-z]+)+\d*$", re.IGNORECASE)
+_WEAK_PERSONAL_VPA_RE = re.compile(r"^[a-z]{3,14}\d{2,4}$", re.IGNORECASE)
 _COMPANY_SUFFIXES = ("ltd", "limited", "pvt", "llp", "inc", "corp", "bank", "enterprises", "services", "desk", "official")
+_BUSINESS_VPA_TOKENS = {
+    "desk", "fee", "fees", "qr", "pay", "payment", "payments", "loan", "loans",
+    "trading", "trade", "vip", "cash", "support", "help", "helpdesk", "care",
+    "billing", "bill", "merchant", "merchants", "official", "portal", "club",
+    "admin", "info", "order", "orders", "service", "services", "ltd", "limited",
+    "pvt", "llp", "inc", "corp", "bank", "enterprises", "enterprise", "store",
+    "shop", "mart", "bazaar", "finance", "fintech", "invest", "capital", "wealth",
+    "fund", "funds", "profit", "arbitrage", "yield", "pool", "task", "hr", "jobs",
+    "recruit", "team", "dept", "office", "verify", "kyc", "update", "reward",
+    "claims", "claim", "agent", "backup", "node", "wallet", "crypto", "usdt",
+}
+_GENERIC_IDENTITY_TERMS = {
+    "cybercrime", "cyber crime", "upi", "pan", "gst", "itr", "dak", "epf",
+    "uan", "rupay", "ut", "1930", "bank", "portal", "government", "india",
+}
+_SCRIPT_STYLE_RE = re.compile(r"<(?:script|style)\b[^>]*>.*?</(?:script|style)>", re.IGNORECASE | re.DOTALL)
+_FOOTER_TAG_RE = re.compile(r"<footer\b[^>]*>(.*?)</footer>", re.IGNORECASE | re.DOTALL)
+_TITLE_TAG_RE = re.compile(r"<title\b[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
+_HEADING_TAG_RE = re.compile(r"<h[1-4]\b[^>]*>(.*?)</h[1-4]>", re.IGNORECASE | re.DOTALL)
+_ALT_OR_TITLE_ATTR_RE = re.compile(r"\b(?:alt|title)\s*=\s*[\"']([^\"']+)[\"']", re.IGNORECASE)
+_LOGO_ELEMENT_RE = re.compile(
+    r"<(?:div|span|a|p)\b[^>]*(?:id|class)\s*=\s*[\"'][^\"']*(?:logo|brand)[^\"']*[\"'][^>]*>(.*?)</(?:div|span|a|p)>",
+    re.IGNORECASE | re.DOTALL,
+)
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+_DEMO_MOCK_LINE_RE = re.compile(r"\bDEMO\s+MOCK\b[^\n\r<]*", re.IGNORECASE)
 
 
 def _load_rules_weights(config_dir: Path | None = None) -> dict[str, dict[str, Any]]:
@@ -132,14 +159,196 @@ def _extract_crypto_wallets(text: str) -> list[str]:
     return wallets
 
 
-def _detect_claimed_brands(text_blob: str, brands: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    low = (text_blob or "").lower()
+def _strip_html_tags(text: str) -> str:
+    cleaned = _HTML_TAG_RE.sub(" ", text or "")
+    return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _scrub_demo_mock_text(text: str) -> str:
+    scrubbed = _DEMO_MOCK_LINE_RE.sub(" ", text or "")
+    return re.sub(r"\s+", " ", scrubbed).strip()
+
+
+def _extract_meaningful_zones(
+    *,
+    page_title: str = "",
+    visible_text: str = "",
+    html_text: str = "",
+    site_domain: str = "",
+) -> list[tuple[str, str]]:
+    """Extract title, headings, logo/alt text, first screen text, and domain while ignoring footers and DEMO MOCK."""
+    raw = html_text or ""
+    raw_no_scripts = _SCRIPT_STYLE_RE.sub(" ", raw)
+
+    footer_texts: list[str] = []
+    for fmatch in _FOOTER_TAG_RE.findall(raw_no_scripts):
+        ftext = _strip_html_tags(fmatch)
+        if ftext:
+            footer_texts.append(ftext)
+
+    clean_html = _FOOTER_TAG_RE.sub(" ", raw_no_scripts)
+    clean_html = _DEMO_MOCK_LINE_RE.sub(" ", clean_html)
+
+    title_parts: list[str] = []
+    if page_title:
+        title_parts.append(_scrub_demo_mock_text(page_title))
+    for tmatch in _TITLE_TAG_RE.findall(clean_html):
+        tclean = _scrub_demo_mock_text(_strip_html_tags(tmatch))
+        if tclean and tclean not in title_parts:
+            title_parts.append(tclean)
+
+    heading_parts = [
+        _scrub_demo_mock_text(_strip_html_tags(h))
+        for h in _HEADING_TAG_RE.findall(clean_html)
+    ]
+    heading_text = " | ".join(h for h in heading_parts if h)
+
+    logo_parts = [_scrub_demo_mock_text(a) for a in _ALT_OR_TITLE_ATTR_RE.findall(clean_html)]
+    logo_parts.extend(
+        _scrub_demo_mock_text(_strip_html_tags(lg))
+        for lg in _LOGO_ELEMENT_RE.findall(clean_html)
+    )
+    logo_text = " | ".join(p for p in logo_parts if p)
+
+    vis = visible_text or ""
+    for ftext in footer_texts:
+        vis = vis.replace(ftext, " ")
+        vis_no_demo = _scrub_demo_mock_text(ftext)
+        if vis_no_demo:
+            vis = vis.replace(vis_no_demo, " ")
+    if not vis.strip() and clean_html:
+        body_no_title = _TITLE_TAG_RE.sub(" ", clean_html)
+        vis = _strip_html_tags(body_no_title)
+    first_screen = _scrub_demo_mock_text(vis)[:1200]
+
+    zones: list[tuple[str, str]] = []
+    if title_parts:
+        zones.append(("page title", " | ".join(p for p in title_parts if p)))
+    if heading_text:
+        zones.append(("heading", heading_text))
+    if logo_text:
+        zones.append(("logo/alt text", logo_text))
+    if first_screen:
+        zones.append(("first screen", first_screen))
+    if site_domain:
+        zones.append(("domain", site_domain.strip()))
+    return [(z, txt) for z, txt in zones if txt]
+
+
+def _brand_identity_terms(brand: dict[str, Any]) -> list[str]:
+    candidates: list[str] = []
+    raw_name = str(brand.get("name") or "").strip()
+    if raw_name:
+        candidates.append(raw_name)
+        base_name = re.sub(r"\s*\([^)]*\)\s*", " ", raw_name).strip()
+        if base_name and base_name.lower() != raw_name.lower():
+            candidates.append(base_name)
+    for dom in brand.get("official_domains") or []:
+        d = normalize_domain(str(dom))
+        if d:
+            candidates.append(d)
+    for kw in brand.get("keywords") or []:
+        k = str(kw).strip()
+        if k:
+            candidates.append(k)
+
+    filtered: list[str] = []
+    seen: set[str] = set()
+    for term in candidates:
+        low = term.lower().strip()
+        if len(low) < 3 or low in _GENERIC_IDENTITY_TERMS or low in seen:
+            continue
+        seen.add(low)
+        filtered.append(term)
+    filtered.sort(key=len, reverse=True)
+    return filtered
+
+
+def detect_claimed_brands_with_evidence(
+    *,
+    page_title: str = "",
+    visible_text: str = "",
+    html_text: str = "",
+    site_domain: str = "",
+    brands: list[dict[str, Any]] | None = None,
+    config_dir: Path | None = None,
+) -> list[dict[str, Any]]:
+    """Detect brand/government identities via whole-word matches in meaningful zones only."""
+    catalog = brands if brands is not None else _load_brands(config_dir)
+    zones = _extract_meaningful_zones(
+        page_title=page_title,
+        visible_text=visible_text,
+        html_text=html_text,
+        site_domain=site_domain,
+    )
+    if not zones:
+        return []
+
     matched: list[dict[str, Any]] = []
-    for brand in brands:
-        kws = [str(k).lower() for k in (brand.get("keywords") or []) if len(str(k)) >= 3]
-        if any(re.search(rf"\b{re.escape(kw)}\b", low) for kw in kws):
-            matched.append(brand)
+    for brand in catalog:
+        terms = _brand_identity_terms(brand)
+        hit: dict[str, Any] | None = None
+        for zone_name, zone_text in zones:
+            for term in terms:
+                pattern = re.compile(rf"(?<![A-Za-z0-9]){re.escape(term)}(?![A-Za-z0-9])", re.IGNORECASE)
+                m = pattern.search(zone_text)
+                if m:
+                    start = max(0, m.start() - 25)
+                    end = min(len(zone_text), m.end() + 45)
+                    snippet = zone_text[start:end].strip()
+                    matched_txt = m.group(0)
+                    hit = dict(brand)
+                    hit["matched_term"] = matched_txt
+                    hit["matched_location"] = zone_name
+                    hit["matched_snippet"] = snippet
+                    hit["match_summary"] = f"matched '{matched_txt}' in {zone_name} (\"{snippet}\")"
+                    break
+            if hit is not None:
+                break
+        if hit is not None:
+            matched.append(hit)
     return matched
+
+
+def _detect_claimed_brands(text_blob: str, brands: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return detect_claimed_brands_with_evidence(visible_text=text_blob, brands=brands)
+
+
+def _classify_upi_personal_signal(vpa: str, site_domain: str = "") -> str:
+    """Classify whether a UPI VPA local-part strongly or weakly looks like a personal name."""
+    if not vpa or "@" not in vpa:
+        return "none"
+    local = vpa.split("@", 1)[0].lower()
+    raw_tokens = [t for t in re.split(r"[._-]+", local) if t]
+    if not raw_tokens:
+        return "none"
+
+    alpha_tokens = [re.sub(r"\d+$", "", tok) for tok in raw_tokens]
+    alpha_tokens = [t for t in alpha_tokens if t]
+    if not alpha_tokens:
+        return "none"
+
+    if any(t in _BUSINESS_VPA_TOKENS for t in alpha_tokens):
+        return "none"
+
+    domain_stems = {
+        tok
+        for tok in re.split(r"[-.]", (site_domain or "").split(".")[0].lower())
+        if len(tok) >= 3
+    }
+    if alpha_tokens and all(t in domain_stems for t in alpha_tokens):
+        return "none"
+
+    if len(raw_tokens) in {2, 3} and _PERSONAL_NAME_HINT_RE.match(local):
+        first_len = len(alpha_tokens[0])
+        rest_ok = all(len(t) >= 2 and t.isalpha() for t in alpha_tokens[1:])
+        if alpha_tokens[0].isalpha() and ((first_len >= 2 and rest_ok) or (first_len == 1 and len(alpha_tokens[1]) >= 3 and rest_ok)):
+            return "strong"
+
+    if len(raw_tokens) == 1 and _WEAK_PERSONAL_VPA_RE.match(local):
+        return "weak"
+
+    return "none"
 
 
 def _read_scan_artifacts(db: Session, scan: Scan | None) -> tuple[bytes | None, str, str]:
@@ -345,7 +554,14 @@ def analyze_scan_payments(
 
     # Cross-check intel & brands
     intel_ctx = _build_intel_context(db)
-    claimed_brands = _detect_claimed_brands(combined_blob, brands_catalog)
+    claimed_brands = detect_claimed_brands_with_evidence(
+        page_title=scan.page_title if scan else "",
+        visible_text=vis_text,
+        html_text=raw_html,
+        site_domain=site_domain,
+        brands=brands_catalog,
+        config_dir=config_dir,
+    )
 
     # Check if any candidate payment link / gateway domain is blacklisted or unknown
     suspicious_payment_links: list[str] = []
@@ -384,9 +600,16 @@ def analyze_scan_payments(
     flag_results: list[dict[str, Any]] = []
     not_applicable_flags: list[dict[str, Any]] = []
 
-    def _record_flag(rule_id: str, status: str, reason: str) -> None:
+    def _record_flag(
+        rule_id: str,
+        status: str,
+        reason: str,
+        *,
+        weight_override: float | None = None,
+        verification_status: str | None = None,
+    ) -> None:
         meta = rules_map.get(rule_id, {})
-        weight = float(meta.get("weight", 10))
+        weight = float(weight_override if weight_override is not None else meta.get("weight", 10))
         entry = {
             "rule_id": rule_id,
             "category": "payment",
@@ -395,6 +618,8 @@ def analyze_scan_payments(
             "reason": reason,
             "default_text": str(meta.get("text") or reason),
         }
+        if verification_status:
+            entry["verification_status"] = verification_status
         if status == "not_applicable":
             not_applicable_flags.append(entry)
         else:
@@ -430,28 +655,92 @@ def analyze_scan_payments(
     )
 
     # 2. PAY_PERSONAL_ACC
-    personal_upi = [
-        u for u in all_upis if _PERSONAL_NAME_HINT_RE.match(u.split("@", 1)[0])
+    personal_vpa_strong = [
+        u for u in all_upis if _classify_upi_personal_signal(u, site_domain) == "strong"
     ]
-    personal_acc_text = any(
-        k in low_blob for k in ("personal account", "savings account", "individual account", "personal upi", "transfer to agent")
-    )
-    personal_benef = any(
-        b and not any(suf in b.lower() for suf in _COMPANY_SUFFIXES) and len(b.split()) in {2, 3}
-        for b in beneficiaries
-    )
-    is_personal_acc = bool(personal_upi or personal_acc_text or (personal_benef and (account_numbers or all_upis)))
-    _record_flag(
-        "PAY_PERSONAL_ACC",
-        ("triggered" if is_personal_acc else "clear") if has_any_payment_signal else "not_applicable",
-        (
-            f"Personal/individual payment identifier or wording detected ({', '.join(personal_upi) or 'individual account prompt'})."
-            if is_personal_acc
-            else "No personal/individual account indicators found."
+    personal_vpa_weak = [
+        u for u in all_upis if _classify_upi_personal_signal(u, site_domain) == "weak"
+    ]
+    explicit_individual_prompt = any(
+        k in low_blob
+        for k in (
+            "personal account",
+            "individual account",
+            "personal upi",
+            "pay to individual",
+            "transfer to individual",
+            "personal gpay",
+            "personal phonepe",
+            "transfer to agent",
         )
-        if has_any_payment_signal
-        else "No payment interface or account details detected on page.",
     )
+    personal_benef = [
+        b
+        for b in beneficiaries
+        if b and not any(suf in b.lower() for suf in _COMPANY_SUFFIXES) and len(b.split()) in {2, 3}
+    ]
+    business_context_present = bool(
+        claimed_brands
+        or any(
+            k in low_blob
+            for k in (
+                "ltd", "limited", "pvt", "llp", "enterprises", "official",
+                "portal", "desk", "corp", "services", "investment", "loan",
+            )
+        )
+    )
+
+    strong_signals: list[str] = []
+    if personal_vpa_strong:
+        strong_signals.append(f"VPA name looks like a person's name ({', '.join(personal_vpa_strong)})")
+    if explicit_individual_prompt:
+        strong_signals.append("page explicitly asks to pay a personal/individual account")
+    if personal_benef and account_numbers:
+        strong_signals.append(f"individual beneficiary '{personal_benef[0]}' paired with bank account")
+    if business_context_present and personal_vpa_strong:
+        strong_signals.append(
+            f"business/brand claim directed to personal-looking VPA ({', '.join(personal_vpa_strong)})"
+        )
+
+    weak_signals: list[str] = []
+    if not strong_signals:
+        if personal_vpa_weak:
+            weak_signals.append(f"ambiguous VPA local-part ({', '.join(personal_vpa_weak)})")
+        if "savings account" in low_blob:
+            weak_signals.append("mentions 'savings account' without confirmed individual payee")
+        if personal_benef and all_upis and not personal_vpa_strong:
+            weak_signals.append(f"unverified beneficiary name heuristic ('{personal_benef[0]}')")
+
+    pay_personal_meta = rules_map.get("PAY_PERSONAL_ACC", {})
+    full_personal_weight = float(pay_personal_meta.get("weight", 15))
+    weak_personal_weight = float(pay_personal_meta.get("weak_weight", max(1, round(full_personal_weight / 3))))
+
+    if not has_any_payment_signal:
+        _record_flag(
+            "PAY_PERSONAL_ACC",
+            "not_applicable",
+            "No payment interface or account details detected on page.",
+        )
+    elif strong_signals:
+        _record_flag(
+            "PAY_PERSONAL_ACC",
+            "triggered",
+            f"Personal-account signal fired: {'; '.join(strong_signals)}.",
+        )
+    elif weak_signals:
+        _record_flag(
+            "PAY_PERSONAL_ACC",
+            "triggered",
+            f"Requires Verification — weak personal-account signal ({'; '.join(weak_signals)}); lowered weight from {full_personal_weight:g} to {weak_personal_weight:g}.",
+            weight_override=weak_personal_weight,
+            verification_status="Requires Verification",
+        )
+    else:
+        _record_flag(
+            "PAY_PERSONAL_ACC",
+            "clear",
+            "No personal/individual account signal found (UPI VPAs are business/service-style or absent).",
+        )
 
     # 3. PAY_THIRD_PARTY
     third_party_mismatch = False
@@ -661,7 +950,11 @@ def analyze_scan_payments(
         for br in claimed_brands:
             cat = str(br.get("category") or "").lower()
             if cat in {"bank", "government", "regulator", "payment_infra"}:
-                odd_method_reason = f"Claimed {cat} identity ('{br.get('name')}') requests unusual retail/anonymous transfer ({', '.join(detected_modes)})."
+                where_detail = f" ({br['match_summary']})" if br.get("match_summary") else ""
+                odd_method_reason = (
+                    f"Claimed {cat} identity ('{br.get('name')}'){where_detail} requests unusual "
+                    f"retail/anonymous transfer ({', '.join(detected_modes)})."
+                )
                 break
     if not odd_method_reason and any(k in low_blob for k in ("loan", "ipo", "investment", "job")) and (
         "Gift Cards/Vouchers" in detected_modes or is_crypto_only or any(k in low_blob for k in ("processing fee", "noc fee"))

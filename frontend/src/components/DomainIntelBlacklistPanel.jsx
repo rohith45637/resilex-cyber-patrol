@@ -512,11 +512,13 @@ export default function DomainIntelBlacklistPanel({
                 <dd className="mt-0.5 font-medium text-slate-900">{bl.previous_action || 'None recorded'}</dd>
               </div>
               <div>
-                <dt className="font-bold uppercase text-slate-500">Related Blacklisted Domains</dt>
+                <dt className="font-bold uppercase text-slate-500">Related Blacklisted Indicators</dt>
                 <dd className="mt-0.5 break-all font-mono text-slate-900">
-                  {Array.isArray(bl.related_blacklisted_domains) && bl.related_blacklisted_domains.length > 0
-                    ? bl.related_blacklisted_domains.join(', ')
-                    : 'None'}
+                  {Array.isArray(bl.related_blacklisted_labeled) && bl.related_blacklisted_labeled.length > 0
+                    ? bl.related_blacklisted_labeled.join(', ')
+                    : (Array.isArray(bl.related_blacklisted_domains) && bl.related_blacklisted_domains.length > 0
+                        ? bl.related_blacklisted_domains.join(', ')
+                        : 'None')}
                 </dd>
               </div>
             </dl>

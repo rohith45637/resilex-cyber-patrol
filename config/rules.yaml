@@ -138,6 +138,7 @@ flags:
   - id: PAY_PERSONAL_ACC
     category: payment
     weight: 15
+    weak_weight: 5
     text: "Payment instructions direct funds to personal or individual bank accounts."
 
   - id: PAY_THIRD_PARTY
@@ -229,7 +230,7 @@ flags:
   - id: INT_ASSOC_BLACKLIST
     category: intel
     weight: 10
-    text: "Domain is associated with known blacklisted domains."
+    text: "Domain is associated with known blacklisted indicators."
 
   - id: INT_ASSOC_MALINFRA
     category: intel
