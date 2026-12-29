@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from typing import Any
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, JSON, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from db.base import Base
@@ -44,6 +45,14 @@ class Assessment(Base):
     action_recommended: Mapped[str | None] = mapped_column(String(64), nullable=True)
     human_verification: Mapped[str] = mapped_column(String(32), nullable=False, default="Pending")
     rules_version: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    triggered_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    applicable_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0)
+    weighted_score: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
+    applicable_weight_sum: Mapped[float] = mapped_column(Float, nullable=False, default=0.0)
+    data_completeness_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    not_applicable_flags: Mapped[list[dict[str, Any]] | None] = mapped_column(JSON, nullable=True)
+    recommendation_notice: Mapped[str | None] = mapped_column(Text, nullable=True)
+    evaluated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=_utc_now)
 
     reviews: Mapped[list["Review"]] = relationship(
         back_populates="assessment", cascade="all, delete-orphan"

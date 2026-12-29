@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
+import mimetypes
+
 from fastapi import FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
@@ -16,6 +18,7 @@ from api.domain_intel import router as domain_intel_router
 from api.health import router as health_router
 from api.ingestion import router as ingestion_router
 from api.intel import router as intel_router
+from api.risk import router as risk_router
 from api.scans import router as scans_router
 from app.config import settings
 from db.session import init_db
@@ -56,6 +59,7 @@ def create_app() -> FastAPI:
     application.include_router(correlation_router)
     application.include_router(scans_router)
     application.include_router(domain_intel_router)
+    application.include_router(risk_router)
 
     @application.get("/mock-sites/{site_slug}/{file_path:path}", include_in_schema=False)
     def serve_demo_mock_site(site_slug: str, file_path: str = "index.html") -> FileResponse:
@@ -67,7 +71,9 @@ def create_app() -> FastAPI:
         target = (mock_root / site_slug / rel_file).resolve()
         if not target.is_relative_to(mock_root) or not target.is_file():
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Mock page not found.")
-        return FileResponse(path=str(target), media_type="text/html; charset=utf-8")
+        guessed_type = mimetypes.guess_type(str(target))[0] or "application/octet-stream"
+        media_type = "text/html; charset=utf-8" if guessed_type == "text/html" else guessed_type
+        return FileResponse(path=str(target), media_type=media_type)
 
     return application
 

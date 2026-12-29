@@ -111,5 +111,6 @@ class PaymentFinding(Base):
     anonymous: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     illegal_gateway: Mapped[str] = mapped_column(String(32), nullable=False, default="no")
     international: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    details: Mapped[dict[str, Any] | None] = mapped_column(JSON, nullable=True)
 
     scan: Mapped[Scan] = relationship(back_populates="payment_findings")

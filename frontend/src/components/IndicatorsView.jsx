@@ -24,6 +24,7 @@ import {
 } from 'lucide-react'
 import { apiRequest } from '../api/client'
 import DomainIntelBlacklistPanel from './DomainIntelBlacklistPanel'
+import RiskAndPaymentPanel from './RiskAndPaymentPanel'
 import WebsiteInspectionPanel from './WebsiteInspectionPanel'
 import {
   getIndicatorMeta,
@@ -217,6 +218,7 @@ export default function IndicatorsView({
   const [correlating, setCorrelating] = useState(false)
   const [correlationMessage, setCorrelationMessage] = useState('')
   const [correlationError, setCorrelationError] = useState('')
+  const [riskRefreshCounter, setRiskRefreshCounter] = useState(0)
 
   useEffect(() => {
     if (initialBatch) {
@@ -1217,12 +1219,22 @@ function formatHistoryNote(earlierCount, laterCount) {
                   token={token}
                   user={user}
                   onSessionExpired={onSessionExpired}
+                  onScanComplete={() => setRiskRefreshCounter((c) => c + 1)}
                 />
 
                 {/* Phase 5 Domain Intelligence & Blacklist Cards */}
                 <DomainIntelBlacklistPanel
                   complaintPk={detail.id}
                   indicators={detail.indicators}
+                  token={token}
+                  user={user}
+                  onSessionExpired={onSessionExpired}
+                />
+
+                {/* Phase 6 Risk Score, Why This Score? & Payment Analysis Card */}
+                <RiskAndPaymentPanel
+                  complaintPk={detail.id}
+                  refreshSignal={riskRefreshCounter}
                   token={token}
                   user={user}
                   onSessionExpired={onSessionExpired}

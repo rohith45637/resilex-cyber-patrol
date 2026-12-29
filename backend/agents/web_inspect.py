@@ -481,6 +481,11 @@ def inspect_url_and_save(
         db.add(scan)
         db.commit()
         db.refresh(scan)
+
+        from agents.risk import score_scan_risk
+
+        score_scan_risk(db, scan=scan, use_llm="never", persist=True)
+        db.refresh(scan)
         return scan
 
     runner = container_runner or run_container_inspection
@@ -513,5 +518,10 @@ def inspect_url_and_save(
         evidence_root=evidence_root,
     )
     db.commit()
+    db.refresh(scan)
+
+    from agents.risk import score_scan_risk
+
+    score_scan_risk(db, scan=scan, use_llm="never", persist=True)
     db.refresh(scan)
     return scan
