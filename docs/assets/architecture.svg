@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="100%" role="img" aria-labelledby="arch-title">
+  <title id="arch-title">RESILEX Cyber Patrol — Verified System Architecture</title>
+  <rect x="0" y="0" width="1200" height="460" fill="#151515"/>
+
+  <!-- Outer Layered 3D Frame -->
+  <rect x="20" y="20" width="1164" height="424" rx="14" fill="#151515" stroke="#C58B62" stroke-width="1.75"/>
+  <rect x="12" y="12" width="1164" height="424" rx="14" fill="#151515" stroke="#C58B62" stroke-width="2.5"/>
+  <rect x="34" y="12" width="180" height="5" fill="#C58B62"/>
+
+  <!-- Header -->
+  <text x="34" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#C58B62">VERIFIED SYSTEM ARCHITECTURE</text>
+  <text x="34" y="80" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#E5E7EB">RESILEX Cyber Patrol</text>
+  <text x="1150" y="78" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" fill="#C58B62">LOCALHOST 127.0.0.1 // PASSIVE &amp; HUMAN-IN-THE-LOOP</text>
+  <line x1="34" y1="92" x2="1150" y2="92" stroke="#C58B62" stroke-width="1.25"/>
+
+  <line x1="301" y1="262" x2="317" y2="262" stroke="#C58B62" stroke-width="2"/>
+  <polygon points="317,257 323,262 317,267" fill="#C58B62"/>
+  <rect x="40" y="110" width="264" height="316" rx="12" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="34" y="104" width="264" height="316" rx="12" fill="#151515" stroke="#C58B62" stroke-width="2.2"/>
+  <rect x="34" y="104" width="264" height="34" rx="10" fill="#C58B62"/>
+  <rect x="34" y="128" width="264" height="10" fill="#C58B62"/>
+  <text x="166" y="126" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#151515">01 // UI &amp; INTAKE</text>
+  <rect x="48" y="156" width="236" height="76" rx="8" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="48" y="164" width="4" height="60" fill="#C58B62"/>
+  <text x="62" y="178" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#E5E7EB">React + Vite UI</text>
+  <text x="62" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#C58B62">127.0.0.1:5173</text>
+  <text x="62" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">10 Officer Pages</text>
+  <text x="62" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Cytoscape Graph</text>
+  <rect x="48" y="242" width="236" height="76" rx="8" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="48" y="250" width="4" height="60" fill="#C58B62"/>
+  <text x="62" y="264" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#E5E7EB">Complaint Intake</text>
+  <text x="62" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#C58B62">CSV / XLSX Upload</text>
+  <text x="62" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Daily Watch Folder</text>
+  <text x="62" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Upload Validation</text>
+  <rect x="48" y="328" width="236" height="76" rx="8" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="48" y="336" width="4" height="60" fill="#C58B62"/>
+  <text x="62" y="350" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#E5E7EB">Auth &amp; RBAC</text>
+  <text x="62" y="368" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#C58B62">Argon2 + Session</text>
+  <text x="62" y="384" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Admin/Officer/Viewer</text>
+  <text x="62" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Rate Limiting</text>
+  <line x1="589" y1="262" x2="605" y2="262" stroke="#C58B62" stroke-width="2"/>
+  <polygon points="605,257 611,262 605,267" fill="#C58B62"/>
+  <rect x="328" y="110" width="264" height="316" rx="12" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="322" y="104" width="264" height="316" rx="12" fill="#151515" stroke="#C58B62" stroke-width="2.2"/>
+  <rect x="322" y="104" width="264" height="34" rx="10" fill="#C58B62"/>
+  <rect x="322" y="128" width="264" height="10" fill="#C58B62"/>
+  <text x="454" y="126" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#151515">02 // FASTAPI CORE</text>
+  <rect x="336" y="156" width="236" height="76" rx="8" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="336" y="164" width="4" height="60" fill="#C58B62"/>
+  <text x="350" y="178" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#E5E7EB">14 API Routers</text>
+  <text x="350" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#C58B62">127.0.0.1:8001</text>
+  <text x="350" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">auth, scans, risk</text>
+  <text x="350" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">reviews, notices</text>
+  <rect x="336" y="242" width="236" height="76" rx="8" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="336" y="250" width="4" height="60" fill="#C58B62"/>
+  <text x="350" y="264" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#E5E7EB">Security Controls</text>
+  <text x="350" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#C58B62">Security Headers</text>
+  <text x="350" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">SensitiveLogFilter</text>
+  <text x="350" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">SSRF Guardrails</text>
+  <rect x="336" y="328" width="236" height="76" rx="8" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="336" y="336" width="4" height="60" fill="#C58B62"/>
+  <text x="350" y="350" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#E5E7EB">Hash-Chained Audit</text>
+  <text x="350" y="368" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#C58B62">SHA-256 Chain</text>
+  <text x="350" y="384" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Tamper Detection</text>
+  <text x="350" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Evidence Manifest</text>
+  <line x1="877" y1="262" x2="893" y2="262" stroke="#C58B62" stroke-width="2"/>
+  <polygon points="893,257 899,262 893,267" fill="#C58B62"/>
+  <rect x="616" y="110" width="264" height="316" rx="12" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="610" y="104" width="264" height="316" rx="12" fill="#151515" stroke="#C58B62" stroke-width="2.2"/>
+  <rect x="610" y="104" width="264" height="34" rx="10" fill="#C58B62"/>
+  <rect x="610" y="128" width="264" height="10" fill="#C58B62"/>
+  <text x="742" y="126" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#151515">03 // 11 AGENTS + YAML</text>
+  <rect x="624" y="156" width="236" height="76" rx="8" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="624" y="164" width="4" height="60" fill="#C58B62"/>
+  <text x="638" y="178" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#E5E7EB">Core Pipeline</text>
+  <text x="638" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#C58B62">Ingestion &amp; Extract</text>
+  <text x="638" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Correlation &amp; Web</text>
+  <text x="638" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Domain &amp; Blacklist</text>
+  <rect x="624" y="242" width="236" height="76" rx="8" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="624" y="250" width="4" height="60" fill="#C58B62"/>
+  <text x="638" y="264" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#E5E7EB">Risk &amp; Reporting</text>
+  <text x="638" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#C58B62">Payment &amp; Risk</text>
+  <text x="638" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Officer Review Gate</text>
+  <text x="638" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Notices &amp; Monitor</text>
+  <rect x="624" y="328" width="236" height="76" rx="8" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="624" y="336" width="4" height="60" fill="#C58B62"/>
+  <text x="638" y="350" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#E5E7EB">Declarative /config</text>
+  <text x="638" y="368" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#C58B62">rules.yaml (4 lvls)</text>
+  <text x="638" y="384" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">21 Fraud Categories</text>
+  <text x="638" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Jinja2 79(3)(b)</text>
+  <rect x="904" y="110" width="264" height="316" rx="12" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="898" y="104" width="264" height="316" rx="12" fill="#151515" stroke="#C58B62" stroke-width="2.2"/>
+  <rect x="898" y="104" width="264" height="34" rx="10" fill="#C58B62"/>
+  <rect x="898" y="128" width="264" height="10" fill="#C58B62"/>
+  <text x="1030" y="126" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" fill="#151515">04 // LOCAL SERVICES</text>
+  <rect x="912" y="156" width="236" height="76" rx="8" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="912" y="164" width="4" height="60" fill="#C58B62"/>
+  <text x="926" y="178" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#E5E7EB">Ollama Local LLM</text>
+  <text x="926" y="196" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#C58B62">127.0.0.1:11434</text>
+  <text x="926" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">qwen2.5:7b-instruct</text>
+  <text x="926" y="228" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Strict JSON Schema</text>
+  <rect x="912" y="242" width="236" height="76" rx="8" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="912" y="250" width="4" height="60" fill="#C58B62"/>
+  <text x="926" y="264" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#E5E7EB">Playwright Sandbox</text>
+  <text x="926" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#C58B62">Docker Container</text>
+  <text x="926" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">no-new-privileges</text>
+  <text x="926" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Passive Read-Only</text>
+  <rect x="912" y="328" width="236" height="76" rx="8" fill="#151515" stroke="#C58B62" stroke-width="1.5"/>
+  <rect x="912" y="336" width="4" height="60" fill="#C58B62"/>
+  <text x="926" y="350" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#E5E7EB">Vault &amp; Persistence</text>
+  <text x="926" y="368" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#C58B62">SQLite Data Vault</text>
+  <text x="926" y="384" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Tesseract OCR</text>
+  <text x="926" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="400" fill="#E5E7EB">Backup &amp; Restore</text>
+</svg>
