@@ -134,3 +134,7 @@ Scoring rules, categories, and intelligence feeds live in YAML files under `conf
   backend\.venv\Scripts\python.exe scripts/fresh_demo_db.py
   ```
 - **Audit-chain transparency:** Historical entries in the original development database prior to the `record_audit` serialization fix show a `previous_hash` break at `id=45` due to an earlier concurrent Dashboard polling loop; existing rows are never rewritten or deleted. New databases and new concurrent audit writes maintain an unbroken SHA-256 chain.
+
+## How it works
+
+[RESILEX project report (Tanglish PDF)](docs/HOW_IT_WORKS.pdf)
