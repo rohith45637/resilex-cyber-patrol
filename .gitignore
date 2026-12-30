@@ -42,3 +42,5 @@ data/sample/*.csv
 Thumbs.db
 .vscode/
 .idea/
+
+data/backups/
